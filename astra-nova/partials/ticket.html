@@ -1,0 +1,52 @@
+<!-- BORDKARTE -->
+    <section id="bordkarte" class="pulp-card p-6 sm:p-10" aria-labelledby="ticket-title">
+      <div class="grid md:grid-cols-12 gap-8 items-start">
+        <div class="md:col-span-6 space-y-4">
+          <span class="font-heading text-xs uppercase tracking-[0.2em] text-copperDark font-bold">Passagier-Abfertigung</span>
+          <h2 id="ticket-title" class="font-display text-2xl sm:text-3xl text-navy">RETRO-BORDKARTE AUSSTELLEN</h2>
+          <p class="text-sm text-navy/85">Tragen Sie Ihren Namen und Ihr Wunschziel ein, um sofort Ihren gestempelten Raumfahrt-Passierschein zu erhalten.</p>
+
+          <form id="ticket-form" class="space-y-4">
+            <div>
+              <label for="passenger-name" class="block font-heading uppercase text-xs font-bold mb-1">Name des Passagiers</label>
+              <input id="passenger-name" name="name" type="text" required maxlength="40" autocomplete="name" placeholder="z. B. Valentina Nova" class="w-full px-3.5 py-2.5 bg-white border-2 border-navy font-body" />
+            </div>
+            <div>
+              <label for="passenger-dest" class="block font-heading uppercase text-xs font-bold mb-1">Expeditionsziel</label>
+              <select id="passenger-dest" name="dest" class="w-full px-3.5 py-2.5 bg-white border-2 border-navy font-body"></select>
+            </div>
+            <button type="submit" class="w-full bg-copper hover:bg-copperDark text-ivory font-heading font-bold uppercase tracking-wider py-3 border-2 border-navy shadow-pulp transition-transform active:translate-y-0.5">Bordkarte stempeln</button>
+          </form>
+        </div>
+
+        <div class="md:col-span-6">
+          <div id="ticket-preview" class="border-4 border-double border-navy bg-ivoryDark p-6 shadow-pulp space-y-4" aria-live="polite">
+            <div class="flex justify-between items-center border-b-2 border-dashed border-navy pb-3">
+              <div>
+                <span class="font-display text-xl text-navy block">ASTRA NOVA</span>
+                <span class="font-heading text-[10px] uppercase tracking-widest text-bronzeInk font-bold">Offizieller Raumfahrt-Passierschein</span>
+              </div>
+              <span class="px-2.5 py-1 bg-copperDark text-ivory font-heading text-xs font-bold uppercase border border-navy -rotate-3">Bestätigt</span>
+            </div>
+            <div class="grid grid-cols-2 gap-4 text-sm">
+              <div>
+                <span class="block font-heading text-[10px] uppercase text-bronzeInk font-bold">Passagier</span>
+                <strong id="ticket-name-out" class="font-heading text-base uppercase text-navy">Valentina Nova</strong>
+              </div>
+              <div>
+                <span class="block font-heading text-[10px] uppercase text-bronzeInk font-bold">Kabinen-Klasse</span>
+                <strong class="font-heading text-base uppercase text-navy">Salon-Kuppel A1</strong>
+              </div>
+              <div class="col-span-2">
+                <span class="block font-heading text-[10px] uppercase text-bronzeInk font-bold">Reiseziel</span>
+                <strong id="ticket-dest-out" class="font-heading text-base uppercase text-copperDark"></strong>
+              </div>
+            </div>
+            <div class="border-t-2 border-dashed border-navy pt-3 flex items-center justify-between text-xs font-heading uppercase text-navy/80">
+              <span>Flug: AN-1954-VK</span>
+              <span>Startrampe 4 • Gute Reise!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
