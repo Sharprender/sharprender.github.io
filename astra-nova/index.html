@@ -768,22 +768,28 @@
                     <span id="hud-lives" class="text-sm sm:text-base tracking-wider truncate block">❤️❤️❤️</span>
                 </div>
 
-                <div class="col-span-4 flex items-center justify-center gap-1.5 min-w-0">
-                    <div class="text-[11px] bg-navyDeep/80 border border-bronze px-1.5 py-0.5 rounded whitespace-nowrap shrink-0">
-                        Hülle: <strong id="hud-hull" class="text-[#9FE8FA] font-mono">0/4</strong>
+                <div class="col-span-4 flex items-center justify-center gap-1 min-w-0">
+                    <div class="text-[10px] sm:text-[11px] bg-navyDeep/80 border border-bronze px-1.5 py-0.5 rounded whitespace-nowrap shrink-0">
+                        Hülle: <strong id="hud-hull" class="text-[#9FE8FA] font-mono">0/12</strong>
                     </div>
-                    <div class="text-[11px] bg-navyDeep/80 border border-bronze px-1.5 py-0.5 rounded whitespace-nowrap truncate max-w-[112px]">
+                    <div class="text-[10px] sm:text-[11px] bg-navyDeep/80 border border-bronze px-1.5 py-0.5 rounded whitespace-nowrap shrink-0">
+                        🛸<strong id="hud-drones" class="text-[#6FE3EA] font-mono">0/4</strong>
+                    </div>
+                    <div class="text-[10px] sm:text-[11px] bg-navyDeep/80 border border-bronze px-1.5 py-0.5 rounded whitespace-nowrap shrink-0">
+                        ⚔️<strong id="hud-dmg" class="text-[#FF9E73] font-mono">1×</strong>
+                    </div>
+                    <div class="text-[10px] sm:text-[11px] bg-navyDeep/80 border border-bronze px-1.5 py-0.5 rounded whitespace-nowrap truncate max-w-[82px]">
                         <strong id="hud-upgrade" class="text-[#FFD166] font-mono">Mk.I</strong>
                     </div>
                 </div>
 
                 <div class="col-span-4 flex items-center justify-end gap-2.5 min-w-0">
-                    <div class="whitespace-nowrap">Pkt: <strong id="hud-score" class="text-ivory font-mono inline-block w-11 text-right">0</strong></div>
-                    <div class="whitespace-nowrap hidden sm:block">Best: <strong id="hud-best" class="text-copper font-mono inline-block w-11 text-right">0</strong></div>
+                    <div class="whitespace-nowrap">Pkt: <strong id="hud-score" class="text-ivory font-mono inline-block w-14 text-right">0</strong></div>
+                    <div class="whitespace-nowrap hidden sm:block">Best: <strong id="hud-best" class="text-copper font-mono inline-block w-14 text-right">0</strong></div>
                 </div>
             </div>
 
-            <!-- Feste, reservierte Status-Zeile für Zeitlupe, Schutzschild, Laser & Subraum (verhindert jedes Springen) -->
+            <!-- Feste, reservierte Status-Zeile für Zeitlupe, Schutzschild, Laser/Omega-Strahl & Subraum -->
             <div class="grid grid-cols-4 gap-1.5 pt-1 border-t border-bronze/40 font-heading uppercase text-[10px] sm:text-[11px] h-8 items-center">
                 <div id="chrono-hud-badge" class="flex items-center justify-between gap-1 bg-[#163D47]/40 border border-[#56C2C9]/30 px-1.5 py-1 rounded-md opacity-40 transition-opacity duration-150 overflow-hidden">
                     <span class="text-[#7CE8EF] font-bold tracking-wider truncate">⏳ Zeit</span>
@@ -793,14 +799,14 @@
                 </div>
 
                 <div id="shield-hud-badge" class="flex items-center justify-between gap-1 bg-[#1B3942]/40 border border-[#9FE8FA]/30 px-1.5 py-1 rounded-md opacity-40 transition-opacity duration-150 overflow-hidden">
-                    <span class="text-[#B8F2FF] font-bold tracking-wider truncate">🛡️ Schild</span>
+                    <span id="shield-hud-label" class="text-[#B8F2FF] font-bold tracking-wider truncate">🛡️ S.1</span>
                     <div class="w-7 sm:w-10 h-2 bg-navyDeep rounded-full overflow-hidden border border-[#9FE8FA]/50 shrink-0">
                         <div id="shield-hud-bar" class="h-full bg-[#9FE8FA] transition-all duration-75" style="width: 0%"></div>
                     </div>
                 </div>
 
                 <div id="laser-hud-badge" class="flex items-center justify-between gap-1 bg-[#3D1D14]/40 border border-[#FF7A45]/30 px-1.5 py-1 rounded-md opacity-40 transition-opacity duration-150 overflow-hidden">
-                    <span class="text-[#FF9E73] font-bold tracking-wider truncate">🔫 Laser</span>
+                    <span id="laser-hud-label" class="text-[#FF9E73] font-bold tracking-wider truncate">🔫 Laser</span>
                     <div class="w-7 sm:w-10 h-2 bg-navyDeep rounded-full overflow-hidden border border-[#FF7A45]/50 shrink-0">
                         <div id="laser-hud-bar" class="h-full bg-[#FF7A45] transition-all duration-75" style="width: 0%"></div>
                     </div>
@@ -814,28 +820,28 @@
                 </div>
             </div>
 
-            <!-- Sektor-Wechsel alle 1.000 Punkte (feste Zeilenhöhe h-6) -->
+            <!-- Sektor-Wechsel nach Flugzeit (feste Zeilenhöhe h-6) -->
             <div class="flex items-center justify-between gap-2 pt-1 border-t border-bronze/40 text-xs font-heading uppercase tracking-wider h-6 overflow-hidden">
                 <div class="flex items-center gap-1.5 min-w-0 flex-1">
                     <span class="text-ivoryDark shrink-0">Sektor:</span>
                     <strong id="hud-sector-badge" class="text-[#F29C50] truncate block">Sektor 0 · Mitternachts-Kosmos</strong>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
-                    <span id="hud-sector-next" class="text-[11px] text-ivoryDark font-mono inline-block w-[74px] text-right">0 / 1000</span>
+                    <span id="hud-sector-next" class="text-[11px] text-ivoryDark font-mono inline-block w-[54px] text-right">22s</span>
                     <div class="w-20 sm:w-28 h-2.5 bg-navyDeep rounded-full overflow-hidden border border-bronze">
                         <div id="hud-sector-bar" class="h-full bg-[#6FE3EA] transition-all duration-100" style="width: 0%"></div>
                     </div>
                 </div>
             </div>
 
-            <!-- Impuls-Boost (feste Button-Breite & einzeiliger Text, verhindert jedes Umbrechen) -->
+            <!-- Impuls-Boost & Waffen-Überladung -->
             <div class="flex items-center justify-between gap-2 pt-1 border-t border-bronze/40 h-8 overflow-hidden">
                 <div class="flex items-center gap-2 flex-1 min-w-0">
                     <span class="font-heading uppercase text-xs tracking-wider text-ivoryDark shrink-0">Impuls:</span>
                     <div class="flex-1 h-3 bg-navyDeep rounded-full overflow-hidden border border-bronze">
                         <div id="pulse-charge-bar" class="h-full bg-copper transition-all duration-100" style="width: 0%"></div>
                     </div>
-                    <span id="pulse-charge-label" class="font-mono text-xs font-bold text-ivoryDark w-8 text-right shrink-0">0×</span>
+                    <span id="pulse-charge-label" class="font-mono text-xs font-bold text-ivoryDark w-12 text-right shrink-0">0/3</span>
                 </div>
 
                 <button id="impuls-boost-btn" type="button" onclick="triggerPulseBoost()" disabled class="pulp-btn bg-copper hover:bg-copperDark text-ivoryLight font-heading font-bold uppercase text-xs px-3 py-1 rounded-lg border-ivoryLight shadow-pulp-sm shrink-0 w-[186px] text-center whitespace-nowrap overflow-hidden text-ellipsis opacity-55 cursor-not-allowed">
@@ -867,11 +873,11 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-[11px] font-heading uppercase tracking-wider text-navy bg-ivory px-3.5 py-2.5 rounded-xl border border-navy/30">
             <div><strong class="text-copper">🕹️ Flug:</strong> Pfeile / WASD / Maus</div>
-            <div><strong class="text-copper">⚡ Impuls:</strong> Nur nach ⚡ Power-up</div>
-            <div><strong class="text-[#237B82]">🛡️ Schild (6s):</strong> Zerstört Asteroiden</div>
-            <div><strong class="text-copper">🔫 Waffen-Typen:</strong> Laser · Plasma · Elektro</div>
-            <div><strong class="text-copper">🛸 Drohnen-Stufe:</strong> Schießen &amp; sammeln Items</div>
-            <div><strong class="text-[#237B82]">👾 Ab 10.000 (alle 5k):</strong> Bosskampf + Subraum-Peak</div>
+            <div><strong class="text-copper">⚔️ Schaden-Boost:</strong> Bis 3× stapelbar</div>
+            <div><strong class="text-[#237B82]">💥 Supernova:</strong> Sprengt alle Asteroiden sofort</div>
+            <div><strong class="text-[#237B82]">🕳️ Schwarzes Loch:</strong> Auch im Normalflug</div>
+            <div><strong class="text-copper">👤 Schatten-Klon:</strong> Seltener Wingman ohne Sog</div>
+            <div><strong class="text-[#237B82]">🔥 Ab 50.000 Pkt:</strong> Mehr Gegner &amp; Mehr Punkte!</div>
         </div>
     </div>
 </div>
@@ -1002,7 +1008,7 @@
 <script>
     // =========================================================================
     // 1. ROYALTY-FREE WEB AUDIO API RETRO SYNTH MUSIC & SFX ENGINE
-    //    100% clientseitige prozedurale Synthese (keine externen Audiodateien)
+    //    Situationsabhängige Musik (Normalflug, Bosskampf, Subraum/Omega-Strahl)
     // =========================================================================
     const RetroAudio = (() => {
         let ctx = null;
@@ -1014,8 +1020,41 @@
         let stepTimer = null;
         let stepIndex = 0;
 
-        const scaleNotes = [220.0, 261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 659.25];
-        const bassNotes = [110.0, 110.0, 130.81, 146.83, 164.81, 146.83, 130.81, 98.0];
+        // 8-taktige Retro-Sci-Fi-Progression für normalen Flug
+        const normalChords = [
+            { root: 110.0, arp: [220.0, 261.63, 329.63, 440.0], lead: 659.25 }, // Am
+            { root: 110.0, arp: [220.0, 329.63, 392.0, 523.25], lead: 587.33 }, // Am7
+            { root: 87.31, arp: [174.61, 220.0, 261.63, 349.23], lead: 523.25 }, // F
+            { root: 87.31, arp: [174.61, 261.63, 329.63, 440.0], lead: 493.88 }, // Fmaj7
+            { root: 130.81, arp: [261.63, 329.63, 392.0, 523.25], lead: 659.25 }, // C
+            { root: 98.0, arp: [196.0, 246.94, 293.66, 392.0], lead: 587.33 },  // G
+            { root: 146.83, arp: [293.66, 349.23, 440.0, 587.33], lead: 698.46 }, // Dm
+            { root: 164.81, arp: [246.94, 329.63, 415.3, 493.88], lead: 659.25 }  // E
+        ];
+
+        // Dramatische Bosskampf-Progression (tiefes Ostinato & spannende Harmonien)
+        const bossChords = [
+            { root: 73.42, arp: [146.83, 174.61, 220.0, 277.18], lead: 440.0 }, // Dm(maj7)
+            { root: 73.42, arp: [146.83, 185.0, 220.0, 293.66], lead: 466.16 }, // Ddim/b6
+            { root: 65.41, arp: [130.81, 155.56, 196.0, 261.63], lead: 392.0 }, // Cm
+            { root: 82.41, arp: [164.81, 207.65, 246.94, 329.63], lead: 493.88 } // E7
+        ];
+
+        // Euphorische Subraum- & Omega-Strahl-Progression
+        const subspaceChords = [
+            { root: 130.81, arp: [523.25, 659.25, 783.99, 1046.5], lead: 1318.5 }, // Cmaj
+            { root: 146.83, arp: [587.33, 739.99, 880.0, 1174.66], lead: 1479.98 }, // D
+            { root: 164.81, arp: [659.25, 830.61, 987.77, 1318.5], lead: 1567.98 }, // E
+            { root: 196.0, arp: [783.99, 987.77, 1174.66, 1567.98], lead: 1760.0 }  // G
+        ];
+
+        function getMusicMood() {
+            if (typeof GameState !== 'undefined' && GameState.running) {
+                if (GameState.subspaceTimer > 0 || GameState.megaBeamTimer > 0) return 'subspace';
+                if (GameState.boss) return 'boss';
+            }
+            return 'normal';
+        }
 
         function ensureContext() {
             if (!ctx) {
@@ -1052,7 +1091,7 @@
             const statusEl = document.getElementById('license-audio-status');
             if (statusEl) {
                 statusEl.textContent = musicEnabled
-                    ? 'Aktiv (Musik & SFX – 100% Royalty-Free Web Audio API)'
+                    ? 'Aktiv (Dynamische Musik & SFX – 100% Royalty-Free Web Audio API)'
                     : 'SFX Aktiv · Hintergrundmusik bereit (per Klick zuschaltbar)';
             }
         }
@@ -1060,38 +1099,79 @@
         function playMusicStep() {
             if (!musicEnabled || !ctx || ctx.state !== 'running') return;
             const now = ctx.currentTime;
+            const mood = getMusicMood();
+            const bank = mood === 'boss' ? bossChords : (mood === 'subspace' ? subspaceChords : normalChords);
+            const barIdx = Math.floor(stepIndex / 4) % bank.length;
+            const beatInBar = stepIndex % 4;
+            const chord = bank[barIdx];
 
-            const arpFreq = scaleNotes[stepIndex % scaleNotes.length];
+            // 1. Situationsabhängiges Arpeggio
+            const patternOrder = mood === 'boss'
+                ? [0, 3, 1, 2]
+                : (barIdx % 2 === 0 ? [0, 1, 2, 3] : [0, 2, 1, 3]);
+            const arpFreq = chord.arp[patternOrder[beatInBar]];
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
-            osc.type = 'triangle';
+            osc.type = mood === 'boss' ? 'sawtooth' : (mood === 'subspace' ? 'sine' : (barIdx % 4 === 3 ? 'sine' : 'triangle'));
             osc.frequency.setValueAtTime(arpFreq, now);
-            osc.frequency.exponentialRampToValueAtTime(arpFreq * 1.006, now + 0.36);
 
+            const arpVol = mood === 'boss' ? 0.11 : 0.17;
             gain.gain.setValueAtTime(0.0001, now);
-            gain.gain.linearRampToValueAtTime(0.22, now + 0.04);
-            gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.42);
+            gain.gain.linearRampToValueAtTime(arpVol, now + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.34);
 
             osc.connect(gain);
             gain.connect(musicGain);
             osc.start(now);
-            osc.stop(now + 0.44);
+            osc.stop(now + 0.36);
 
-            if (stepIndex % 2 === 0) {
-                const bassFreq = bassNotes[(stepIndex / 2) % bassNotes.length];
+            // 2. Melodischer Lead (Theremin-Vibrato im Normalflug, dramatisch im Bosskampf, glitzernd im Subraum)
+            if (beatInBar === 0 || (mood === 'subspace' && beatInBar === 2)) {
+                const leadOsc = ctx.createOscillator();
+                const vibOsc = ctx.createOscillator();
+                const vibGain = ctx.createGain();
+                const leadGain = ctx.createGain();
+
+                leadOsc.type = mood === 'boss' ? 'triangle' : 'sine';
+                const targetLead = beatInBar === 0 ? chord.lead : chord.lead * 1.122;
+                leadOsc.frequency.setValueAtTime(targetLead * 0.96, now);
+                leadOsc.frequency.exponentialRampToValueAtTime(targetLead, now + 0.14);
+
+                vibOsc.frequency.setValueAtTime(mood === 'boss' ? 7.5 : 5.6, now);
+                vibGain.gain.setValueAtTime(mood === 'subspace' ? 9 : 6, now);
+                vibOsc.connect(vibGain);
+                vibGain.connect(leadOsc.frequency);
+
+                leadGain.gain.setValueAtTime(0.0001, now);
+                leadGain.gain.linearRampToValueAtTime(0.13, now + 0.12);
+                leadGain.gain.exponentialRampToValueAtTime(0.0008, now + 1.15);
+
+                leadOsc.connect(leadGain);
+                leadGain.connect(musicGain);
+                leadOsc.start(now);
+                vibOsc.start(now);
+                leadOsc.stop(now + 1.2);
+                vibOsc.stop(now + 1.2);
+            }
+
+            // 3. Basslinie (im Bosskampf schnelleres treibendes Ostinato auf jedem Schlag)
+            if (mood === 'boss' || beatInBar === 0 || beatInBar === 2) {
+                const bassFreq = mood === 'boss'
+                    ? (beatInBar % 2 === 0 ? chord.root : chord.root * 1.498)
+                    : (beatInBar === 0 ? chord.root : chord.root * 1.498);
                 const bOsc = ctx.createOscillator();
                 const bGain = ctx.createGain();
-                bOsc.type = 'sine';
+                bOsc.type = mood === 'boss' ? 'triangle' : 'sine';
                 bOsc.frequency.setValueAtTime(bassFreq, now);
 
                 bGain.gain.setValueAtTime(0.0001, now);
-                bGain.gain.linearRampToValueAtTime(0.26, now + 0.03);
-                bGain.gain.exponentialRampToValueAtTime(0.001, now + 0.72);
+                bGain.gain.linearRampToValueAtTime(mood === 'boss' ? 0.28 : 0.22, now + 0.025);
+                bGain.gain.exponentialRampToValueAtTime(0.001, now + (mood === 'boss' ? 0.32 : 0.6));
 
                 bOsc.connect(bGain);
                 bGain.connect(musicGain);
                 bOsc.start(now);
-                bOsc.stop(now + 0.75);
+                bOsc.stop(now + 0.64);
             }
 
             stepIndex++;
@@ -1099,7 +1179,7 @@
 
         function startLoop() {
             if (stepTimer) clearInterval(stepTimer);
-            stepTimer = setInterval(playMusicStep, 460);
+            stepTimer = setInterval(playMusicStep, 350);
         }
 
         function stopLoop() {
@@ -1144,10 +1224,77 @@
                 osc.type = 'square';
                 osc.frequency.setValueAtTime(980, now);
                 osc.frequency.exponentialRampToValueAtTime(210, now + 0.11);
-                gain.gain.setValueAtTime(0.18, now);
+                gain.gain.setValueAtTime(0.16, now);
                 gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
                 osc.start(now);
                 osc.stop(now + 0.13);
+            } else if (kind === 'megabeam') {
+                // Brennendes, ansteigendes "zzzzzZZZZ"-Geräusch (FM-Sägezahn + gefiltertes Plasma-Brutzeln)
+                const carrier = audio.createOscillator();
+                const mod = audio.createOscillator();
+                const modGain = audio.createGain();
+                const filter = audio.createBiquadFilter();
+
+                carrier.type = 'sawtooth';
+                carrier.frequency.setValueAtTime(115, now);
+                carrier.frequency.exponentialRampToValueAtTime(340, now + 0.55);
+
+                mod.type = 'square';
+                mod.frequency.setValueAtTime(48, now);
+                mod.frequency.linearRampToValueAtTime(92, now + 0.55);
+                modGain.gain.setValueAtTime(36, now);
+
+                filter.type = 'bandpass';
+                filter.frequency.setValueAtTime(620, now);
+                filter.frequency.exponentialRampToValueAtTime(1950, now + 0.55);
+                filter.Q.value = 2.8;
+
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.linearRampToValueAtTime(0.28, now + 0.06);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.62);
+
+                mod.connect(modGain);
+                modGain.connect(carrier.frequency);
+                carrier.connect(filter);
+                filter.connect(gain);
+
+                carrier.start(now);
+                mod.start(now);
+                carrier.stop(now + 0.64);
+                mod.stop(now + 0.64);
+                return;
+            } else if (kind === 'megabeam_burn') {
+                // Kontinuierliches brennendes "zzzzzZZZZ"-Brutzeln während der Strahl aktiv ist
+                const buzz = audio.createOscillator();
+                const sub = audio.createOscillator();
+                const filter = audio.createBiquadFilter();
+
+                buzz.type = 'sawtooth';
+                buzz.frequency.setValueAtTime(145, now);
+                buzz.frequency.linearRampToValueAtTime(235, now + 0.24);
+
+                sub.type = 'triangle';
+                sub.frequency.setValueAtTime(72, now);
+                sub.frequency.linearRampToValueAtTime(118, now + 0.24);
+
+                filter.type = 'bandpass';
+                filter.frequency.setValueAtTime(980, now);
+                filter.frequency.linearRampToValueAtTime(1580, now + 0.24);
+                filter.Q.value = 3.2;
+
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.linearRampToValueAtTime(0.15, now + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+
+                buzz.connect(filter);
+                sub.connect(filter);
+                filter.connect(gain);
+
+                buzz.start(now);
+                sub.start(now);
+                buzz.stop(now + 0.27);
+                sub.stop(now + 0.27);
+                return;
             } else if (kind === 'powerup') {
                 osc.type = 'sine';
                 osc.frequency.setValueAtTime(440, now);
@@ -1166,7 +1313,6 @@
                 osc.start(now);
                 osc.stop(now + 0.4);
             } else if (kind === 'shield') {
-                // Resonanter Aktivierungsklang für den undurchdringbaren Schutzschild
                 osc.type = 'sine';
                 osc.frequency.setValueAtTime(320, now);
                 osc.frequency.exponentialRampToValueAtTime(780, now + 0.18);
@@ -1175,29 +1321,15 @@
                 gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
                 osc.start(now);
                 osc.stop(now + 0.38);
-
-                const subOsc = audio.createOscillator();
-                const subGain = audio.createGain();
-                subOsc.type = 'triangle';
-                subOsc.frequency.setValueAtTime(160, now);
-                subOsc.frequency.exponentialRampToValueAtTime(390, now + 0.32);
-                subGain.gain.setValueAtTime(0.2, now);
-                subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
-                subOsc.connect(subGain);
-                subGain.connect(sfxGain);
-                subOsc.start(now);
-                subOsc.stop(now + 0.37);
             } else if (kind === 'shield_smash') {
-                // Klang beim Zerschmettern eines Asteroiden mit aktivem Schutzschild
                 osc.type = 'triangle';
                 osc.frequency.setValueAtTime(480, now);
-                osc.frequency.exponentialRampToValueAtTime(190, now + 0.18);
-                gain.gain.setValueAtTime(0.24, now);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+                osc.frequency.exponentialRampToValueAtTime(190, now + 0.16);
+                gain.gain.setValueAtTime(0.2, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
                 osc.start(now);
-                osc.stop(now + 0.22);
+                osc.stop(now + 0.2);
             } else if (kind === 'shield_warn') {
-                // Deutlicher Doppel-Warnton kurz bevor der Schutzschild erlischt
                 osc.type = 'triangle';
                 osc.frequency.setValueAtTime(740, now);
                 osc.frequency.setValueAtTime(520, now + 0.08);
@@ -1205,8 +1337,24 @@
                 gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
                 osc.start(now);
                 osc.stop(now + 0.18);
+            } else if (kind === 'clone') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(280, now);
+                osc.frequency.exponentialRampToValueAtTime(620, now + 0.18);
+                osc.frequency.exponentialRampToValueAtTime(420, now + 0.38);
+                gain.gain.setValueAtTime(0.26, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+                osc.start(now);
+                osc.stop(now + 0.42);
+            } else if (kind === 'blackhole') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(140, now);
+                osc.frequency.exponentialRampToValueAtTime(34, now + 0.72);
+                gain.gain.setValueAtTime(0.36, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.75);
+                osc.start(now);
+                osc.stop(now + 0.78);
             } else if (kind === 'upgrade') {
-                // Aufsteigender Fanfaren-Akkord für Schiffs-Upgrade & Subraum-Flug
                 osc.type = 'triangle';
                 osc.frequency.setValueAtTime(392, now);
                 osc.frequency.setValueAtTime(523.25, now + 0.08);
@@ -1242,7 +1390,7 @@
                 }
                 startLoop();
                 playSfx('ui');
-                showToast('Royalty-Free Retro-Synth & SFX aktiviert');
+                showToast('Situationsabhängige Retro-Synth-Musik & SFX aktiviert');
             } else {
                 musicEnabled = false;
                 stopLoop();
@@ -1282,145 +1430,129 @@
     });
 
     // =========================================================================
-    // 2. TOAST, MOBILE MENU & EXPEDITIONEN
+    // 2. NAVIGATION, TOAST, EXPEDITIONEN & BORDKARTEN-LOGIK
     // =========================================================================
-    let toastTimeout = null;
-    function showToast(msg) {
+    const EXPEDITIONS_DATA = [
+        {
+            id: 'venus',
+            region: 'innen',
+            badge: '3 Tage · Wolken-Salon',
+            title: 'Venus-Wolkenstadt',
+            desc: 'Schweben Sie über goldenen Perlmutt-Wolken in unseren schallgedämpften Panorama-Gondeln bei Venus-Mokka.',
+            price: '18 Credits',
+            destOption: 'Venus-Wolkenstadt (3 Tage)',
+            highlights: ['Abflug: Startrampe 4 · Jeden Dienstag', 'Inklusive Kristall-Kuppelhelm Mk. II', 'Abend-Konzert im Äther-Salon']
+        },
+        {
+            id: 'mars',
+            region: 'innen',
+            badge: '7 Tage · Abenteuer-Klasse',
+            title: 'Mars-Kanäle & Kristall-Oase',
+            desc: 'Erkunden Sie die roten Dünen und antiken Kristallgärten mit magnetischen Expeditionsstiefeln.',
+            price: '32 Credits',
+            destOption: 'Mars-Kanäle & Kristall-Oase (7 Tage)',
+            highlights: ['Geführte Wüsten-Exkursion im Rover', 'Vollpension im Grand-Hotel Syrtis', 'Persönliches Erinnerungs-Abzeichen']
+        },
+        {
+            id: 'mond',
+            region: 'innen',
+            badge: 'Wochenende · Klassiker',
+            title: 'Mond-Krater-Observatorium',
+            desc: 'Der ideale Einstieg in die Raumfahrt mit ungetrübtem Blick auf die aufgehende Erde.',
+            price: '12 Credits',
+            destOption: 'Mond-Krater-Observatorium (Wochenende)',
+            highlights: ['Direktflug mit der Valkyrie IV', 'Teleskop-Beobachtung im Tycho-Krater', 'Schwerelosigkeits-Tanzabend']
+        },
+        {
+            id: 'saturn',
+            region: 'aussen',
+            badge: '14 Tage · Luxus-Kreuzfahrt',
+            title: 'Saturn-Ring-Promenade',
+            desc: 'Gleiten Sie entlang der glitzernden Eisringe des Saturns – unsere beliebteste Fern-Expedition.',
+            price: '54 Credits',
+            destOption: 'Saturn-Ring-Promenade (14 Tage)',
+            highlights: ['Panoramadeck mit 360°-Kuppel', 'Außenbord-Spaziergang an Sicherheitsleine', 'Gala-Dinner mit Kapitänin Vance']
+        },
+        {
+            id: 'titan',
+            region: 'aussen',
+            badge: '18 Tage · Forscher-Route',
+            title: 'Titan-Bernsteinmeer',
+            desc: 'Entdecken Sie geheimnisvolle Küstenlinien unter dem sanft leuchtenden Orange-Himmel Titans.',
+            price: '68 Credits',
+            destOption: 'Titan-Bernsteinmeer (18 Tage)',
+            highlights: ['Forschungsboot auf dem Kraken-Meer', 'Satin-Druckanzug „Celeste“ inklusive', 'Wissenschaftliches Logbuch']
+        },
+        {
+            id: 'merkur',
+            region: 'innen',
+            badge: '5 Tage · Sonnen-Express',
+            title: 'Merkur-Sonnenwarte',
+            desc: 'Beobachten Sie Sonnenprotuberanzen sicher geschützt hinter dreifachen Kupfer-Reflektorschilden.',
+            price: '29 Credits',
+            destOption: 'Merkur-Sonnenwarte (5 Tage)',
+            highlights: ['Hitzeschild-Observatorium auf der Dämmerungslinie', 'Hochgeschwindigkeits-Ionenflug', 'Zertifikat für Sonnen-Pioniere']
+        }
+    ];
+
+    let toastTimer = null;
+    function showToast(message) {
         const toast = document.getElementById('retro-toast');
         const text = document.getElementById('retro-toast-text');
         if (!toast || !text) return;
-        text.textContent = msg;
+        text.textContent = message;
         toast.classList.remove('hidden');
-        if (toastTimeout) clearTimeout(toastTimeout);
-        toastTimeout = setTimeout(() => {
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
             toast.classList.add('hidden');
-        }, 3200);
+        }, 3600);
     }
 
     function toggleMobileMenu() {
         const menu = document.getElementById('mobile-menu');
         const btn = document.getElementById('mobile-menu-btn');
         if (!menu) return;
-        const isHidden = menu.classList.toggle('hidden');
-        if (btn) btn.setAttribute('aria-expanded', String(!isHidden));
+        const isHidden = menu.classList.contains('hidden');
+        menu.classList.toggle('hidden', !isHidden);
+        if (btn) btn.setAttribute('aria-expanded', String(isHidden));
     }
 
     function closeMobileMenu() {
         const menu = document.getElementById('mobile-menu');
         const btn = document.getElementById('mobile-menu-btn');
-        if (menu) menu.classList.add('hidden');
+        if (!menu) return;
+        menu.classList.add('hidden');
         if (btn) btn.setAttribute('aria-expanded', 'false');
     }
 
-    const EXPEDITIONS = [
-        {
-            id: 'venus',
-            region: 'innen',
-            badge: 'Innere Bahn · 3 Tage',
-            title: 'Venus-Wolkenstadt',
-            subtitle: 'Schwebende Terrassen über goldenen Perlmutt-Wolken',
-            price: '120 Credits',
-            ticketValue: 'Venus-Wolkenstadt (3 Tage)',
-            desc: 'Genießen Sie Schwerelosigkeits-Promenaden auf 52 km Höhe mit Blick auf den ewigen Abendstern und servierter Venus-Mokka-Spezialität.',
-            highlights: ['Abflug: Startrampe 4 · Jeden Dienstag', 'Inklusive Kristall-Kuppelhelm Mk. II', 'Panoramalounge mit Live-Theremin']
-        },
-        {
-            id: 'mars',
-            region: 'innen',
-            badge: 'Innere Bahn · 7 Tage',
-            title: 'Mars-Kanäle & Oase',
-            subtitle: 'Expedition zu den roten Terrassen von Schiaparelli',
-            price: '240 Credits',
-            ticketValue: 'Mars-Kanäle & Kristall-Oase (7 Tage)',
-            desc: 'Gleiten Sie mit unseren Atom-Schwebebarken entlang der historischen Kanäle und besuchen Sie die unterirdischen Kristallgärten.',
-            highlights: ['Abflug: Startrampe 2 · Jeden Freitag', 'Geführte Exkursion in Satin-Druckanzügen', 'Beobachtung beider Marsmonde Phobos & Deimos']
-        },
-        {
-            id: 'mond',
-            region: 'innen',
-            badge: 'Erdorbit · Wochenende',
-            title: 'Mond-Observatorium',
-            subtitle: 'Wochenend-Ausflug ins Mare Tranquillitatis',
-            price: '65 Credits',
-            ticketValue: 'Mond-Krater-Observatorium (Wochenende)',
-            desc: 'Der ideale Einstieg für angehende Raumreisende: Erdaufgang über dem Kraterrand und Tanz unter der großen Glaskuppel.',
-            highlights: ['Flugzeit: Nur 6 Stunden mit Valkyrie IV', 'Niedrige Schwerkraft (1/6 g) im Ballsaal', 'Stempel-Zertifikat für Erstflieger']
-        },
-        {
-            id: 'saturn',
-            region: 'aussen',
-            badge: 'Äußere Welten · 14 Tage',
-            title: 'Saturn-Ring-Promenade',
-            subtitle: 'Kreuzfahrt entlang der leuchtenden Eis- und Staubringe',
-            price: '480 Credits',
-            ticketValue: 'Saturn-Ring-Promenade (14 Tage)',
-            desc: 'Unsere prestigeträchtigste Luxus-Expedition führt Sie hautnah an die Cassini-Teilung mit unvergesslichem Blick auf den Ringplaneten.',
-            highlights: ['Salon-Kuppelkabine A1 inklusive', 'Astrogations-Vorträge von Prof. Pendelton', 'Sichere Passage durch den Asteroidengürtel']
-        },
-        {
-            id: 'titan',
-            region: 'aussen',
-            badge: 'Äußere Welten · 18 Tage',
-            title: 'Titan-Bernsteinmeer',
-            subtitle: 'Forschungs- & Genussreise zum größten Saturnmond',
-            price: '560 Credits',
-            ticketValue: 'Titan-Bernsteinmeer (18 Tage)',
-            desc: 'Erkunden Sie sanfte bernsteinfarbene Küstenlinien unter dichtem goldenem Dämmerungshimmel an Bord beheizter Kuppelschiffe.',
-            highlights: ['Spezial-Thermofutter für Satin-Anzüge', 'Exklusive Kleingruppe (max. 16 Gäste)', 'Unvergleichlicher Blick auf Saturn am Horizont']
-        },
-        {
-            id: 'merkur',
-            region: 'innen',
-            badge: 'Innere Bahn · 5 Tage',
-            title: 'Merkur-Sonnenwarte',
-            subtitle: 'Dämmerungszone zwischen ewigem Tag und Sternennacht',
-            price: '195 Credits',
-            ticketValue: 'Merkur-Sonnenwarte (5 Tage)',
-            desc: 'Beobachten Sie Sonnenprotuberanzen durch unsere speziell getönten Kupfer-Kristallfilter direkt aus der sicheren Terminator-Station.',
-            highlights: ['Doppelter Strahlungs- & Hitzeschild', 'Sonnenkorona-Fotografie-Atelier', 'Limitierte Plätze pro Umlaufbahn']
-        }
-    ];
-
     function filterExpeditions(region) {
-        const grid = document.getElementById('expeditions-grid');
-        if (!grid) return;
-
         document.querySelectorAll('.filter-btn').forEach(btn => {
-            const active = btn.getAttribute('data-filter') === region;
+            const active = btn.dataset.filter === region;
             btn.classList.toggle('bg-navy', active);
             btn.classList.toggle('text-ivory', active);
             btn.classList.toggle('bg-ivoryLight', !active);
             btn.classList.toggle('text-navy', !active);
         });
 
-        const list = region === 'alle'
-            ? EXPEDITIONS
-            : EXPEDITIONS.filter(item => item.region === region);
+        const grid = document.getElementById('expeditions-grid');
+        if (!grid) return;
+        const items = region === 'alle'
+            ? EXPEDITIONS_DATA
+            : EXPEDITIONS_DATA.filter(e => e.region === region);
 
-        if (list.length === 0) {
-            grid.innerHTML = `<div class="col-span-full pulp-card rounded-2xl p-6 text-center font-heading uppercase text-navy">Keine Expeditionen in dieser Kategorie gefunden.</div>`;
-            return;
-        }
-
-        grid.innerHTML = list.map(item => `
-        <article class="pulp-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
+        grid.innerHTML = items.map(exp => `
+        <article class="pulp-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
           <div class="space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="bg-copper text-ivoryLight font-heading text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded border border-navy font-bold">
-                ${item.badge}
-              </span>
-              <span class="font-display text-base text-navy">${item.price}</span>
-            </div>
-            <h3 class="font-display text-xl text-navy leading-snug">${item.title}</h3>
-            <p class="font-heading text-xs uppercase tracking-wider text-bronze font-bold">${item.subtitle}</p>
-            <p class="text-sm leading-relaxed text-navy/90">${item.desc}</p>
+            <span class="inline-block bg-copper text-ivoryLight font-heading text-[11px] uppercase tracking-widest px-2.5 py-0.5 rounded border border-navy font-bold">
+              ${exp.badge}
+            </span>
+            <h3 class="font-display text-xl text-navy leading-snug">${exp.title}</h3>
+            <p class="text-sm text-navy/90 leading-relaxed">${exp.desc}</p>
           </div>
-          <div class="pt-2 flex gap-2">
-            <button type="button" onclick="openScheduleModal('${item.id}')" class="flex-1 pulp-btn bg-ivoryLight hover:bg-ivoryDark text-navy font-heading uppercase text-xs font-bold py-2.5 px-3 rounded-xl shadow-pulp-sm">
-              Flugplan
-            </button>
-            <button type="button" onclick="selectDestinationForTicket('${item.ticketValue}')" class="flex-1 pulp-btn bg-navy hover:bg-copper text-ivoryLight font-heading uppercase text-xs font-bold py-2.5 px-3 rounded-xl shadow-pulp-sm">
-              Buchen
+          <div class="pt-3 border-t-2 border-navy/20 flex items-center justify-between gap-2">
+            <span class="font-display text-lg text-copper">${exp.price}</span>
+            <button type="button" onclick="openScheduleModal('${exp.id}')" class="pulp-btn bg-navy hover:bg-copper text-ivoryLight font-heading uppercase text-xs font-bold px-3.5 py-2 rounded-lg shadow-pulp-sm">
+              Flugplan &amp; Details
             </button>
           </div>
         </article>
@@ -1428,23 +1560,28 @@
     }
 
     function openScheduleModal(id) {
-        const item = EXPEDITIONS.find(e => e.id === id);
-        if (!item) return;
-        document.getElementById('modal-badge').textContent = item.badge;
-        document.getElementById('modal-title').textContent = item.title;
-        document.getElementById('modal-desc').textContent = item.desc;
-        document.getElementById('modal-price').textContent = item.price;
-        document.getElementById('modal-highlights').innerHTML = item.highlights
+        const exp = EXPEDITIONS_DATA.find(e => e.id === id);
+        const modal = document.getElementById('schedule-modal');
+        if (!exp || !modal) return;
+
+        document.getElementById('modal-badge').textContent = exp.badge;
+        document.getElementById('modal-title').textContent = exp.title;
+        document.getElementById('modal-desc').textContent = exp.desc;
+        document.getElementById('modal-price').textContent = exp.price;
+        document.getElementById('modal-highlights').innerHTML = exp.highlights
             .map(h => `<div class="font-heading text-xs uppercase tracking-wider text-navy">★ ${h}</div>`)
             .join('');
 
         const bookBtn = document.getElementById('modal-book-btn');
         bookBtn.onclick = () => {
+            const select = document.getElementById('passenger-dest');
+            if (select) select.value = exp.destOption;
+            document.getElementById('ticket-dest-out').textContent = exp.destOption;
             closeScheduleModal();
-            selectDestinationForTicket(item.ticketValue);
+            document.getElementById('bordkarte')?.scrollIntoView({ behavior: 'smooth' });
+            showToast(`Ziel „${exp.title}“ in Bordkarte übernommen!`);
         };
 
-        const modal = document.getElementById('schedule-modal');
         modal.classList.remove('hidden');
         modal.classList.add('flex');
     }
@@ -1456,33 +1593,23 @@
         modal.classList.remove('flex');
     }
 
-    function selectDestinationForTicket(ticketValue) {
-        const select = document.getElementById('passenger-dest');
-        const out = document.getElementById('ticket-dest-out');
-        if (select) select.value = ticketValue;
-        if (out) out.textContent = ticketValue;
-        const section = document.getElementById('bordkarte');
-        if (section) section.scrollIntoView({ behavior: 'smooth' });
-        showToast(`Ziel übernommen: ${ticketValue}`);
-    }
-
-    function generateTicket(e) {
-        e.preventDefault();
+    function generateTicket(event) {
+        event.preventDefault();
         const nameInput = document.getElementById('passenger-name');
         const destSelect = document.getElementById('passenger-dest');
-        const name = (nameInput.value || 'Valentina Nova').trim();
-        const dest = destSelect.value;
-        const codeNum = Math.floor(100 + Math.random() * 899);
+        const name = (nameInput?.value || 'Valentina Nova').trim();
+        const dest = destSelect?.value || 'Venus-Wolkenstadt (3 Tage)';
+        const randomNum = 1954 + Math.floor(Math.random() * 45);
 
         document.getElementById('ticket-name-out').textContent = name;
         document.getElementById('ticket-dest-out').textContent = dest;
-        document.getElementById('ticket-code-out').textContent = `Flug: AN-${codeNum}-VK`;
+        document.getElementById('ticket-code-out').textContent = `Flug: AN-${randomNum}-VK`;
         RetroAudio.playSfx('powerup');
-        showToast(`Bordkarte für ${name} gestempelt!`);
+        showToast(`Bordkarte für ${name} erfolgreich gestempelt!`);
     }
 
     // =========================================================================
-    // 3. FIXIERTES STERNEN-HINTERGRUND-CANVAS
+    // 3. FIXIERTES STERNEN-HINTERGRUND-CANVAS (PAUSIERT WÄHREND RADAR-SPIEL)
     // =========================================================================
     function initStarfield() {
         const canvas = document.getElementById('starfield-canvas');
@@ -1493,11 +1620,11 @@
         function resize() {
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
-            const count = Math.min(220, Math.floor((canvas.width * canvas.height) / 7500));
+            const count = Math.min(180, Math.floor((canvas.width * canvas.height) / 9000));
             stars = Array.from({ length: count }, () => ({
                 x: Math.random() * canvas.width,
                 y: Math.random() * canvas.height,
-                r: 0.6 + Math.random() * 1.6,
+                r: 0.6 + Math.random() * 1.5,
                 phase: Math.random() * Math.PI * 2,
                 speed: 0.012 + Math.random() * 0.025,
                 tint: Math.random() < 0.16 ? '#C86432' : '#EDE4D3'
@@ -1505,16 +1632,20 @@
         }
 
         function render() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            for (const s of stars) {
-                s.phase += s.speed;
-                ctx.globalAlpha = 0.35 + 0.55 * (0.5 + 0.5 * Math.sin(s.phase));
-                ctx.fillStyle = s.tint;
-                ctx.beginPath();
-                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-                ctx.fill();
+            // Performance-Schutz: Wenn das Minispiel läuft, pausiert das Hintergrund-Canvas
+            if (typeof GameState === 'undefined' || !GameState.running) {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < stars.length; i++) {
+                    const s = stars[i];
+                    s.phase += s.speed;
+                    ctx.globalAlpha = 0.35 + 0.55 * (0.5 + 0.5 * Math.sin(s.phase));
+                    ctx.fillStyle = s.tint;
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.globalAlpha = 1;
             }
-            ctx.globalAlpha = 1;
             requestAnimationFrame(render);
         }
 
@@ -1578,25 +1709,44 @@
         lives: 3,
         maxLives: 5,
         hullArmor: 0,
-        maxHullArmor: 4,
+        maxHullArmor: 12,
         upgradeLevel: 0,
-        maxUpgradeLevel: 5,
+        maxUpgradeLevel: 6,
+        droneCount: 0,
+        maxDrones: 4,
+        shieldUpgradeLevel: 1,
+        maxShieldUpgradeLevel: 6,
         subspaceTimer: 0,
         autoWeaponCooldown: 0,
         pulseCharges: 0,
         maxPulseCharges: 3,
+        pulseOverloadTimer: 0,
+        pulseOverloadMaxTimer: 420,
         slowMoTimer: 0,
         shieldTimer: 0,
+        shieldMaxTimer: 360,
         laserTimer: 0,
         laserCooldown: 0,
+        megaBeamTimer: 0,
+        megaBeamMaxTimer: 320,
         invulnTimer: 0,
         sectorIndex: 0,
+        sectorTimer: 0,
+        sectorDuration: 1320,
+        cachedBgIndex: -1,
+        cachedBgGrad: null,
         sectorBannerTimer: 0,
         sectorBannerText: '',
         nextBossScore: 10000,
         bossCount: 0,
         boss: null,
+        shadowClone: null,
+        blackHoles: [],
         drones: [],
+        damageMultiplier: 1,
+        maxDamageMultiplier: 3,
+        damageMultTimer: 0,
+        damageMultMaxTimer: 600,
         frame: 0,
         ship: { x: 95, y: 195, targetX: 95, targetY: 195, r: 17 },
         keys: {},
@@ -1659,21 +1809,32 @@
         GameState.lives = 3;
         GameState.hullArmor = 0;
         GameState.upgradeLevel = 0;
+        GameState.droneCount = 0;
+        GameState.shieldUpgradeLevel = 1;
         GameState.subspaceTimer = 0;
         GameState.autoWeaponCooldown = 0;
         GameState.pulseCharges = 0;
+        GameState.pulseOverloadTimer = 0;
         GameState.slowMoTimer = 0;
         GameState.shieldTimer = 0;
+        GameState.shieldMaxTimer = 360;
         GameState.laserTimer = 0;
         GameState.laserCooldown = 0;
+        GameState.megaBeamTimer = 0;
         GameState.invulnTimer = 45;
         GameState.sectorIndex = 0;
-        GameState.sectorBannerTimer = 140;
-        GameState.sectorBannerText = SECTORS[0].name;
+        GameState.sectorTimer = 0;
+        GameState.cachedBgIndex = -1;
+        GameState.sectorBannerTimer = 0;
+        GameState.sectorBannerText = '';
         GameState.nextBossScore = 10000;
         GameState.bossCount = 0;
         GameState.boss = null;
+        GameState.shadowClone = null;
+        GameState.blackHoles = [];
         GameState.drones = [];
+        GameState.damageMultiplier = 1;
+        GameState.damageMultTimer = 0;
         GameState.frame = 0;
         GameState.ship = { x: 95, y: 195, targetX: 95, targetY: 195, r: 17 };
         GameState.asteroids = [];
@@ -1691,6 +1852,31 @@
         updateGameHud();
         RetroAudio.playSfx('powerup');
         GameState.rafId = requestAnimationFrame(gameLoop);
+    }
+    function spawnParticles(x, y, color, count = 10) {
+        // Performance-Deckel: Maximal 90 aktive Partikel gleichzeitig
+        const allowed = Math.min(count, Math.max(0, 90 - GameState.particles.length));
+        for (let i = 0; i < allowed; i++) {
+            const ang = (Math.PI * 2 * i) / Math.max(1, allowed) + Math.random() * 0.4;
+            const spd = 1.4 + Math.random() * 3.2;
+            GameState.particles.push({
+                x,
+                y,
+                vx: Math.cos(ang) * spd,
+                vy: Math.sin(ang) * spd,
+                life: 20 + Math.floor(Math.random() * 12),
+                maxLife: 32,
+                r: 2 + Math.random() * 2.2,
+                color
+            });
+        }
+    }
+
+    function addFloatingText(x, y, text, color = '#EDE4D3') {
+        if (GameState.floatingTexts.length > 18) {
+            GameState.floatingTexts.shift();
+        }
+        GameState.floatingTexts.push({ x, y, text, color, life: 44 });
     }
 
     function endGame() {
@@ -1711,27 +1897,6 @@
             `Erreichte Punktzahl: <strong>${GameState.score} Punkte</strong> (${SECTORS[GameState.sectorIndex].name})<br/>Bisheriger Rekord: <strong>${GameState.best} Punkte</strong>`;
         document.getElementById('game-start-btn').textContent = '🔄 Erneut starten';
         document.getElementById('game-overlay').classList.remove('hidden');
-    }
-
-    function spawnParticles(x, y, color, count = 12) {
-        for (let i = 0; i < count; i++) {
-            const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
-            const spd = 1.4 + Math.random() * 3.4;
-            GameState.particles.push({
-                x,
-                y,
-                vx: Math.cos(ang) * spd,
-                vy: Math.sin(ang) * spd,
-                life: 24 + Math.floor(Math.random() * 14),
-                maxLife: 38,
-                r: 2 + Math.random() * 2.5,
-                color
-            });
-        }
-    }
-
-    function addFloatingText(x, y, text, color = '#EDE4D3') {
-        GameState.floatingTexts.push({ x, y, text, color, life: 48 });
     }
 
     function createAsteroid() {
@@ -1772,32 +1937,57 @@
     }
 
     function createPowerup() {
-        const types = [
-            { type: 'pulse', icon: '⚡', color: '#C86432', ring: '#F6F0E4' },
-            { type: 'shield', icon: '🛡️', color: '#287D8C', ring: '#9FE8FA' },
-            { type: 'laser', icon: '🔫', color: '#A34B20', ring: '#FF9E73' },
-            { type: 'slowmo', icon: '⏳', color: '#1F6F78', ring: '#6FE3EA' },
-            { type: 'life', icon: '♥', color: '#B83B2B', ring: '#FFD166' }
+        // Gewichtete Auswahl: Leben-Power-up (♥) deutlich präsenter (besonders wenn Leben < maxLives), Schatten-Klon selten
+        const lifeWeight = GameState.lives < GameState.maxLives ? 36 : 26;
+        const weightedPool = [
+            { type: 'life', icon: '♥', color: '#B83B2B', ring: '#FFD166', weight: lifeWeight },
+            { type: 'pulse', icon: '⚡', color: '#C86432', ring: '#F6F0E4', weight: 16 },
+            { type: 'shield', icon: '🛡️', color: '#287D8C', ring: '#9FE8FA', weight: 16 },
+            { type: 'laser', icon: '🔫', color: '#A34B20', ring: '#FF9E73', weight: 15 },
+            { type: 'dmgboost', icon: '⚔️', color: '#8C2F1B', ring: '#FFD166', weight: 14 },
+            { type: 'nuke', icon: '💥', color: '#A8381E', ring: '#FFF3B0', weight: 11 },
+            { type: 'slowmo', icon: '⏳', color: '#1F6F78', ring: '#6FE3EA', weight: 13 },
+            { type: 'megabeam', icon: '☢️', color: '#7D2842', ring: '#FF5E9C', weight: 10 },
+            { type: 'blackhole', icon: '🕳️', color: '#190E26', ring: '#C49BFF', weight: GameState.boss ? 13 : 7 },
+            { type: 'clone', icon: '👤', color: '#2E2647', ring: '#B69EFF', weight: 4 }
         ];
-        const pick = types[Math.floor(Math.random() * types.length)];
+
+        const totalWeight = weightedPool.reduce((sum, item) => sum + item.weight, 0);
+        let roll = Math.random() * totalWeight;
+        let pick = weightedPool[0];
+        for (const item of weightedPool) {
+            if (roll < item.weight) {
+                pick = item;
+                break;
+            }
+            roll -= item.weight;
+        }
+
         GameState.powerups.push({
             x: 665,
             y: 36 + Math.random() * (390 - 72),
             r: 16,
             vx: -2.4,
             bob: Math.random() * Math.PI * 2,
-            ...pick
+            type: pick.type,
+            icon: pick.icon,
+            color: pick.color,
+            ring: pick.ring
         });
     }
 
     function triggerPulseBoost() {
         if (!GameState.running) return;
-        if (GameState.pulseCharges <= 0) {
+        if (GameState.pulseOverloadTimer > 0) {
+            GameState.pulseOverloadTimer = 0;
+            GameState.pulseCharges = 0;
+        } else if (GameState.pulseCharges <= 0) {
             addFloatingText(GameState.ship.x + 24, GameState.ship.y - 16, '⚡ Power-up benötigt!', '#F29C50');
             return;
+        } else {
+            GameState.pulseCharges--;
         }
 
-        GameState.pulseCharges--;
         GameState.pulseWaves.push({
             x: GameState.ship.x,
             y: GameState.ship.y,
@@ -1820,6 +2010,18 @@
             hullEl.textContent = `${GameState.hullArmor}/${GameState.maxHullArmor}`;
         }
 
+        const dronesEl = document.getElementById('hud-drones');
+        if (dronesEl) {
+            dronesEl.textContent = `${GameState.droneCount}/${GameState.maxDrones}`;
+        }
+
+        const dmgEl = document.getElementById('hud-dmg');
+        if (dmgEl) {
+            dmgEl.textContent = `${GameState.damageMultiplier}×`;
+            dmgEl.classList.toggle('text-[#FFD166]', GameState.damageMultiplier > 1);
+            dmgEl.classList.toggle('text-[#FF9E73]', GameState.damageMultiplier === 1);
+        }
+
         const upgEl = document.getElementById('hud-upgrade');
         if (upgEl) {
             const labels = [
@@ -1827,7 +2029,8 @@
                 'Mk.II · Laser',
                 'Mk.III · Plasma',
                 'Mk.IV · Elektro',
-                'Mk.V · Drohnen',
+                'Mk.V · Drohne+',
+                'Mk.VI · Schwarm',
                 'MAX · Subraum'
             ];
             upgEl.textContent = labels[GameState.upgradeLevel] || 'Mk.I · Basis';
@@ -1839,121 +2042,171 @@
         const bestEl = document.getElementById('hud-best');
         if (bestEl) bestEl.textContent = String(Math.max(GameState.best, GameState.score));
 
-        // Sektor-Wechsel-Anzeige alle 1.000 Punkte
-        const sectorIdx = Math.floor(GameState.score / 1000) % SECTORS.length;
-        const sectorProgress = GameState.score % 1000;
+        // Sektor-Wechsel-Anzeige nach Flugzeit (alle 22 Sekunden)
         const sectorBadge = document.getElementById('hud-sector-badge');
         const sectorNext = document.getElementById('hud-sector-next');
         const sectorBar = document.getElementById('hud-sector-bar');
-        if (sectorBadge) sectorBadge.textContent = SECTORS[sectorIdx].name;
-        if (sectorNext) sectorNext.textContent = `${sectorProgress} / 1000`;
-        if (sectorBar) sectorBar.style.width = `${(sectorProgress / 1000) * 100}%`;
-
-        // Zeitlupe HUD (fester Platz, kein Layout-Sprung)
-        const chronoBadge = document.getElementById('chrono-hud-badge');
-        const chronoBar = document.getElementById('chrono-hud-bar');
-        if (chronoBadge && chronoBar) {
-            if (GameState.slowMoTimer > 0) {
-                chronoBadge.classList.remove('opacity-40');
-                chronoBadge.classList.add('opacity-100', 'bg-[#163D47]', 'border-[#56C2C9]');
-                chronoBar.style.width = `${Math.min(100, (GameState.slowMoTimer / 360) * 100)}%`;
-            } else {
-                chronoBadge.classList.add('opacity-40');
-                chronoBadge.classList.remove('opacity-100', 'bg-[#163D47]', 'border-[#56C2C9]');
-                chronoBar.style.width = '0%';
-            }
+        if (sectorBadge) {
+            sectorBadge.textContent = GameState.subspaceTimer > 0
+                ? 'Subraum-Tunnel · Hyperraum'
+                : SECTORS[GameState.sectorIndex].name;
+        }
+        if (sectorNext) {
+            const remSec = Math.max(1, Math.ceil((GameState.sectorDuration - GameState.sectorTimer) / 60));
+            sectorNext.textContent = GameState.subspaceTimer > 0 ? 'WARP' : `${remSec}s`;
+        }
+        if (sectorBar) {
+            sectorBar.style.width = `${Math.min(100, (GameState.sectorTimer / GameState.sectorDuration) * 100)}%`;
         }
 
-        // Schutzschild HUD (fester Platz, blinkt rot-türkis kurz vor Ablauf)
+        // Schutzschild HUD mit dauerhafter Schild-Upgrade-Stufe (S.1 bis S.6)
         const shieldBadge = document.getElementById('shield-hud-badge');
+        const shieldLabel = document.getElementById('shield-hud-label');
         const shieldBar = document.getElementById('shield-hud-bar');
+        if (shieldLabel) {
+            shieldLabel.textContent = `🛡️ S.${GameState.shieldUpgradeLevel}`;
+        }
         if (shieldBadge && shieldBar) {
             if (GameState.shieldTimer > 0) {
                 const expiring = GameState.shieldTimer <= 95;
                 shieldBadge.classList.remove('opacity-40');
                 shieldBadge.classList.add('opacity-100', 'bg-[#1B3942]');
-                shieldBadge.classList.toggle('border-[#FF9E73]', expiring && Math.floor(GameState.shieldTimer / 8) % 2 === 0);
-                shieldBadge.classList.toggle('border-[#9FE8FA]', !(expiring && Math.floor(GameState.shieldTimer / 8) % 2 === 0));
-                shieldBar.style.width = `${Math.min(100, (GameState.shieldTimer / 360) * 100)}%`;
+                shieldBadge.classList.toggle('border-[#FFD166]', expiring);
+                shieldBadge.classList.toggle('border-[#9FE8FA]', !expiring);
+                shieldBar.classList.toggle('bg-[#FFD166]', expiring);
+                shieldBar.classList.toggle('bg-[#9FE8FA]', !expiring);
+                shieldBar.style.width = `${Math.min(100, (GameState.shieldTimer / GameState.shieldMaxTimer) * 100)}%`;
             } else {
                 shieldBadge.classList.add('opacity-40');
-                shieldBadge.classList.remove('opacity-100', 'bg-[#1B3942]', 'border-[#9FE8FA]', 'border-[#FF9E73]');
+                shieldBadge.classList.remove('opacity-100', 'bg-[#1B3942]', 'border-[#FFD166]', 'border-[#9FE8FA]');
+                shieldBar.classList.remove('bg-[#FFD166]');
+                shieldBar.classList.add('bg-[#9FE8FA]');
                 shieldBar.style.width = '0%';
             }
         }
 
-        // Laser-Kanone HUD (fester Platz, kein Layout-Sprung)
+        // Laser-Kanone & Ultimativer Omega-Strahl HUD
         const laserBadge = document.getElementById('laser-hud-badge');
+        const laserLabel = document.getElementById('laser-hud-label');
         const laserBar = document.getElementById('laser-hud-bar');
-        if (laserBadge && laserBar) {
-            if (GameState.laserTimer > 0) {
+        if (laserBadge && laserLabel && laserBar) {
+            if (GameState.megaBeamTimer > 0) {
                 laserBadge.classList.remove('opacity-40');
-                laserBadge.classList.add('opacity-100', 'bg-[#3D1D14]', 'border-[#FF7A45]');
+                laserBadge.classList.add('opacity-100', 'bg-[#4D172B]');
+                laserLabel.textContent = '☢️ OMEGA';
+                laserBar.style.width = `${Math.min(100, (GameState.megaBeamTimer / GameState.megaBeamMaxTimer) * 100)}%`;
+            } else if (GameState.laserTimer > 0) {
+                laserBadge.classList.remove('opacity-40', 'bg-[#4D172B]');
+                laserBadge.classList.add('opacity-100', 'bg-[#3D1D14]');
+                laserLabel.textContent = '🔫 Laser';
                 laserBar.style.width = `${Math.min(100, (GameState.laserTimer / 420) * 100)}%`;
             } else {
                 laserBadge.classList.add('opacity-40');
-                laserBadge.classList.remove('opacity-100', 'bg-[#3D1D14]', 'border-[#FF7A45]');
+                laserBadge.classList.remove('opacity-100', 'bg-[#3D1D14]', 'bg-[#4D172B]');
+                laserLabel.textContent = '🔫 Laser';
                 laserBar.style.width = '0%';
             }
         }
 
-        // Subraum-Flug HUD (Peak-Upgrade)
+        // Subraum-Flug HUD
         const subBadge = document.getElementById('subspace-hud-badge');
         const subBar = document.getElementById('subspace-hud-bar');
         if (subBadge && subBar) {
             if (GameState.subspaceTimer > 0) {
                 subBadge.classList.remove('opacity-40');
-                subBadge.classList.add('opacity-100', 'bg-[#2E1A3B]', 'border-[#FFD166]');
+                subBadge.classList.add('opacity-100', 'bg-[#2E1A3B]');
                 subBar.style.width = `${Math.min(100, (GameState.subspaceTimer / 480) * 100)}%`;
             } else {
                 subBadge.classList.add('opacity-40');
-                subBadge.classList.remove('opacity-100', 'bg-[#2E1A3B]', 'border-[#FFD166]');
+                subBadge.classList.remove('opacity-100', 'bg-[#2E1A3B]');
                 subBar.style.width = '0%';
             }
         }
 
-        // Impuls-Boost Anzeige (feste Breite, kein Zeilenumbruch)
+        // Impuls-Boost & Waffen-Überladung Anzeige
         const pulseBar = document.getElementById('pulse-charge-bar');
         const pulseLabel = document.getElementById('pulse-charge-label');
         const pulseBtn = document.getElementById('impuls-boost-btn');
         if (pulseBar && pulseLabel && pulseBtn) {
-            const pct = (GameState.pulseCharges / GameState.maxPulseCharges) * 100;
-            pulseBar.style.width = `${pct}%`;
-            pulseLabel.textContent = `${GameState.pulseCharges}×`;
-            if (GameState.pulseCharges > 0) {
+            if (GameState.pulseOverloadTimer > 0) {
+                const ovPct = (GameState.pulseOverloadTimer / GameState.pulseOverloadMaxTimer) * 100;
+                pulseBar.style.width = `${ovPct}%`;
+                pulseBar.classList.remove('bg-copper');
+                pulseBar.classList.add('bg-[#FFD166]');
+                pulseLabel.textContent = 'OVER!';
+                pulseLabel.classList.add('text-[#FFD166]');
                 pulseBtn.disabled = false;
                 pulseBtn.classList.remove('opacity-55', 'cursor-not-allowed');
-                pulseBtn.textContent = `⚡ Impuls zünden (${GameState.pulseCharges}×)`;
+                pulseBtn.textContent = '🔥 WAFFEN ÜBERLADEN!';
             } else {
-                pulseBtn.disabled = true;
-                pulseBtn.classList.add('opacity-55', 'cursor-not-allowed');
-                pulseBtn.textContent = '⚡ Impuls (0× bereit)';
+                const pct = (GameState.pulseCharges / GameState.maxPulseCharges) * 100;
+                pulseBar.style.width = `${pct}%`;
+                pulseBar.classList.remove('bg-[#FFD166]');
+                pulseBar.classList.add('bg-copper');
+                pulseLabel.textContent = `${GameState.pulseCharges}/${GameState.maxPulseCharges}`;
+                pulseLabel.classList.remove('text-[#FFD166]');
+                if (GameState.pulseCharges > 0) {
+                    pulseBtn.disabled = false;
+                    pulseBtn.classList.remove('opacity-55', 'cursor-not-allowed');
+                    pulseBtn.textContent = `⚡ Impuls zünden (${GameState.pulseCharges}×)`;
+                } else {
+                    pulseBtn.disabled = true;
+                    pulseBtn.classList.add('opacity-55', 'cursor-not-allowed');
+                    pulseBtn.textContent = '⚡ Impuls (0× bereit)';
+                }
             }
         }
     }
 
     function drawSectorBackdrop(ctx, w, h) {
+        // Im Subraum keine Planeten, Monde oder Sektoren zeichnen – reiner Hyperraum-Tunnel mit Streifenmuster!
+        if (GameState.subspaceTimer > 0) {
+            ctx.fillStyle = '#070D14';
+            ctx.fillRect(0, 0, w, h);
+
+            ctx.save();
+            for (let s = 0; s < 34; s++) {
+                const sy = ((s * 23 + Math.floor(s * 7.3)) % (h - 12)) + 6;
+                const speed = 18 + (s % 5) * 6;
+                const len = 65 + (s % 4) * 38;
+                const sx = w - ((GameState.frame * speed + s * 83) % (w + len + 40));
+                ctx.strokeStyle = s % 3 === 0
+                    ? 'rgba(255, 209, 102, 0.52)'
+                    : (s % 2 === 0 ? 'rgba(111, 227, 234, 0.45)' : 'rgba(237, 228, 211, 0.32)');
+                ctx.lineWidth = s % 4 === 0 ? 2.6 : 1.5;
+                ctx.beginPath();
+                ctx.moveTo(sx, sy);
+                ctx.lineTo(sx + len, sy);
+                ctx.stroke();
+            }
+            ctx.restore();
+            return;
+        }
+
         const sector = SECTORS[GameState.sectorIndex];
-        const grad = ctx.createLinearGradient(0, 0, 0, h);
-        grad.addColorStop(0, sector.bgTop);
-        grad.addColorStop(1, sector.bgBottom);
-        ctx.fillStyle = grad;
+        if (GameState.cachedBgIndex !== GameState.sectorIndex || !GameState.cachedBgGrad) {
+            const grad = ctx.createLinearGradient(0, 0, 0, h);
+            grad.addColorStop(0, sector.bgTop);
+            grad.addColorStop(1, sector.bgBottom);
+            GameState.cachedBgGrad = grad;
+            GameState.cachedBgIndex = GameState.sectorIndex;
+        }
+        ctx.fillStyle = GameState.cachedBgGrad;
         ctx.fillRect(0, 0, w, h);
 
         // Kosmischer Nebel-Schimmer
-        const nebGrad = ctx.createRadialGradient(w * 0.72, h * 0.34, 20, w * 0.72, h * 0.34, 230);
-        nebGrad.addColorStop(0, sector.nebula);
-        nebGrad.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = nebGrad;
-        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = sector.nebula;
+        ctx.beginPath();
+        ctx.arc(w * 0.72, h * 0.34, 175, 0, Math.PI * 2);
+        ctx.fill();
 
-        // Sektor-spezifische Strukturen (Planeten, Monde, Nebel, ferne Schiffe)
+        // Sektor-spezifische Strukturen (Planeten, Monde, Schiffe, Finsternis)
         ctx.save();
         if (sector.feature === 'ringed_planet') {
             ctx.translate(515, 92);
             ctx.fillStyle = '#C86432';
             ctx.beginPath();
-            ctx.arc(0, 0, 30, 0, Math.PI * 2);
+            ctx.arc(0, 0, 28, 0, Math.PI * 2);
             ctx.fill();
             ctx.strokeStyle = '#EDE4D3';
             ctx.lineWidth = 3;
@@ -2141,11 +2394,11 @@
             ctx.strokeRect(6, 8.5, 11, 3.5);
         }
 
-        // Permanente Hüllenpanzerung (aus überschüssigen Herzen aufgebaut)
+        // Permanente Hüllenpanzerung (aus überschüssigen Herzen aufgebaut, bis Stufe 12)
         if (GameState.hullArmor > 0) {
             ctx.save();
-            ctx.strokeStyle = '#6FE3EA';
-            ctx.lineWidth = 1.5 + GameState.hullArmor * 0.6;
+            ctx.strokeStyle = GameState.hullArmor >= 7 ? '#FFD166' : '#6FE3EA';
+            ctx.lineWidth = Math.min(5, 1.4 + GameState.hullArmor * 0.32);
             ctx.setLineDash([7, 4]);
             ctx.beginPath();
             ctx.arc(0, 0, r + 5, 0, Math.PI * 2);
@@ -2161,27 +2414,32 @@
             ctx.beginPath();
             ctx.arc(0, 0, r + 13 + Math.sin(GameState.frame * 0.4) * 3, 0, Math.PI * 2);
             ctx.stroke();
-            ctx.fillStyle = 'rgba(255, 209, 102, 0.22)';
-            ctx.beginPath();
-            ctx.arc(0, 0, r + 13, 0, Math.PI * 2);
-            ctx.fill();
             ctx.restore();
         }
 
-        // Aktiver undurchdringbarer Schutzschild (pulsiert sichtbar kurz vor Ablauf)
+        // Aktiver undurchdringbarer Schutzschild (Radius & Energie-Ringe wachsen mit Schild-Upgrade-Stufe!)
         if (GameState.shieldTimer > 0) {
             const isExpiring = GameState.shieldTimer <= 95;
             const blinkOn = !isExpiring || Math.floor(GameState.shieldTimer / 7) % 2 === 0;
             if (blinkOn) {
+                const shieldRad = r + 8 + GameState.shieldUpgradeLevel * 3 + Math.sin(GameState.frame * 0.25) * 2;
                 ctx.strokeStyle = isExpiring ? '#FFD166' : '#9FE8FA';
-                ctx.lineWidth = 3;
+                ctx.lineWidth = 2.5 + GameState.shieldUpgradeLevel * 0.5;
                 ctx.beginPath();
-                ctx.arc(0, 0, r + 9 + Math.sin(GameState.frame * 0.25) * 2, 0, Math.PI * 2);
+                ctx.arc(0, 0, shieldRad, 0, Math.PI * 2);
                 ctx.stroke();
+
+                if (GameState.shieldUpgradeLevel >= 2) {
+                    ctx.strokeStyle = isExpiring ? 'rgba(255, 209, 102, 0.55)' : 'rgba(111, 227, 234, 0.55)';
+                    ctx.lineWidth = 1.6;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, shieldRad - 4, 0, Math.PI * 2);
+                    ctx.stroke();
+                }
 
                 ctx.fillStyle = isExpiring ? 'rgba(255, 209, 102, 0.18)' : 'rgba(159, 232, 250, 0.16)';
                 ctx.beginPath();
-                ctx.arc(0, 0, r + 9, 0, Math.PI * 2);
+                ctx.arc(0, 0, shieldRad, 0, Math.PI * 2);
                 ctx.fill();
             }
         }
@@ -2335,9 +2593,9 @@
             const idx = GameState.drones.length;
             GameState.drones.push({
                 x: GameState.ship.x,
-                y: GameState.ship.y + (idx === 0 ? -34 : 34),
-                angle: idx * Math.PI,
-                fireCooldown: 18 + idx * 9
+                y: GameState.ship.y + (idx % 2 === 0 ? -34 : 34),
+                angle: (idx * Math.PI * 2) / Math.max(1, targetCount),
+                fireCooldown: 12 + idx * 6
             });
         }
         if (GameState.drones.length > targetCount) {
@@ -2346,58 +2604,78 @@
     }
 
     function updateAndDrawDrones(ctx) {
-        const desiredDrones = GameState.upgradeLevel >= 4 ? 2 : 0;
+        const desiredDrones = GameState.droneCount;
         ensureDronesCount(desiredDrones);
         if (GameState.drones.length === 0) return;
 
+        const total = GameState.drones.length;
+        const claimedTargets = new Set();
+
         GameState.drones.forEach((dr, idx) => {
             dr.angle += 0.055;
-            // Prüfen, ob ein Power-up oder Bonus-Orb in der Nähe ist, das die Drohne aktiv einsammeln soll
+            // Jede Drohne sucht sich gezielt ein eigenes erreichbares Power-up oder Bonus-Orb
             let targetItem = null;
-            let bestDist = 310;
+            let bestDist = 360;
             for (const p of GameState.powerups) {
+                if (claimedTargets.has(p)) continue;
                 const d = Math.hypot(p.x - dr.x, p.y - dr.y);
-                if (d < bestDist) {
+                if (d < bestDist && p.x > 16) {
                     bestDist = d;
                     targetItem = p;
                 }
             }
             if (!targetItem) {
                 for (const orb of GameState.bonusOrbs) {
+                    if (claimedTargets.has(orb)) continue;
                     const d = Math.hypot(orb.x - dr.x, orb.y - dr.y);
-                    if (d < bestDist) {
+                    if (d < bestDist && orb.x > 16) {
                         bestDist = d;
                         targetItem = orb;
                     }
                 }
             }
+            if (targetItem) {
+                claimedTargets.add(targetItem);
+            }
 
-            const homeX = GameState.ship.x + Math.cos(dr.angle + idx * Math.PI) * 34;
-            const homeY = GameState.ship.y + Math.sin(dr.angle + idx * Math.PI) * 38;
+            const orbitPhase = dr.angle + (idx * Math.PI * 2) / total;
+            const homeX = GameState.ship.x + Math.cos(orbitPhase) * (34 + total * 2);
+            const homeY = GameState.ship.y + Math.sin(orbitPhase) * (38 + total * 2);
             const destX = targetItem ? targetItem.x : homeX;
             const destY = targetItem ? targetItem.y : homeY;
 
-            dr.x += (destX - dr.x) * (targetItem ? 0.14 : 0.18);
-            dr.y += (destY - dr.y) * (targetItem ? 0.14 : 0.18);
+            const lerpRate = targetItem ? 0.16 : 0.18;
+            dr.x += (destX - dr.x) * lerpRate;
+            dr.y += (destY - dr.y) * lerpRate;
 
-            // Automatisches Feuern der Drohne auf Asteroiden oder den Boss
+            // Automatisches Feuern der Drohne auf Asteroiden oder den Boss (schneller & stärker bei Impuls-Überladung)
+            const overloaded = GameState.pulseOverloadTimer > 0;
             if (dr.fireCooldown > 0) {
                 dr.fireCooldown--;
             } else if (GameState.asteroids.length > 0 || GameState.boss) {
                 GameState.lasers.push({
                     x: dr.x + 10,
                     y: dr.y,
-                    vx: 10.5,
+                    vx: overloaded ? 13.0 : 10.8,
                     vy: 0,
                     kind: 'drone_laser',
-                    color: '#6FE3EA'
+                    color: overloaded ? '#FFD166' : '#6FE3EA',
+                    overloaded
                 });
-                dr.fireCooldown = 22;
+                dr.fireCooldown = overloaded ? 12 : 20;
             }
 
             // Drohne zeichnen (kleine 1950er Atom-Untertasse)
             ctx.save();
             ctx.translate(dr.x, dr.y);
+            if (targetItem) {
+                ctx.strokeStyle = 'rgba(111, 227, 234, 0.35)';
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.lineTo(targetItem.x - dr.x, targetItem.y - dr.y);
+                ctx.stroke();
+            }
             ctx.fillStyle = '#EDE4D3';
             ctx.strokeStyle = '#17323A';
             ctx.lineWidth = 1.6;
@@ -2413,6 +2691,203 @@
             ctx.stroke();
             ctx.restore();
         });
+    }
+
+    function updateAndDrawShadowClone(ctx, w, h) {
+        const sc = GameState.shadowClone;
+        if (!sc) return;
+
+        sc.timer--;
+        if (sc.timer <= 0) {
+            spawnParticles(sc.x, sc.y, '#B69EFF', 16);
+            GameState.shadowClone = null;
+            return;
+        }
+
+        // Position des Schatten-Klons: hält sich seitlich (oben oder unten) in sicherem Abstand neben dem Schiff auf
+        const sideDir = GameState.ship.y > h * 0.5 ? -1 : 1;
+        const targetX = Math.max(40, Math.min(w - 60, GameState.ship.x + 12));
+        const targetY = Math.max(36, Math.min(h - 36, GameState.ship.y + sideDir * 105 + Math.sin(GameState.frame * 0.06) * 14));
+        sc.x += (targetX - sc.x) * 0.12;
+        sc.y += (targetY - sc.y) * 0.12;
+
+        // Schatten-Klon feuert mit dem kopierten Upgrade-Stand (zum Klonen-Zeitpunkt)
+        if (sc.cooldown > 0) {
+            sc.cooldown--;
+        } else {
+            const sx = sc.x + 22;
+            const sy = sc.y;
+            const lvl = sc.upgradeLevel;
+            if (lvl <= 1) {
+                GameState.lasers.push({ x: sx, y: sy, vx: 11.5, vy: 0, kind: 'laser', color: '#B69EFF', overloaded: false });
+                sc.cooldown = 18;
+            } else if (lvl === 2) {
+                GameState.lasers.push({ x: sx, y: sy - 6, vx: 9.2, vy: -0.3, kind: 'plasma', color: '#B69EFF', overloaded: false });
+                GameState.lasers.push({ x: sx, y: sy + 6, vx: 9.2, vy: 0.3, kind: 'plasma', color: '#B69EFF', overloaded: false });
+                sc.cooldown = 21;
+            } else {
+                GameState.lasers.push({ x: sx, y: sy, vx: 10.6, vy: 0, kind: 'electro', color: '#B69EFF', overloaded: false });
+                GameState.lasers.push({ x: sx, y: sy - 8, vx: 10.2, vy: -1.0, kind: 'electro', color: '#B69EFF', overloaded: false });
+                GameState.lasers.push({ x: sx, y: sy + 8, vx: 10.2, vy: 1.0, kind: 'electro', color: '#B69EFF', overloaded: false });
+                sc.cooldown = 18;
+            }
+            // Kopierte Schatten-Drohnen feuern ebenfalls mit!
+            for (let d = 0; d < sc.droneCount; d++) {
+                const ang = GameState.frame * 0.08 + (d * Math.PI * 2) / Math.max(1, sc.droneCount);
+                const dx = sc.x + Math.cos(ang) * 28;
+                const dy = sc.y + Math.sin(ang) * 32;
+                GameState.lasers.push({ x: dx + 8, y: dy, vx: 10.5, vy: 0, kind: 'drone_laser', color: '#B69EFF', overloaded: false });
+            }
+        }
+
+        // Spektrales Abbild der Valkyrie IV zeichnen (identische Silhouette & Upgrade-Optik)
+        ctx.save();
+        ctx.translate(sc.x, sc.y);
+        ctx.globalAlpha = 0.72 + Math.sin(GameState.frame * 0.2) * 0.12;
+
+        // Schubstrahl (violett-ätherisch)
+        const flameLen = 19 + Math.sin(GameState.frame * 0.45) * 4;
+        ctx.fillStyle = 'rgba(182, 158, 255, 0.75)';
+        ctx.beginPath();
+        ctx.moveTo(-15, -6);
+        ctx.lineTo(-15 - flameLen, 0);
+        ctx.lineTo(-15, 6);
+        ctx.closePath();
+        ctx.fill();
+
+        // Heckflossen & Rumpf identisch zur Valkyrie IV
+        ctx.fillStyle = '#533B82';
+        ctx.strokeStyle = '#D4C2FF';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(-10, -8);
+        ctx.lineTo(-20, -18);
+        ctx.lineTo(-16, -6);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(-10, 8);
+        ctx.lineTo(-20, 18);
+        ctx.lineTo(-16, 6);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#26193D';
+        ctx.beginPath();
+        ctx.moveTo(-12, -10);
+        ctx.quadraticCurveTo(4, -11, 18, 0);
+        ctx.quadraticCurveTo(4, 11, -12, 10);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Upgrade-Geschütze wie beim Original zum Klon-Zeitpunkt
+        if (sc.upgradeLevel >= 1) {
+            ctx.fillStyle = '#B69EFF';
+            ctx.fillRect(6, -12, 11, 3.5);
+            ctx.fillRect(6, 8.5, 11, 3.5);
+        }
+
+        // Bullauge
+        ctx.fillStyle = '#B69EFF';
+        ctx.beginPath();
+        ctx.arc(1, 0, 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Kopierte Schatten-Drohnen darstellen
+        for (let d = 0; d < sc.droneCount; d++) {
+            const ang = GameState.frame * 0.08 + (d * Math.PI * 2) / Math.max(1, sc.droneCount);
+            ctx.fillStyle = 'rgba(182, 158, 255, 0.8)';
+            ctx.beginPath();
+            ctx.ellipse(Math.cos(ang) * 28, Math.sin(ang) * 32, 8, 3.8, 0, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        ctx.restore();
+    }
+
+    function updateAndDrawBlackHoles(ctx, w, h) {
+        for (let i = GameState.blackHoles.length - 1; i >= 0; i--) {
+            const bh = GameState.blackHoles[i];
+            bh.timer--;
+            bh.spin += 0.14;
+
+            // Torpedo fliegt bis ins Kampfzentrum (oder direkt vor den Boss) und öffnet die Singularität
+            if (bh.x < bh.targetX) {
+                bh.x += 5.5;
+            } else if (GameState.boss) {
+                bh.x += (GameState.boss.x - 45 - bh.x) * 0.06;
+                bh.y += (GameState.boss.y - bh.y) * 0.06;
+            }
+
+            // Saugt Asteroiden ein und vernichtet sie
+            for (let j = GameState.asteroids.length - 1; j >= 0; j--) {
+                const ast = GameState.asteroids[j];
+                const dx = bh.x - ast.x;
+                const dy = bh.y - ast.y;
+                const dist = Math.hypot(dx, dy);
+                if (dist < 260 && dist > 1) {
+                    ast.x += (dx / dist) * 5.8;
+                    ast.y += (dy / dist) * 5.8;
+                }
+                if (dist <= bh.r + ast.r) {
+                    spawnParticles(ast.x, ast.y, '#C49BFF', 10);
+                    GameState.score += 35;
+                    GameState.asteroids.splice(j, 1);
+                }
+            }
+
+            // Saugt Boss-Geschosse ein
+            for (let k = GameState.enemyShots.length - 1; k >= 0; k--) {
+                const es = GameState.enemyShots[k];
+                const dist = Math.hypot(bh.x - es.x, bh.y - es.y);
+                if (dist < 220) {
+                    GameState.enemyShots.splice(k, 1);
+                }
+            }
+
+            // Massiver Gravitationsschaden am Boss!
+            if (GameState.boss) {
+                const bDist = Math.hypot(GameState.boss.x - bh.x, GameState.boss.y - bh.y);
+                if (bDist <= 220) {
+                    damageBoss(0.55 * GameState.damageMultiplier, GameState.boss.x + (Math.random() - 0.5) * 24, GameState.boss.y + (Math.random() - 0.5) * 24, '#C49BFF');
+                }
+            }
+
+            // Schwarzes Loch mit Akkretionsscheibe zeichnen
+            ctx.save();
+            ctx.translate(bh.x, bh.y);
+            ctx.rotate(bh.spin);
+
+            const aura = ctx.createRadialGradient(0, 0, 8, 0, 0, bh.r + 36);
+            aura.addColorStop(0, 'rgba(15, 8, 28, 0.95)');
+            aura.addColorStop(0.55, 'rgba(196, 155, 255, 0.45)');
+            aura.addColorStop(1, 'rgba(196, 155, 255, 0)');
+            ctx.fillStyle = aura;
+            ctx.beginPath();
+            ctx.arc(0, 0, bh.r + 36, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.strokeStyle = '#FFD166';
+            ctx.lineWidth = 2.6;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, bh.r + 18, (bh.r + 18) * 0.42, 0.35, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.fillStyle = '#07030F';
+            ctx.beginPath();
+            ctx.arc(0, 0, bh.r * 0.68, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            if (bh.timer <= 0) {
+                spawnParticles(bh.x, bh.y, '#C49BFF', 18);
+                GameState.blackHoles.splice(i, 1);
+            }
+        }
     }
 
     function drawAsteroid(ctx, ast) {
@@ -2432,22 +2907,23 @@
         }
         ctx.closePath();
 
-        const rockGrad = ctx.createRadialGradient(-ast.r * 0.28, -ast.r * 0.28, 3, 0, 0, ast.r * 1.15);
-        rockGrad.addColorStop(0, '#B59B78');
-        rockGrad.addColorStop(0.6, '#7C6449');
-        rockGrad.addColorStop(1, '#4A3A29');
-        ctx.fillStyle = rockGrad;
+        // Schnelle zweistufige Felsfüllung ohne teure Pro-Asteroid-Gradienten
+        ctx.fillStyle = '#7C6449';
         ctx.fill();
         ctx.strokeStyle = '#17323A';
         ctx.lineWidth = 2;
         ctx.stroke();
 
-        for (const c of ast.craters) {
-            const cx = Math.cos(c.ang) * c.dist;
-            const cy = Math.sin(c.ang) * c.dist;
-            ctx.fillStyle = 'rgba(36, 26, 18, 0.52)';
+        ctx.fillStyle = '#A88E6C';
+        ctx.beginPath();
+        ctx.arc(-ast.r * 0.2, -ast.r * 0.2, ast.r * 0.52, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = 'rgba(36, 26, 18, 0.52)';
+        for (let cIdx = 0; cIdx < ast.craters.length; cIdx++) {
+            const c = ast.craters[cIdx];
             ctx.beginPath();
-            ctx.arc(cx, cy, c.r, 0, Math.PI * 2);
+            ctx.arc(Math.cos(c.ang) * c.dist, Math.sin(c.ang) * c.dist, c.r, 0, Math.PI * 2);
             ctx.fill();
         }
 
@@ -2462,19 +2938,32 @@
         const w = canvas.width;
         const h = canvas.height;
         GameState.frame++;
-        // Punkte & Sektor-Wechsel alle 1.000 Punkte + Bosskampf alle 5.000 Punkte
+
+        // Zeitgesteuerter Sektorwechsel (alle 22 Sekunden, komplett ohne Banner-Benachrichtigung)
+        if (GameState.subspaceTimer <= 0) {
+            GameState.sectorTimer++;
+            if (GameState.sectorTimer >= GameState.sectorDuration) {
+                GameState.sectorTimer = 0;
+                GameState.sectorIndex = (GameState.sectorIndex + 1) % SECTORS.length;
+            }
+        }
+
+        // Punkte & Bosskampf alle 5.000 Punkte (ab 10.000)
         if (GameState.frame % 4 === 0) {
             GameState.score += 1;
-            const newSector = Math.floor(GameState.score / 1000) % SECTORS.length;
-            if (newSector !== GameState.sectorIndex) {
-                GameState.sectorIndex = newSector;
-                GameState.sectorBannerText = SECTORS[newSector].name;
-                GameState.sectorBannerTimer = 150;
-                RetroAudio.playSfx('powerup');
-            }
             if (GameState.score >= GameState.nextBossScore && !GameState.boss) {
                 spawnBoss();
                 GameState.nextBossScore += 5000;
+            }
+        }
+
+        // Impuls-Überladung: Wenn Impuls voll ist, überladen sich alle Waffen und entladen den Impuls langsam
+        if (GameState.pulseOverloadTimer > 0) {
+            GameState.pulseOverloadTimer--;
+            const remainingCharges = Math.ceil((GameState.pulseOverloadTimer / GameState.pulseOverloadMaxTimer) * GameState.maxPulseCharges);
+            GameState.pulseCharges = Math.max(0, remainingCharges);
+            if (GameState.pulseOverloadTimer === 0) {
+                GameState.pulseCharges = 0;
             }
         }
 
@@ -2502,46 +2991,77 @@
                 }
             }
             GameState.shieldTimer--;
+            // Ab Schild-Upgrade-Stufe 4 löst der Schild beim Erlöschen eine automatische Schutz-Schockwelle aus!
+            if (GameState.shieldTimer === 0 && GameState.shieldUpgradeLevel >= 4) {
+                GameState.pulseWaves.push({
+                    x: GameState.ship.x,
+                    y: GameState.ship.y,
+                    r: 22,
+                    maxR: 220 + GameState.shieldUpgradeLevel * 20,
+                    alpha: 1
+                });
+                addFloatingText(GameState.ship.x, GameState.ship.y - 18, '🛡️ SCHILD-NOVA!', '#9FE8FA');
+                RetroAudio.playSfx('pulse');
+            }
         }
+
         if (GameState.laserTimer > 0) GameState.laserTimer--;
+        if (GameState.megaBeamTimer > 0) {
+            if (GameState.megaBeamTimer % 14 === 0) {
+                RetroAudio.playSfx('megabeam_burn');
+            }
+            GameState.megaBeamTimer--;
+        }
         if (GameState.invulnTimer > 0) GameState.invulnTimer--;
         if (GameState.sectorBannerTimer > 0) GameState.sectorBannerTimer--;
 
-        // Schiff-Bewegung (Tastatur + weiche Zeiger-Annäherung, schneller im Subraum-Flug)
-        const speed = GameState.subspaceTimer > 0 ? 6.4 : 4.6;
-        if (GameState.keys['ArrowUp'] || GameState.keys['KeyW']) GameState.ship.targetY -= speed;
-        if (GameState.keys['ArrowDown'] || GameState.keys['KeyS']) GameState.ship.targetY += speed;
-        if (GameState.keys['ArrowLeft'] || GameState.keys['KeyA']) GameState.ship.targetX -= speed;
-        if (GameState.keys['ArrowRight'] || GameState.keys['KeyD']) GameState.ship.targetX += speed;
+        // Weiche Steuerung der Valkyrie IV (Tastatur & Zeiger)
+        const moveSpeed = GameState.subspaceTimer > 0 ? 7.2 : 5.4;
+        if (GameState.keys['ArrowUp'] || GameState.keys['KeyW']) GameState.ship.targetY -= moveSpeed;
+        if (GameState.keys['ArrowDown'] || GameState.keys['KeyS']) GameState.ship.targetY += moveSpeed;
+        if (GameState.keys['ArrowLeft'] || GameState.keys['KeyA']) GameState.ship.targetX -= moveSpeed;
+        if (GameState.keys['ArrowRight'] || GameState.keys['KeyD']) GameState.ship.targetX += moveSpeed;
 
-        GameState.ship.targetX = Math.max(28, Math.min(w - 32, GameState.ship.targetX));
+        GameState.ship.targetX = Math.max(26, Math.min(w - 26, GameState.ship.targetX));
         GameState.ship.targetY = Math.max(24, Math.min(h - 24, GameState.ship.targetY));
-
         GameState.ship.x += (GameState.ship.targetX - GameState.ship.x) * 0.24;
         GameState.ship.y += (GameState.ship.targetY - GameState.ship.y) * 0.24;
 
-        // 1) Unterschiedliche automatische Bordwaffen-Typen (durch Herz-Upgrades)
-        if (GameState.upgradeLevel >= 1) {
+        // 1) Unterschiedliche automatische Bordwaffen-Typen (durch Herz-Upgrades, verstärkt bei Impuls-Überladung!)
+        const isOverloaded = GameState.pulseOverloadTimer > 0;
+        if (GameState.upgradeLevel >= 1 || isOverloaded) {
             if (GameState.autoWeaponCooldown > 0) {
                 GameState.autoWeaponCooldown--;
             } else {
                 const sx = GameState.ship.x + 22;
                 const sy = GameState.ship.y;
-                if (GameState.upgradeLevel === 1) {
-                    // Typ 1: Rubin-Laserstrahl (schnell & präzise)
-                    GameState.lasers.push({ x: sx, y: sy, vx: 11.5, vy: 0, kind: 'laser', color: '#FF5E5B' });
-                    GameState.autoWeaponCooldown = 20;
-                } else if (GameState.upgradeLevel === 2) {
-                    // Typ 2: Äther-Plasmakugeln (explosiver Flächenschaden)
-                    GameState.lasers.push({ x: sx, y: sy - 6, vx: 8.6, vy: -0.3, kind: 'plasma', color: '#6FE3EA' });
-                    GameState.lasers.push({ x: sx, y: sy + 6, vx: 8.6, vy: 0.3, kind: 'plasma', color: '#6FE3EA' });
-                    GameState.autoWeaponCooldown = 24;
+                const effectiveLvl = isOverloaded ? Math.max(1, GameState.upgradeLevel) : GameState.upgradeLevel;
+                if (effectiveLvl === 1) {
+                    // Typ 1: Rubin-Laserstrahl (bei Überladung als doppelter Hochleistungs-Strahl)
+                    GameState.lasers.push({ x: sx, y: sy, vx: isOverloaded ? 13.5 : 11.5, vy: 0, kind: 'laser', color: isOverloaded ? '#FFD166' : '#FF5E5B', overloaded: isOverloaded });
+                    if (isOverloaded) {
+                        GameState.lasers.push({ x: sx, y: sy - 7, vx: 13.2, vy: -0.5, kind: 'laser', color: '#FF7A45', overloaded: true });
+                        GameState.lasers.push({ x: sx, y: sy + 7, vx: 13.2, vy: 0.5, kind: 'laser', color: '#FF7A45', overloaded: true });
+                    }
+                    GameState.autoWeaponCooldown = isOverloaded ? 11 : 20;
+                } else if (effectiveLvl === 2) {
+                    // Typ 2: Äther-Plasmakugeln (explosiver Flächenschaden, bei Überladung 3-fach)
+                    GameState.lasers.push({ x: sx, y: sy - 6, vx: isOverloaded ? 10.5 : 8.6, vy: -0.3, kind: 'plasma', color: isOverloaded ? '#FFD166' : '#6FE3EA', overloaded: isOverloaded });
+                    GameState.lasers.push({ x: sx, y: sy + 6, vx: isOverloaded ? 10.5 : 8.6, vy: 0.3, kind: 'plasma', color: isOverloaded ? '#FFD166' : '#6FE3EA', overloaded: isOverloaded });
+                    if (isOverloaded) {
+                        GameState.lasers.push({ x: sx + 4, y: sy, vx: 11.0, vy: 0, kind: 'plasma', color: '#FF9E73', overloaded: true });
+                    }
+                    GameState.autoWeaponCooldown = isOverloaded ? 13 : 24;
                 } else {
                     // Typ 3 (ab Mk.IV, inkl. Drohnen- & Subraum-Stufe): Elektro-Impuls-Kanonen (Kettenblitz!)
-                    GameState.lasers.push({ x: sx, y: sy, vx: 10.2, vy: 0, kind: 'electro', color: '#C49BFF' });
-                    GameState.lasers.push({ x: sx, y: sy - 8, vx: 9.8, vy: -1.1, kind: 'electro', color: '#FFD166' });
-                    GameState.lasers.push({ x: sx, y: sy + 8, vx: 9.8, vy: 1.1, kind: 'electro', color: '#FFD166' });
-                    GameState.autoWeaponCooldown = 19;
+                    GameState.lasers.push({ x: sx, y: sy, vx: isOverloaded ? 12.2 : 10.2, vy: 0, kind: 'electro', color: isOverloaded ? '#FFD166' : '#C49BFF', overloaded: isOverloaded });
+                    GameState.lasers.push({ x: sx, y: sy - 8, vx: isOverloaded ? 11.8 : 9.8, vy: -1.1, kind: 'electro', color: '#FFD166', overloaded: isOverloaded });
+                    GameState.lasers.push({ x: sx, y: sy + 8, vx: isOverloaded ? 11.8 : 9.8, vy: 1.1, kind: 'electro', color: '#FFD166', overloaded: isOverloaded });
+                    if (isOverloaded) {
+                        GameState.lasers.push({ x: sx - 2, y: sy - 14, vx: 11.4, vy: -2.0, kind: 'electro', color: '#FF9E73', overloaded: true });
+                        GameState.lasers.push({ x: sx - 2, y: sy + 14, vx: 11.4, vy: 2.0, kind: 'electro', color: '#FF9E73', overloaded: true });
+                    }
+                    GameState.autoWeaponCooldown = isOverloaded ? 11 : 19;
                 }
                 RetroAudio.playSfx('laser');
             }
@@ -2552,16 +3072,32 @@
             if (GameState.laserCooldown > 0) {
                 GameState.laserCooldown--;
             } else {
-                GameState.lasers.push({ x: GameState.ship.x + 22, y: GameState.ship.y, vx: 12.0, vy: 0, kind: 'laser', color: '#FF7A45' });
-                GameState.laserCooldown = 11;
+                GameState.lasers.push({ x: GameState.ship.x + 22, y: GameState.ship.y, vx: isOverloaded ? 14.0 : 12.0, vy: 0, kind: 'laser', color: isOverloaded ? '#FFD166' : '#FF7A45', overloaded: isOverloaded });
+                GameState.laserCooldown = isOverloaded ? 7 : 11;
                 RetroAudio.playSfx('laser');
             }
         }
 
-        // Spawns (faires Cap; im Subraum-Flug extra viele Asteroiden zum Zerschmettern & Farmen!)
-        const difficulty = Math.min(1.85, 1 + GameState.score / 1800);
-        const spawnInterval = GameState.subspaceTimer > 0 ? 11 : Math.max(28, Math.round(56 / difficulty));
-        const maxAstCount = GameState.subspaceTimer > 0 ? 18 : 11;
+        // Ab 50.000 Punkten: Mehr Gegner & spürbar höhere Punkteausbeute
+        const scoreBonusFactor = GameState.score >= 50000
+            ? 1.5 + Math.min(1.5, (GameState.score - 50000) / 50000)
+            : 1;
+
+        // Schaden-Multiplikator Timer (bis 3x stapelbar)
+        if (GameState.damageMultTimer > 0) {
+            GameState.damageMultTimer--;
+            if (GameState.damageMultTimer <= 0) {
+                GameState.damageMultiplier = 1;
+            }
+        }
+
+        // Spawns (ab 50.000 Punkten erscheinen spürbar mehr Gegner für höhere Punkte-Ausbeute)
+        const difficulty = Math.min(2.2, 1 + GameState.score / 1800);
+        const highScoreSwarm = GameState.score >= 50000;
+        const spawnInterval = GameState.subspaceTimer > 0
+            ? 10
+            : (highScoreSwarm ? Math.max(14, Math.round(22 / Math.min(1.5, scoreBonusFactor))) : Math.max(28, Math.round(56 / difficulty)));
+        const maxAstCount = GameState.subspaceTimer > 0 ? 18 : (highScoreSwarm ? 20 : 11);
         if (GameState.frame % spawnInterval === 0 && GameState.asteroids.length < maxAstCount) {
             createAsteroid();
         }
@@ -2572,19 +3108,9 @@
         // Hintergrund & Sektoren zeichnen
         drawSectorBackdrop(ctx, w, h);
 
-        // Subraum-Geschwindigkeitsstreifen & goldener Rahmen
+        // Subraum-Rahmen (Streifen werden direkt in drawSectorBackdrop gezeichnet)
         if (GameState.subspaceTimer > 0) {
             ctx.save();
-            ctx.strokeStyle = 'rgba(255, 209, 102, 0.35)';
-            ctx.lineWidth = 2;
-            for (let s = 0; s < 14; s++) {
-                const sy = ((s * 29 + GameState.frame * 7) % (h - 20)) + 10;
-                const sx = w - ((GameState.frame * 26 + s * 95) % (w + 140));
-                ctx.beginPath();
-                ctx.moveTo(sx, sy);
-                ctx.lineTo(sx + 95, sy);
-                ctx.stroke();
-            }
             ctx.strokeStyle = 'rgba(255, 209, 102, 0.72)';
             ctx.lineWidth = 6;
             ctx.strokeRect(3, 3, w - 6, h - 6);
@@ -2598,51 +3124,99 @@
             ctx.strokeRect(3, 3, w - 6, h - 6);
         }
 
-        // Geschosse (Laser, Plasma, Elektro-Impuls) aktualisieren & zeichnen
+        // Ultimative Laserstrahl-Kanone (Omega-Dauerstrahl nach vorne über den gesamten Bildschirm!)
+        if (GameState.megaBeamTimer > 0) {
+            const beamStartX = GameState.ship.x + 22;
+            const beamY = GameState.ship.y;
+            const beamHalfH = 14 + Math.sin(GameState.frame * 0.6) * 3;
+
+            ctx.save();
+            ctx.fillStyle = 'rgba(255, 94, 156, 0.26)';
+            ctx.fillRect(beamStartX, beamY - beamHalfH - 8, w - beamStartX, (beamHalfH + 8) * 2);
+
+            ctx.fillStyle = 'rgba(255, 122, 69, 0.78)';
+            ctx.fillRect(beamStartX, beamY - beamHalfH, w - beamStartX, beamHalfH * 2);
+
+            ctx.fillStyle = '#FFF8EB';
+            ctx.fillRect(beamStartX, beamY - beamHalfH * 0.42, w - beamStartX, beamHalfH * 0.84);
+
+            // Mündungs-Energieball an der Bugspitze
+            ctx.fillStyle = '#FF5E9C';
+            ctx.beginPath();
+            ctx.arc(beamStartX, beamY, beamHalfH + 5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#FFF8EB';
+            ctx.beginPath();
+            ctx.arc(beamStartX, beamY, beamHalfH * 0.55, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            // Verdampft alle Asteroiden in der Strahlbahn sofort
+            for (let j = GameState.asteroids.length - 1; j >= 0; j--) {
+                const ast = GameState.asteroids[j];
+                if (ast.x + ast.r >= beamStartX && Math.abs(ast.y - beamY) <= beamHalfH + ast.r) {
+                    const pts = Math.round(30 * scoreBonusFactor);
+                    spawnParticles(ast.x, ast.y, '#FF5E9C', 10);
+                    addFloatingText(ast.x, ast.y, `+${pts} ☢️`, '#FF9E73');
+                    GameState.score += pts;
+                    GameState.asteroids.splice(j, 1);
+                }
+            }
+
+            // Fügt dem Boss kontinuierlichen Mega-Strahl-Schaden zu (skaliert mit Schaden-Multiplikator)
+            if (GameState.boss && GameState.boss.x + GameState.boss.r >= beamStartX && Math.abs(GameState.boss.y - beamY) <= beamHalfH + GameState.boss.r) {
+                damageBoss(0.65 * GameState.damageMultiplier, GameState.boss.x - GameState.boss.r * 0.6, beamY, '#FF5E9C');
+            }
+        }
+
+        // Projektile der Laser-, Plasma-, Elektro- & Drohnen-Kanonen bewegen, zeichnen & Boss-Treffer prüfen
         for (let i = GameState.lasers.length - 1; i >= 0; i--) {
             const l = GameState.lasers[i];
             l.x += l.vx;
-            l.y += l.vy || 0;
-            if (l.x > w + 25 || l.y < -15 || l.y > h + 15) {
+            l.y += l.vy;
+
+            if (l.x > w + 30 || l.y < -20 || l.y > h + 20) {
                 GameState.lasers.splice(i, 1);
                 continue;
             }
 
-            if (l.kind === 'plasma') {
-                ctx.save();
-                ctx.fillStyle = '#6FE3EA';
-                ctx.beginPath();
-                ctx.arc(l.x, l.y, 6, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.fillStyle = '#FFF8EB';
-                ctx.beginPath();
-                ctx.arc(l.x, l.y, 3, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.restore();
-            } else if (l.kind === 'electro') {
-                ctx.save();
-                ctx.strokeStyle = '#C49BFF';
-                ctx.lineWidth = 2.6;
-                ctx.beginPath();
-                ctx.moveTo(l.x - 12, l.y);
-                ctx.lineTo(l.x - 4, l.y - 4);
-                ctx.lineTo(l.x + 4, l.y + 4);
-                ctx.lineTo(l.x + 12, l.y);
-                ctx.stroke();
-                ctx.restore();
-            } else {
-                ctx.fillStyle = l.color || '#FF9E73';
-                ctx.fillRect(l.x - 11, l.y - 2, 22, 4);
-                ctx.fillStyle = '#FFF8EB';
-                ctx.fillRect(l.x - 7, l.y - 1, 15, 2);
+            // Boss-Treffer durch Geschosse (multipliziert mit Schaden-Boost & Impuls-Überladung)
+            if (GameState.boss && Math.hypot(GameState.boss.x - l.x, GameState.boss.y - l.y) <= GameState.boss.r + 8) {
+                const baseDmg = l.kind === 'plasma' ? 2.4 : (l.kind === 'electro' ? 1.8 : 1.2);
+                const dmg = (l.overloaded ? baseDmg * 2.1 : baseDmg) * GameState.damageMultiplier;
+                damageBoss(dmg, l.x, l.y, l.color || '#FF9E73');
+                GameState.lasers.splice(i, 1);
+                continue;
             }
 
-            // Treffer auf aktiven Boss prüfen
-            if (GameState.boss && Math.hypot(GameState.boss.x - l.x, GameState.boss.y - l.y) <= GameState.boss.r) {
-                const dmg = l.kind === 'plasma' ? 2.5 : (l.kind === 'electro' ? 2 : 1.2);
-                damageBoss(dmg, l.x, l.y, l.color || '#FFD166');
-                GameState.lasers.splice(i, 1);
+            ctx.save();
+            const scale = l.overloaded ? 1.45 : 1;
+            if (l.kind === 'plasma') {
+                ctx.fillStyle = l.color || '#6FE3EA';
+                ctx.beginPath();
+                ctx.arc(l.x, l.y, 6 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#FFF8EB';
+                ctx.beginPath();
+                ctx.arc(l.x, l.y, 2.6 * scale, 0, Math.PI * 2);
+                ctx.fill();
+            } else if (l.kind === 'electro') {
+                ctx.strokeStyle = l.color || '#C49BFF';
+                ctx.lineWidth = 3 * scale;
+                ctx.beginPath();
+                ctx.moveTo(l.x - 12 * scale, l.y - 2);
+                ctx.lineTo(l.x - 4, l.y + 3);
+                ctx.lineTo(l.x + 6, l.y - 2);
+                ctx.lineTo(l.x + 14 * scale, l.y);
+                ctx.stroke();
+            } else {
+                // Klassischer Laserstrahl (Rubin-Laser, schweres Laser-Power-up, Drohnen-Laser)
+                ctx.fillStyle = l.color || '#FF7A45';
+                ctx.fillRect(l.x - 10 * scale, l.y - 2.2 * scale, 20 * scale, 4.4 * scale);
+                ctx.fillStyle = '#FFF8EB';
+                ctx.fillRect(l.x - 7 * scale, l.y - 1 * scale, 14 * scale, 2 * scale);
             }
+            ctx.restore();
         }
 
         // Elektro-Kettenblitze zeichnen
@@ -2686,9 +3260,10 @@
                 const ast = GameState.asteroids[j];
                 const dist = Math.hypot(ast.x - pw.x, ast.y - pw.y);
                 if (dist <= pw.r + ast.r) {
+                    const pts = Math.round(25 * scoreBonusFactor);
                     spawnParticles(ast.x, ast.y, '#F29C50', 14);
-                    addFloatingText(ast.x, ast.y, '+25', '#FFD166');
-                    GameState.score += 25;
+                    addFloatingText(ast.x, ast.y, `+${pts}`, '#FFD166');
+                    GameState.score += pts;
                     GameState.asteroids.splice(j, 1);
                 }
             }
@@ -2731,16 +3306,84 @@
             if (dist <= GameState.ship.r + p.r + 4 || dronePickup) {
                 if (p.type === 'pulse') {
                     GameState.pulseCharges = Math.min(GameState.maxPulseCharges, GameState.pulseCharges + 1);
-                    addFloatingText(p.x, drawY, '⚡ IMPULS BEREIT!', '#FFD166');
-                    RetroAudio.playSfx('powerup');
+                    if (GameState.pulseCharges >= GameState.maxPulseCharges) {
+                        GameState.pulseOverloadTimer = GameState.pulseOverloadMaxTimer;
+                        addFloatingText(p.x, drawY, '🔥 WAFFEN-ÜBERLADUNG!', '#FFD166');
+                        RetroAudio.playSfx('upgrade');
+                    } else {
+                        addFloatingText(p.x, drawY, `⚡ IMPULS ${GameState.pulseCharges}/${GameState.maxPulseCharges}`, '#FFD166');
+                        RetroAudio.playSfx('powerup');
+                    }
                 } else if (p.type === 'shield') {
-                    GameState.shieldTimer = 360;
-                    addFloatingText(p.x, drawY, '🛡️ SCHUTZSCHILD!', '#9FE8FA');
+                    if (GameState.shieldUpgradeLevel < GameState.maxShieldUpgradeLevel && (GameState.shieldTimer > 0 || GameState.score > GameState.shieldUpgradeLevel * 850)) {
+                        GameState.shieldUpgradeLevel++;
+                    }
+                    GameState.shieldMaxTimer = 380 + (GameState.shieldUpgradeLevel - 1) * 145;
+                    GameState.shieldTimer = GameState.shieldMaxTimer;
+                    const perkHint = GameState.shieldUpgradeLevel >= 4 ? ' (SOG + NOVA)' : (GameState.shieldUpgradeLevel >= 3 ? ' (SOGFELD)' : '');
+                    addFloatingText(p.x, drawY, `🛡️ SCHILD STUFE ${GameState.shieldUpgradeLevel}${perkHint}!`, '#9FE8FA');
                     RetroAudio.playSfx('shield');
                 } else if (p.type === 'laser') {
                     GameState.laserTimer = 420;
                     addFloatingText(p.x, drawY, '🔫 LASER-KANONE!', '#FF9E73');
                     RetroAudio.playSfx('powerup');
+                } else if (p.type === 'clone') {
+                    const initSide = GameState.ship.y > h * 0.5 ? -1 : 1;
+                    GameState.shadowClone = {
+                        x: GameState.ship.x + 12,
+                        y: Math.max(36, Math.min(h - 36, GameState.ship.y + initSide * 105)),
+                        timer: 660,
+                        cooldown: 6,
+                        upgradeLevel: GameState.upgradeLevel,
+                        droneCount: GameState.droneCount
+                    };
+                    addFloatingText(p.x, drawY, '👤 SCHATTEN-KLON AKTIV!', '#B69EFF');
+                    RetroAudio.playSfx('clone');
+                } else if (p.type === 'blackhole') {
+                    GameState.blackHoles.push({
+                        x: GameState.ship.x + 24,
+                        y: GameState.ship.y,
+                        targetX: GameState.boss ? GameState.boss.x - 55 : 440,
+                        r: 34,
+                        timer: 320,
+                        spin: 0
+                    });
+                    addFloatingText(p.x, drawY, '🕳️ SCHWARZES LOCH-TORPEDO!', '#C49BFF');
+                    RetroAudio.playSfx('blackhole');
+                } else if (p.type === 'dmgboost') {
+                    GameState.damageMultiplier = Math.min(GameState.maxDamageMultiplier, GameState.damageMultiplier + 1);
+                    GameState.damageMultTimer = GameState.damageMultMaxTimer;
+                    addFloatingText(p.x, drawY, `⚔️ SCHADEN ${GameState.damageMultiplier}× GESTACKT!`, '#FFD166');
+                    RetroAudio.playSfx('upgrade');
+                } else if (p.type === 'nuke') {
+                    // Alle Asteroiden und gegnerischen Geschosse explodieren sofort und bringen Punkte!
+                    let totalBurstPts = 0;
+                    for (let a = GameState.asteroids.length - 1; a >= 0; a--) {
+                        const ast = GameState.asteroids[a];
+                        const pts = Math.round(35 * scoreBonusFactor);
+                        totalBurstPts += pts;
+                        spawnParticles(ast.x, ast.y, '#FFD166', 12);
+                    }
+                    GameState.asteroids = [];
+                    GameState.enemyShots = [];
+                    if (GameState.boss) {
+                        damageBoss(14 * GameState.damageMultiplier, GameState.boss.x, GameState.boss.y, '#FFD166');
+                    }
+                    const bonusTotal = Math.max(Math.round(120 * scoreBonusFactor), totalBurstPts);
+                    GameState.score += bonusTotal;
+                    GameState.pulseWaves.push({
+                        x: GameState.ship.x,
+                        y: GameState.ship.y,
+                        r: 25,
+                        maxR: 680,
+                        alpha: 1
+                    });
+                    addFloatingText(p.x, drawY, `💥 SUPERNOVA +${bonusTotal} PKT!`, '#FFD166');
+                    RetroAudio.playSfx('pulse');
+                } else if (p.type === 'megabeam') {
+                    GameState.megaBeamTimer = GameState.megaBeamMaxTimer;
+                    addFloatingText(p.x, drawY, '☢️ OMEGA-LASERSTRAHL!', '#FF5E9C');
+                    RetroAudio.playSfx('megabeam');
                 } else if (p.type === 'slowmo') {
                     GameState.slowMoTimer = 360;
                     addFloatingText(p.x, drawY, '⏳ ZEITLUPE!', '#6FE3EA');
@@ -2751,11 +3394,15 @@
                         addFloatingText(p.x, drawY, '+1 LEBEN ♥', '#FFD166');
                         RetroAudio.playSfx('powerup');
                     } else {
-                        // Herz-Überschuss: Verstärkt Hüllenpanzerung & schaltet Waffen-Typen, Begleitdrohnen und Subraum-Flug frei!
+                        // Herz-Überschuss: Permanentes Upgrade ohne Downgrade (Hülle, Waffen-Typen, Drohnen-Anzahl 1->4, Subraum-Peak!)
                         let msgParts = [];
                         if (GameState.hullArmor < GameState.maxHullArmor) {
                             GameState.hullArmor++;
                             msgParts.push(`HÜLLE ${GameState.hullArmor}/${GameState.maxHullArmor}`);
+                        }
+                        if (GameState.droneCount < GameState.maxDrones && GameState.upgradeLevel >= 2) {
+                            GameState.droneCount++;
+                            msgParts.push(`🛸 DROHNE ${GameState.droneCount}/${GameState.maxDrones}`);
                         }
                         if (GameState.upgradeLevel < GameState.maxUpgradeLevel) {
                             GameState.upgradeLevel++;
@@ -2764,9 +3411,13 @@
                                 'LASER-KANONE!',
                                 'PLASMA-GESCHÜTZ!',
                                 'ELEKTRO-IMPULS!',
-                                '🛸 BEGLEIT-DROHNEN!',
+                                '🛸 DROHNEN-GESCHWADER!',
+                                '🛸 MAX-DROHNEN!',
                                 '🌌 SUBRAUM-FLUG!'
                             ];
+                            if (GameState.upgradeLevel >= 4 && GameState.droneCount < GameState.maxDrones) {
+                                GameState.droneCount = Math.min(GameState.maxDrones, GameState.droneCount + 1);
+                            }
                             msgParts.push(upgNames[GameState.upgradeLevel]);
                         }
                         if (GameState.upgradeLevel >= GameState.maxUpgradeLevel) {
@@ -2783,7 +3434,7 @@
                             }
                             if (msgParts.length === 0) msgParts.push('🌌 SUBRAUM-OVERDRIVE!');
                         }
-                        GameState.score += 120;
+                        GameState.score += 150;
                         addFloatingText(p.x, drawY, `★ ${msgParts.join(' · ')}`, '#FFD166');
                         RetroAudio.playSfx('upgrade');
                     }
@@ -2798,12 +3449,12 @@
             const orb = GameState.bonusOrbs[i];
             orb.x += orb.vx;
             orb.y += orb.vy;
-
-            // Magnetischer Sog Richtung Schiff während Subraum-Flug
+            // Magnetischer Sog Richtung Schiff während Subraum-Flug ODER ab Schild-Upgrade-Stufe 3
             const dx = GameState.ship.x - orb.x;
             const dy = GameState.ship.y - orb.y;
             const dist = Math.hypot(dx, dy);
-            if (GameState.subspaceTimer > 0 && dist > 1) {
+            const hasMagnet = GameState.subspaceTimer > 0 || (GameState.shieldTimer > 0 && GameState.shieldUpgradeLevel >= 3 && dist < 240);
+            if (hasMagnet && dist > 1) {
                 orb.x += (dx / dist) * 5.2;
                 orb.y += (dy / dist) * 5.2;
             }
@@ -2825,8 +3476,9 @@
 
             const droneOrbPickup = GameState.drones.some(dr => Math.hypot(dr.x - orb.x, dr.y - orb.y) <= orb.r + 14);
             if (dist <= GameState.ship.r + orb.r + 12 || droneOrbPickup) {
-                GameState.score += orb.val;
-                addFloatingText(orb.x, orb.y, `+${orb.val} ★`, '#FFD166');
+                const gainedOrb = Math.round(orb.val * scoreBonusFactor);
+                GameState.score += gainedOrb;
+                addFloatingText(orb.x, orb.y, `+${gainedOrb} ★`, '#FFD166');
                 GameState.bonusOrbs.splice(i, 1);
             }
         }
@@ -2843,7 +3495,7 @@
 
             if (ast.x < -50) {
                 GameState.asteroids.splice(i, 1);
-                GameState.score += 5;
+                GameState.score += Math.round(5 * scoreBonusFactor);
                 continue;
             }
 
@@ -2853,53 +3505,66 @@
                 const l = GameState.lasers[k];
                 if (Math.hypot(ast.x - l.x, ast.y - l.y) <= ast.r + 7) {
                     GameState.lasers.splice(k, 1);
+                    const hitPts = Math.round(20 * scoreBonusFactor);
                     spawnParticles(ast.x, ast.y, l.color || '#FF9E73', 12);
-                    addFloatingText(ast.x, ast.y, '+20', l.color || '#FF9E73');
-                    GameState.score += 20;
+                    addFloatingText(ast.x, ast.y, `+${hitPts}`, l.color || '#FF9E73');
+                    GameState.score += hitPts;
                     const hitX = ast.x;
                     const hitY = ast.y;
                     GameState.asteroids.splice(i, 1);
 
                     if (l.kind === 'plasma') {
-                        // Plasma-Flächenschaden zerstört nahe Nachbar-Asteroiden
+                        // Plasma-Flächenschaden zerstört nahe Nachbar-Asteroiden (größerer Radius bei Überladung)
+                        const splashRadius = l.overloaded ? 105 : 68;
                         for (let n = GameState.asteroids.length - 1; n >= 0; n--) {
                             const near = GameState.asteroids[n];
-                            if (Math.hypot(near.x - hitX, near.y - hitY) <= 68) {
+                            if (Math.hypot(near.x - hitX, near.y - hitY) <= splashRadius) {
                                 spawnParticles(near.x, near.y, '#6FE3EA', 10);
-                                GameState.score += 20;
+                                GameState.score += hitPts;
                                 GameState.asteroids.splice(n, 1);
                                 if (n < i) i--;
                             }
                         }
                     } else if (l.kind === 'electro') {
-                        // Elektro-Impuls springt als Kettenblitz auf bis zu 2 Nachbar-Asteroiden über
+                        // Elektro-Impuls springt als Kettenblitz auf bis zu 2 (bzw. 4 bei Überladung) Nachbar-Asteroiden über
                         let jumps = 0;
-                        for (let n = GameState.asteroids.length - 1; n >= 0 && jumps < 2; n--) {
+                        const maxJumps = l.overloaded ? 4 : 2;
+                        for (let n = GameState.asteroids.length - 1; n >= 0 && jumps < maxJumps; n--) {
                             const near = GameState.asteroids[n];
-                            if (Math.hypot(near.x - hitX, near.y - hitY) <= 130) {
+                            if (Math.hypot(near.x - hitX, near.y - hitY) <= (l.overloaded ? 175 : 130)) {
                                 GameState.lightningArcs.push({ x1: hitX, y1: hitY, x2: near.x, y2: near.y, life: 12 });
                                 spawnParticles(near.x, near.y, '#C49BFF', 10);
-                                GameState.score += 25;
+                                GameState.score += Math.round(25 * scoreBonusFactor);
                                 GameState.asteroids.splice(n, 1);
                                 if (n < i) i--;
                                 jumps++;
                             }
                         }
                     }
-
                     destroyedByLaser = true;
                     break;
                 }
             }
             if (destroyedByLaser) continue;
 
-            drawAsteroid(ctx, ast);
+            // Kollision zwischen Schatten-Klon und Asteroid (Schatten-Klon fängt Gefahren ab und zerstört sie!)
+            if (GameState.shadowClone) {
+                const cloneDist = Math.hypot(GameState.shadowClone.x - ast.x, GameState.shadowClone.y - ast.y);
+                if (cloneDist <= 24 + ast.r) {
+                    spawnParticles(ast.x, ast.y, '#B69EFF', 12);
+                    addFloatingText(ast.x, ast.y, '+25 👤', '#B69EFF');
+                    GameState.score += 25;
+                    GameState.asteroids.splice(i, 1);
+                    RetroAudio.playSfx('shield_smash');
+                    continue;
+                }
+            }
 
             // Kollision zwischen Schiff und Asteroid prüfen
             const hitDist = Math.hypot(GameState.ship.x - ast.x, GameState.ship.y - ast.y);
             const shieldRadius = GameState.subspaceTimer > 0
-                ? GameState.ship.r + 13
-                : (GameState.shieldTimer > 0 ? GameState.ship.r + 9 : GameState.ship.r);
+                ? GameState.ship.r + 14
+                : (GameState.shieldTimer > 0 ? GameState.ship.r + 8 + GameState.shieldUpgradeLevel * 3 : GameState.ship.r);
 
             if (hitDist <= shieldRadius + ast.r - 3) {
                 if (GameState.subspaceTimer > 0) {
@@ -2919,10 +3584,11 @@
                     RetroAudio.playSfx('shield_smash');
                     continue;
                 } else if (GameState.shieldTimer > 0) {
-                    // Undurchdringbarer Schutzschild zerschmettert getroffene Asteroiden
+                    // Undurchdringbarer Schutzschild zerschmettert getroffene Asteroiden (mehr Punkte pro Schild-Stufe)
+                    const shieldPts = 30 + (GameState.shieldUpgradeLevel - 1) * 15;
                     spawnParticles(ast.x, ast.y, '#9FE8FA', 14);
-                    addFloatingText(ast.x, ast.y, '+30 🛡️', '#9FE8FA');
-                    GameState.score += 30;
+                    addFloatingText(ast.x, ast.y, `+${shieldPts} 🛡️`, '#9FE8FA');
+                    GameState.score += shieldPts;
                     GameState.asteroids.splice(i, 1);
                     RetroAudio.playSfx('shield_smash');
                     continue;
@@ -2935,8 +3601,8 @@
                         addFloatingText(GameState.ship.x, GameState.ship.y - 22, 'HÜLLE GETROFFEN!', '#6FE3EA');
                         RetroAudio.playSfx('shield_warn');
                     } else {
+                        // Permanente Upgrades (Waffen, Drohnen, Schild-Stufe) bleiben dauerhaft erhalten!
                         GameState.lives--;
-                        if (GameState.upgradeLevel > 0) GameState.upgradeLevel--;
                         GameState.invulnTimer = 70;
                         addFloatingText(GameState.ship.x, GameState.ship.y - 22, '-1 LEBEN!', '#FF6B4A');
                         RetroAudio.playSfx('hit');
@@ -2947,6 +3613,9 @@
                     }
                 }
             }
+
+            // Asteroid auf dem Spielfeld zeichnen
+            drawAsteroid(ctx, ast);
         }
 
         // Aktiven Bosskampf aktualisieren & zeichnen (alle 5.000 Punkte)
@@ -2997,6 +3666,12 @@
             ctx.restore();
 
             const dShot = Math.hypot(GameState.ship.x - es.x, GameState.ship.y - es.y);
+            const cloneHitShot = GameState.shadowClone && Math.hypot(GameState.shadowClone.x - es.x, GameState.shadowClone.y - es.y) <= 24;
+            if (cloneHitShot) {
+                spawnParticles(es.x, es.y, '#B69EFF', 8);
+                GameState.enemyShots.splice(i, 1);
+                continue;
+            }
             if (dShot <= GameState.ship.r + 5) {
                 GameState.enemyShots.splice(i, 1);
                 if (GameState.subspaceTimer > 0 || GameState.shieldTimer > 0) {
@@ -3008,7 +3683,6 @@
                         RetroAudio.playSfx('shield_warn');
                     } else {
                         GameState.lives--;
-                        if (GameState.upgradeLevel > 0) GameState.upgradeLevel--;
                         GameState.invulnTimer = 70;
                         RetroAudio.playSfx('hit');
                         if (GameState.lives <= 0) {
@@ -3020,7 +3694,9 @@
             }
         }
 
-        // Schiff & autonome Begleitdrohnen zeichnen
+        // Schiff, Schatten-Klon, Schwarzes Loch & autonome Begleitdrohnen zeichnen
+        updateAndDrawBlackHoles(ctx, w, h);
+        updateAndDrawShadowClone(ctx, w, h);
         drawPlayerShip(ctx);
         updateAndDrawDrones(ctx);
 
@@ -3052,8 +3728,8 @@
             if (ft.life <= 0) GameState.floatingTexts.splice(i, 1);
         }
 
-        // Sektor-Wechsel-Banner
-        if (GameState.sectorBannerTimer > 0) {
+        // Sektor-Wechsel-Banner (nur noch für Bossalarm)
+        if (GameState.sectorBannerTimer > 0 && GameState.sectorBannerText.startsWith('⚠️')) {
             const alpha = Math.min(1, GameState.sectorBannerTimer / 30);
             ctx.save();
             ctx.globalAlpha = alpha;
