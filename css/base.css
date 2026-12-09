@@ -1,0 +1,47 @@
+/* Design-Tokens (RGB-Kanäle, damit Tailwind-Alpha und eigenes CSS dieselben Werte nutzen) */
+:root {
+  --ivory: 237 228 211;
+  --ivory-dark: 223 210 188;
+  --copper: 200 100 50;
+  --copper-dark: 163 75 32;
+  --bronze: 156 116 68;
+  --bronze-ink: 111 80 40;
+  --navy: 23 50 58;
+  --navy-deep: 15 34 40;
+}
+
+body {
+  background-color: rgb(var(--navy));
+  color: rgb(var(--navy));
+  font-family: 'Josefin Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+:focus-visible {
+  outline: 3px solid rgb(var(--copper));
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  background: rgb(var(--ivory));
+  border: 2px solid rgb(var(--navy));
+  font-family: 'Oswald', sans-serif;
+  text-transform: uppercase;
+}
+.skip-link:focus { top: 1rem; }
+
+[hidden] { display: none !important; }
+#game-modal:not([hidden]) { display: flex !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

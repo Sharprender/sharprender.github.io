@@ -1,0 +1,29 @@
+<!-- EXPEDITIONEN (Karten werden aus js/data/expeditions.js gerendert) -->
+    <section id="expeditionen" class="space-y-6" aria-labelledby="exp-title">
+      <div class="pulp-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="font-heading text-xs uppercase tracking-[0.2em] text-copperDark font-bold">Fahrplan &amp; Destinationen</span>
+          <h2 id="exp-title" class="font-display text-2xl sm:text-3xl text-navy mt-1">INTERPLANETARE EXPEDITIONEN</h2>
+        </div>
+        <div class="flex flex-wrap gap-2 font-heading text-xs uppercase font-bold" role="group" aria-label="Reiseziele filtern">
+          <button type="button" class="filter-btn" data-filter="alle" aria-pressed="true">Alle Ziele</button>
+          <button type="button" class="filter-btn" data-filter="innen" aria-pressed="false">Innere Planeten</button>
+          <button type="button" class="filter-btn" data-filter="aussen" aria-pressed="false">Äußere Welten</button>
+        </div>
+      </div>
+      <div id="expeditions-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" aria-live="polite"></div>
+
+      <template id="expedition-card-tpl">
+        <article class="pulp-card p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs font-heading uppercase font-bold">
+              <span class="text-copperDark" data-field="duration"></span>
+              <span class="bg-navy text-ivory px-2 py-0.5" data-field="price"></span>
+            </div>
+            <h3 class="font-display text-xl text-navy" data-field="title"></h3>
+            <p class="text-sm leading-relaxed text-navy/90" data-field="desc"></p>
+          </div>
+          <button type="button" data-select-destination class="w-full bg-ivoryDark hover:bg-copper hover:text-ivory text-navy font-heading font-bold uppercase text-xs py-2.5 border-2 border-navy transition-colors">Für Bordkarte wählen →</button>
+        </article>
+      </template>
+    </section>

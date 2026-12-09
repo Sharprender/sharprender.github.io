@@ -1,0 +1,112 @@
+<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    /* Animationen leben jetzt in der SVG selbst – so bleibt index.html frei von Illustrations-CSS */
+    @keyframes floatRocket {
+      0%, 100% { transform: translate(210px, 270px) rotate(45deg) translateY(0); }
+      50%      { transform: translate(210px, 270px) rotate(45deg) translateY(-10px); }
+    }
+    @keyframes pulseExhaust {
+      0%, 100% { transform: scaleY(0.95); opacity: 0.92; }
+      50%      { transform: scaleY(1.08); opacity: 1; }
+    }
+    @keyframes floatAstronaut {
+      0%, 100% { transform: translate(1360px, 470px) translateY(0) rotate(0deg); }
+      50%      { transform: translate(1360px, 470px) translateY(-12px) rotate(-1.5deg); }
+    }
+    .rocket-unit    { animation: floatRocket 6.5s ease-in-out infinite; }
+    .exhaust-plume  { transform-box: fill-box; transform-origin: 50% 0%; animation: pulseExhaust 0.9s ease-in-out infinite; }
+    .astronaut-unit { animation: floatAstronaut 7.5s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .rocket-unit, .exhaust-plume, .astronaut-unit { animation: none; }
+      .rocket-unit    { transform: translate(210px, 270px) rotate(45deg); }
+      .astronaut-unit { transform: translate(1360px, 470px); }
+    }
+  </style>
+  <defs>
+    <radialGradient id="spaceVignette" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#1D3E48" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#0B191E" stop-opacity="0.88" />
+    </radialGradient>
+    <linearGradient id="hullMetal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C8BEAD" /><stop offset="45%" stop-color="#F5EFE4" /><stop offset="100%" stop-color="#A69B88" />
+    </linearGradient>
+    <linearGradient id="copperGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9B441B" /><stop offset="50%" stop-color="#DC7742" /><stop offset="100%" stop-color="#873814" />
+    </linearGradient>
+    <linearGradient id="exhaustGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF7E6" /><stop offset="45%" stop-color="#E68A4C" stop-opacity="0.85" /><stop offset="100%" stop-color="#EDE4D3" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#spaceVignette)" />
+
+  <!-- Links: Ringplanet -->
+  <g transform="translate(135, 645)">
+    <circle r="24" fill="#C86432" stroke="#17323A" stroke-width="2" />
+    <ellipse rx="52" ry="11" fill="none" stroke="#EDE4D3" stroke-width="3" transform="rotate(-18)" opacity="0.85" />
+  </g>
+
+  <!-- Links: Rakete -->
+  <g class="rocket-unit">
+    <!-- Positions-Transform liegt auf dem äußeren <g>, die Animation auf dem inneren,
+         sonst überschreibt die CSS-Animation das transform-Attribut. -->
+    <g transform="translate(0, 118)">
+      <g class="exhaust-plume">
+        <polygon points="-16,0 16,0 44,210 -44,210" fill="url(#exhaustGrad)" />
+        <circle cx="-18" cy="130" r="24" fill="#EDE4D3" opacity="0.35" />
+        <circle cx="16" cy="155" r="28" fill="#EDE4D3" opacity="0.3" />
+        <circle cx="0" cy="195" r="34" fill="#EDE4D3" opacity="0.22" />
+      </g>
+    </g>
+    <path d="M-26,45 L-66,115 L-22,102 Z" fill="url(#copperGrad)" stroke="#17323A" stroke-width="2.5" />
+    <path d="M26,45 L66,115 L22,102 Z" fill="url(#copperGrad)" stroke="#17323A" stroke-width="2.5" />
+    <rect x="-20" y="95" width="40" height="24" rx="4" fill="#9C7444" stroke="#17323A" stroke-width="2.5" />
+    <line x1="-20" y1="104" x2="20" y2="104" stroke="#17323A" stroke-width="2" />
+    <line x1="-20" y1="112" x2="20" y2="112" stroke="#17323A" stroke-width="2" />
+    <path d="M-28,95 C-34,30 -28,-45 0,-95 C28,-45 34,30 28,95 Z" fill="url(#hullMetal)" stroke="#17323A" stroke-width="2.8" />
+    <path d="M-19,-52 C-12,-72 -5,-85 0,-95 C5,-85 12,-72 19,-52 Z" fill="url(#copperGrad)" stroke="#17323A" stroke-width="2.5" />
+    <line x1="0" y1="-95" x2="0" y2="-126" stroke="#EDE4D3" stroke-width="3" />
+    <circle cx="0" cy="-129" r="4" fill="#C86432" />
+    <ellipse cx="0" cy="-12" rx="12" ry="17" fill="#17323A" stroke="#C86432" stroke-width="4" />
+    <ellipse cx="-3" cy="-16" rx="4" ry="7" fill="#EDE4D3" opacity="0.45" />
+    <path d="M0,42 L0,118" stroke="#17323A" stroke-width="4" />
+  </g>
+
+  <!-- Rechts: Kratermond & Atom-Orbit -->
+  <g transform="translate(1475, 725)">
+    <circle r="44" fill="#DFD2BC" stroke="#17323A" stroke-width="2.5" />
+    <circle cx="-14" cy="-10" r="9" fill="#C6B79E" /><circle cx="15" cy="12" r="12" fill="#C6B79E" /><circle cx="8" cy="-18" r="5" fill="#C6B79E" />
+  </g>
+  <g transform="translate(1495, 220)" opacity="0.55">
+    <ellipse rx="55" ry="18" fill="none" stroke="#EDE4D3" stroke-width="1.8" transform="rotate(30)" />
+    <ellipse rx="55" ry="18" fill="none" stroke="#EDE4D3" stroke-width="1.8" transform="rotate(-30)" />
+    <ellipse rx="55" ry="18" fill="none" stroke="#EDE4D3" stroke-width="1.8" transform="rotate(90)" />
+    <circle r="6" fill="#C86432" />
+  </g>
+
+  <!-- Rechts: Astronautin -->
+  <g class="astronaut-unit">
+    <path d="M-24,42 L-92,155 L-74,166 L-4,62 Z" fill="#EDE4D3" stroke="#17323A" stroke-width="2.5" />
+    <path d="M-92,155 L-114,185 L-94,196 L-74,166 Z" fill="#C86432" stroke="#17323A" stroke-width="2.5" />
+    <path d="M6,52 L-22,122 L2,130 L28,58 Z" fill="#DFD2BC" stroke="#17323A" stroke-width="2.5" />
+    <path d="M-22,122 L-34,152 L-10,158 L2,130 Z" fill="#C86432" stroke="#17323A" stroke-width="2.5" />
+    <path d="M-28,-38 C-34,-8 -30,25 -24,48 L22,54 C28,26 30,-6 24,-38 Z" fill="#EDE4D3" stroke="#17323A" stroke-width="2.5" />
+    <rect x="-28" y="14" width="54" height="11" rx="3" fill="#9C7444" stroke="#17323A" stroke-width="2" />
+    <g transform="translate(-34, 18) rotate(-25)">
+      <rect x="-22" y="-6" width="26" height="11" rx="4" fill="#C86432" stroke="#17323A" stroke-width="2" />
+      <line x1="-22" y1="-1" x2="-34" y2="-1" stroke="#EDE4D3" stroke-width="3" />
+    </g>
+    <path d="M-26,-30 L-66,-68 L-54,-80 L-16,-40 Z" fill="#EDE4D3" stroke="#17323A" stroke-width="2.5" />
+    <circle cx="-64" cy="-78" r="9" fill="#EDE4D3" stroke="#17323A" stroke-width="2" />
+    <path d="M24,-30 L52,32 L38,38 L12,-22 Z" fill="#EDE4D3" stroke="#17323A" stroke-width="2.5" />
+    <circle cx="46" cy="40" r="8" fill="#EDE4D3" stroke="#17323A" stroke-width="2" />
+    <circle cx="-2" cy="-76" r="24" fill="#F4C7A1" stroke="#17323A" stroke-width="2" />
+    <path d="M-18,-90 C-10,-106 16,-104 22,-84 C26,-70 16,-58 6,-62 C12,-74 4,-86 -18,-90 Z" fill="#E6B450" stroke="#17323A" stroke-width="2" />
+    <circle cx="-2" cy="-78" r="42" fill="#EDE4D3" fill-opacity="0.22" stroke="#EDE4D3" stroke-width="2.5" />
+    <path d="M-26,-102 A32,32 0 0,1 14,-108" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.7" />
+    <rect x="-24" y="-44" width="44" height="10" rx="5" fill="#C86432" stroke="#17323A" stroke-width="2.2" />
+    <circle cx="14" cy="-76" r="9" fill="#C86432" stroke="#17323A" stroke-width="2" />
+    <line x1="-2" y1="-120" x2="-2" y2="-142" stroke="#EDE4D3" stroke-width="2.5" />
+    <circle cx="-2" cy="-145" r="4" fill="#C86432" />
+  </g>
+</svg>

@@ -1,0 +1,34 @@
+.pulp-navbar {
+  background-color: rgb(var(--ivory));
+  background-image: radial-gradient(rgb(var(--bronze) / 0.14) 1px, transparent 0);
+  background-size: 14px 14px;
+  border-top: 2px solid rgb(var(--navy));
+  border-bottom: 3px solid rgb(var(--copper));
+  box-shadow: 0 5px 0 rgb(var(--navy)), 0 12px 26px rgb(var(--navy-deep) / 0.55);
+}
+
+.pulp-card {
+  background-color: rgb(var(--ivory) / 0.96);
+  background-image: radial-gradient(rgb(var(--bronze) / 0.13) 1px, transparent 0);
+  background-size: 16px 16px;
+  border: 2.5px solid rgb(var(--navy));
+  box-shadow: 6px 6px 0 rgb(var(--navy));
+}
+
+.pulp-panel-navy {
+  background-color: rgb(var(--navy) / 0.93);
+  border: 2.5px solid rgb(var(--bronze));
+  box-shadow: 6px 6px 0 #0b191e;
+}
+
+.filter-btn {
+  padding: 0.5rem 0.875rem;
+  border: 2px solid rgb(var(--navy));
+  background: rgb(var(--ivory));
+  color: rgb(var(--navy));
+}
+.filter-btn:hover { background: rgb(var(--ivory-dark)); }
+.filter-btn[aria-pressed='true'] {
+  background: rgb(var(--navy));
+  color: rgb(var(--ivory));
+}
