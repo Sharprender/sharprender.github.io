@@ -1,34 +1,2432 @@
 <!DOCTYPE html>
 <html lang="de" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ASTRA NOVA – Institut für Interplanetare Expeditionen</title>
-  <meta name="description" content="Retro-Raumfahrt im Stil von 1954: Reiseziele, Flotte und Bordkarten-Generator der ASTRA NOVA Expeditionen – mit Asteroiden-Minispiel." />
-  <meta name="theme-color" content="#0F2228" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%2317323A'/%3E%3Ccircle cx='20' cy='20' r='6' fill='%23C86432'/%3E%3C/svg%3E" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ASTRA NOVA – Institut für Interplanetare Expeditionen</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bungee+Inline&family=Josefin+Sans:wght@400;600;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bungee+Inline&family=Josefin+Sans:wght@400;600;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet" />
+    <script>
+        // Tailwind Farb- und Typografie-Konfiguration im 1930er-1950er Raygun-Gothic-Stil
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#EDE4D3',
+                        paperLight: '#F6F0E4',
+                        paperDark: '#DFD2BC',
+                        copper: '#C86432',
+                        copperHover: '#A34B20',
+                        bronze: '#9C7444',
+                        midnight: '#17323A',
+                        midnightDeep: '#0F2329',
+                    },
+                    fontFamily: {
+                        display: ['"Bungee Inline"', 'cursive'],
+                        condensed: ['"Oswald"', 'sans-serif'],
+                        serif: ['"Josefin Sans"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        retro: '5px 5px 0px #17323A',
+                        'retro-sm': '3px 3px 0px #17323A',
+                        'retro-lg': '8px 8px 0px #0F2329',
+                        'retro-copper': '5px 5px 0px #C86432',
+                    }
+                }
+            }
+        };
+    </script>
 
-  <script type="module" src="/js/main.js"></script>
+    <style>
+        :root {
+            --paper: #EDE4D3;
+            --paper-light: #F6F0E4;
+            --copper: #C86432;
+            --bronze: #9C7444;
+            --midnight: #17323A;
+            --midnight-deep: #0F2329;
+        }
+
+        body {
+            background-color: var(--midnight-deep);
+            color: var(--midnight);
+            font-family: 'Josefin Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Deckende, kontrastreiche Pergament-Hauptnavigation */
+        .pulp-navbar {
+            background-color: #EDE4D3;
+            background-image: radial-gradient(rgba(156, 116, 68, 0.16) 1px, transparent 0);
+            background-size: 14px 14px;
+            border-top: 2px solid #17323A;
+            border-bottom: 3px solid #C86432;
+            box-shadow: 0 5px 0 #17323A, 0 12px 26px rgba(15, 35, 41, 0.6);
+        }
+
+        /* Pergament-Karten mit Retro-Druckkontur & Halftone-Körnung */
+        .pulp-card {
+            background-color: rgba(237, 228, 211, 0.96);
+            background-image: radial-gradient(rgba(156, 116, 68, 0.14) 1px, transparent 0);
+            background-size: 16px 16px;
+            border: 2.5px solid var(--midnight);
+            box-shadow: 6px 6px 0 var(--midnight);
+        }
+
+        /* Dunkle Mitternachts-Blaugrün Panels mit Bronze-Rahmen */
+        .pulp-panel-navy {
+            background-color: rgba(23, 50, 58, 0.94);
+            background-image: radial-gradient(rgba(237, 228, 211, 0.05) 1px, transparent 0);
+            background-size: 18px 18px;
+            border: 2.5px solid var(--bronze);
+            box-shadow: 6px 6px 0 var(--midnight-deep);
+        }
+
+        /* Taktile Retro-Buttons */
+        .pulp-btn {
+            border: 2px solid var(--midnight);
+            transition: transform 0.12s ease, background-color 0.15s ease, color 0.15s ease;
+        }
+        .pulp-btn:active {
+            transform: translate(2px, 2px);
+        }
+
+        /* Schwebebewegung der Art-Deco-Rakete (Schubstrahl bleibt starr verankert) */
+        @keyframes floatRocketUnit {
+            0%, 100% { transform: translate(215px, 265px) rotate(45deg) translateY(0px); }
+            50% { transform: translate(215px, 265px) rotate(45deg) translateY(-10px); }
+        }
+        @keyframes flameGlow {
+            0%, 100% { opacity: 0.85; }
+            50% { opacity: 1; }
+        }
+        @keyframes floatAstronautUnit {
+            0%, 100% { transform: translate(1365px, 475px) translateY(0px) rotate(0deg); }
+            50% { transform: translate(1365px, 475px) translateY(-11px) rotate(-1.2deg); }
+        }
+        @keyframes pulseVacuumTube {
+            0%, 100% { opacity: 0.72; }
+            50% { opacity: 1; }
+        }
+
+        .rocket-unit {
+            animation: floatRocketUnit 6.5s ease-in-out infinite;
+        }
+        .exhaust-plume {
+            animation: flameGlow 0.9s ease-in-out infinite;
+        }
+        .astronaut-unit {
+            animation: floatAstronautUnit 7.5s ease-in-out infinite;
+        }
+        .vacuum-glow {
+            animation: pulseVacuumTube 1.8s ease-in-out infinite;
+        }
+    </style>
 </head>
-<body class="antialiased selection:bg-copper selection:text-ivory">
-  <a href="#top" class="skip-link">Zum Inhalt springen</a>
+<body class="antialiased selection:bg-copper selection:text-paperLight">
 
-  {{> background }}
-  {{> header }}
+<!-- ===================================================================== -->
+<!-- 1) FIXIERTER VOLLBILD-WELTRAUMHINTERGRUND MIT RAND-ILLUSTRATIONEN     -->
+<!--    Links: Art-Deco-Rakete + zentrierter Schubstrahl + Ringplanet      -->
+<!--    Rechts: Detailreiche 1950s-Astronautin + Kratermond + Atom-Orbit   -->
+<!-- ===================================================================== -->
+<div class="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-midnightDeep" aria-hidden="true">
+    <!-- Animierter Sternenhimmel -->
+    <canvas id="starfieldCanvas" class="absolute inset-0 w-full h-full"></canvas>
 
-  <main id="top" class="relative z-10 max-w-[1040px] mx-auto px-4 sm:px-6 py-10 space-y-16">
-    {{> hero }}
-    {{> expeditions }}
-    {{> fleet }}
-    {{> crew }}
-    {{> ticket }}
-    {{> footer }}
-  </main>
+    <!-- 16:9 Breitbild SVG-Szene mit freier Mitte für den Seiteninhalt -->
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 w-full h-full">
+        <defs>
+            <radialGradient id="spaceVignette" cx="50%" cy="50%" r="72%">
+                <stop offset="0%" stop-color="#17323A" stop-opacity="0.32" />
+                <stop offset="100%" stop-color="#0B191E" stop-opacity="0.88" />
+            </radialGradient>
+            <linearGradient id="hullSilverCream" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#C8BEAD" />
+                <stop offset="45%" stop-color="#F6F0E4" />
+                <stop offset="100%" stop-color="#A69B88" />
+            </linearGradient>
+            <linearGradient id="copperMetal" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#96421A" />
+                <stop offset="50%" stop-color="#DC7742" />
+                <stop offset="100%" stop-color="#853713" />
+            </linearGradient>
+            <linearGradient id="exhaustBeam" x1="0%" y1="118" x2="0%" y2="335" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFF7E6" stop-opacity="0.98" />
+                <stop offset="42%" stop-color="#E68A4C" stop-opacity="0.85" />
+                <stop offset="100%" stop-color="#EDE4D3" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="suitContour" x1="0%" y1="0%" x2="100%" y2="20%">
+                <stop offset="0%" stop-color="#D6C8B0" />
+                <stop offset="45%" stop-color="#EDE4D3" />
+                <stop offset="80%" stop-color="#F6F0E4" />
+                <stop offset="100%" stop-color="#CFC0A6" />
+            </linearGradient>
+            <linearGradient id="hairRollGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F2C879" />
+                <stop offset="55%" stop-color="#DDA254" />
+                <stop offset="100%" stop-color="#B97336" />
+            </linearGradient>
+            <radialGradient id="glassHelmet" cx="35%" cy="30%" r="65%">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.48" />
+                <stop offset="60%" stop-color="#EDE4D3" stop-opacity="0.15" />
+                <stop offset="100%" stop-color="#9C7444" stop-opacity="0.34" />
+            </radialGradient>
+            <radialGradient id="moonGrad" cx="35%" cy="32%" r="68%">
+                <stop offset="0%" stop-color="#EFE6D5" />
+                <stop offset="65%" stop-color="#DFD2BC" />
+                <stop offset="100%" stop-color="#B5A488" />
+            </radialGradient>
+        </defs>
 
-  {{> game-modal }}
+        <rect width="1600" height="900" fill="url(#spaceVignette)" />
+
+        <!-- Dekorative Vierpunkt-Funkelsterne & Strahlenlinien -->
+        <g fill="#EDE4D3" opacity="0.85">
+            <path d="M120,130 L124,142 L136,146 L124,150 L120,162 L116,150 L104,146 L116,142 Z" />
+            <path d="M365,110 L368,119 L377,122 L368,125 L365,134 L362,125 L353,122 L362,119 Z" fill="#C86432" />
+            <path d="M1485,118 L1489,131 L1502,135 L1489,139 L1485,152 L1481,139 L1468,135 L1481,131 Z" />
+            <path d="M1255,785 L1258,795 L1268,798 L1258,801 L1255,811 L1252,801 L1242,798 L1252,795 Z" fill="#9C7444" />
+        </g>
+
+        <!-- LINKER RAND: Kleiner Ringplanet -->
+        <g transform="translate(132, 655)">
+            <ellipse rx="54" ry="12" fill="none" stroke="#9C7444" stroke-width="2" transform="rotate(-18)" opacity="0.7" />
+            <circle r="24" fill="#C86432" stroke="#17323A" stroke-width="2.5" />
+            <path d="M-18,-8 A22,22 0 0,1 14,-15" fill="none" stroke="#EDE4D3" stroke-width="2.5" opacity="0.55" />
+            <path d="M-50,6 A54,12 -18 0,0 50,-6" fill="none" stroke="#EDE4D3" stroke-width="3.2" opacity="0.9" />
+        </g>
+
+        <!-- LINKER RAND: Stromlinienförmige Art-Deco-Rakete + starr zentrierter Schubstrahl -->
+        <g class="rocket-unit">
+            <!-- Schubstrahl geometrisch starr auf Mittelachse x=0 direkt an der Düsenmündung y=118 -->
+            <g class="exhaust-plume">
+                <polygon points="-17,118 17,118 48,330 -48,330" fill="url(#exhaustBeam)" />
+                <polygon points="-10,118 10,118 24,235 -24,235" fill="#FFF8EB" opacity="0.82" />
+                <circle cx="-18" cy="248" r="24" fill="#EDE4D3" opacity="0.34" />
+                <circle cx="17" cy="274" r="29" fill="#EDE4D3" opacity="0.28" />
+                <circle cx="0" cy="316" r="36" fill="#EDE4D3" opacity="0.2" />
+            </g>
+
+            <!-- Seitliche aerodynamische Heckflossen -->
+            <path d="M-26,42 L-68,116 L-22,102 Z" fill="url(#copperMetal)" stroke="#17323A" stroke-width="2.6" />
+            <path d="M26,42 L68,116 L22,102 Z" fill="url(#copperMetal)" stroke="#17323A" stroke-width="2.6" />
+
+            <!-- Triebwerksdüse mit Bronze-Ringen -->
+            <rect x="-20" y="94" width="40" height="24" rx="4" fill="#9C7444" stroke="#17323A" stroke-width="2.5" />
+            <line x1="-20" y1="102" x2="20" y2="102" stroke="#17323A" stroke-width="2" />
+            <line x1="-20" y1="110" x2="20" y2="110" stroke="#17323A" stroke-width="2" />
+
+            <!-- Silber-Creme Rumpf -->
+            <path d="M-28,94 C-34,28 -28,-46 0,-96 C28,-46 34,28 28,94 Z" fill="url(#hullSilverCream)" stroke="#17323A" stroke-width="2.8" />
+            <!-- Feine Nietenreihen -->
+            <g fill="#17323A" opacity="0.6">
+                <circle cx="-22" cy="-36" r="1.5" /><circle cx="-23" cy="-18" r="1.5" /><circle cx="-23" cy="0" r="1.5" />
+                <circle cx="-22" cy="18" r="1.5" /><circle cx="-21" cy="36" r="1.5" /><circle cx="-20" cy="54" r="1.5" /><circle cx="-19" cy="72" r="1.5" />
+                <circle cx="22" cy="-36" r="1.5" /><circle cx="23" cy="-18" r="1.5" /><circle cx="23" cy="0" r="1.5" />
+                <circle cx="22" cy="18" r="1.5" /><circle cx="21" cy="36" r="1.5" /><circle cx="20" cy="54" r="1.5" /><circle cx="19" cy="72" r="1.5" />
+            </g>
+
+            <!-- Kupfer-Bugspitze & Chrom-Antenne -->
+            <path d="M-19,-52 C-12,-72 -5,-85 0,-96 C5,-85 12,-72 19,-52 Z" fill="url(#copperMetal)" stroke="#17323A" stroke-width="2.5" />
+            <line x1="0" y1="-96" x2="0" y2="-128" stroke="#EDE4D3" stroke-width="3" />
+            <circle cx="0" cy="-131" r="4.5" fill="#C86432" stroke="#17323A" stroke-width="1.5" />
+
+            <!-- Ovales Bullauge mit orange-kupfernem Rand & Glasreflex -->
+            <ellipse cx="0" cy="-12" rx="12" ry="17" fill="#17323A" stroke="#C86432" stroke-width="4" />
+            <ellipse cx="-3" cy="-16" rx="4" ry="7" fill="#EDE4D3" opacity="0.5" />
+
+            <!-- Zentrale Heckflosse -->
+            <path d="M0,40 L0,118" stroke="#17323A" stroke-width="4.8" stroke-linecap="round" />
+            <path d="M0,42 L0,116" stroke="#C86432" stroke-width="2.2" stroke-linecap="round" />
+        </g>
+
+        <!-- RECHTER RAND: Kratermond & Atom-Orbit -->
+        <g transform="translate(1485, 740)">
+            <circle r="48" fill="url(#moonGrad)" stroke="#17323A" stroke-width="2.6" />
+            <circle cx="-15" cy="-12" r="10" fill="#B5A488" stroke="#9A886D" stroke-width="1.2" />
+            <circle cx="17" cy="13" r="13" fill="#B5A488" stroke="#9A886D" stroke-width="1.2" />
+            <circle cx="10" cy="-20" r="6" fill="#B5A488" />
+            <circle cx="-13" cy="19" r="6.5" fill="#B5A488" />
+            <circle cx="2" cy="2" r="4.5" fill="#C4B49A" />
+        </g>
+
+        <g transform="translate(1498, 205)" opacity="0.62">
+            <ellipse rx="58" ry="18" fill="none" stroke="#EDE4D3" stroke-width="1.8" transform="rotate(30)" />
+            <ellipse rx="58" ry="18" fill="none" stroke="#EDE4D3" stroke-width="1.8" transform="rotate(-30)" />
+            <ellipse rx="58" ry="18" fill="none" stroke="#EDE4D3" stroke-width="1.8" transform="rotate(90)" />
+            <circle r="6.5" fill="#C86432" />
+            <circle cx="48" cy="12" r="3" fill="#EDE4D3" />
+            <circle cx="-42" cy="-22" r="2.8" fill="#9C7444" />
+        </g>
+
+        <!-- RECHTER RAND: Hochdetaillierte 1950s-Astronautin (Dreiviertel-Rückenansicht) -->
+        <g class="astronaut-unit">
+            <!-- 1) Gestrecktes linkes Bein + Spannungsfalten + orange-roter Stiefel mit gesprenkelter Sohle -->
+            <path d="M-24,42 C-48,82 -74,122 -98,162 L-77,173 C-52,134 -26,95 -2,58 Z" fill="url(#suitContour)" stroke="#17323A" stroke-width="2.4" stroke-linejoin="round" />
+            <!-- Stoff-Nähte & Kniekehle am gestreckten Bein -->
+            <path d="M-14,50 C-39,88 -64,128 -87,167" fill="none" stroke="#9C7444" stroke-width="1.2" opacity="0.65" />
+            <path d="M-58,104 Q-49,109 -44,103" fill="none" stroke="#9C7444" stroke-width="1.3" />
+            <path d="M-86,146 Q-77,151 -71,145" fill="none" stroke="#9C7444" stroke-width="1.3" />
+            <!-- Stiefel links -->
+            <path d="M-98,162 L-121,192 L-97,204 L-77,173 Z" fill="#C86432" stroke="#17323A" stroke-width="2.4" stroke-linejoin="round" />
+            <path d="M-95,165 L-114,190" fill="none" stroke="#F09A6A" stroke-width="2" opacity="0.7" />
+            <!-- Hellbeige gesprenkelte Schuhsohle links -->
+            <g transform="translate(-110, 199) rotate(-32)">
+                <ellipse cx="0" cy="0" rx="15" ry="6.5" fill="#DFD2BC" stroke="#17323A" stroke-width="1.9" />
+                <line x1="-2" y1="-6" x2="-2" y2="6" stroke="#9C7444" stroke-width="1.2" />
+                <circle cx="-8" cy="-1.5" r="0.9" fill="#17323A" /><circle cx="-6" cy="2" r="0.9" fill="#17323A" />
+                <circle cx="4" cy="-2" r="0.9" fill="#17323A" /><circle cx="7" cy="1.5" r="0.9" fill="#17323A" />
+                <circle cx="10" cy="-1" r="0.9" fill="#17323A" />
+            </g>
+
+            <!-- 2) Angewickeltes rechtes Bein + Kniebeuge-Falten + Stiefel & Sohle -->
+            <path d="M6,50 C-4,76 -14,102 -24,126 L2,134 C13,108 23,82 30,56 Z" fill="url(#suitContour)" stroke="#17323A" stroke-width="2.4" stroke-linejoin="round" />
+            <path d="M18,54 C9,80 -1,105 -11,130" fill="none" stroke="#9C7444" stroke-width="1.2" opacity="0.65" />
+            <path d="M-12,92 Q-2,98 6,91" fill="none" stroke="#9C7444" stroke-width="1.4" />
+            <path d="M-17,112 Q-6,118 3,112" fill="none" stroke="#9C7444" stroke-width="1.3" />
+            <!-- Stiefel rechts -->
+            <path d="M-24,126 L-37,157 L-10,163 L2,134 Z" fill="#C86432" stroke="#17323A" stroke-width="2.4" stroke-linejoin="round" />
+            <!-- Hellbeige gesprenkelte Schuhsohle rechts -->
+            <g transform="translate(-24, 161) rotate(-14)">
+                <ellipse cx="0" cy="0" rx="15" ry="6.5" fill="#EDE4D3" stroke="#17323A" stroke-width="1.9" />
+                <line x1="-2" y1="-6" x2="-2" y2="6" stroke="#9C7444" stroke-width="1.2" />
+                <circle cx="-8" cy="-1" r="0.9" fill="#17323A" /><circle cx="-5" cy="2" r="0.9" fill="#17323A" />
+                <circle cx="4" cy="-2" r="0.9" fill="#17323A" /><circle cx="8" cy="1.5" r="0.9" fill="#17323A" />
+            </g>
+
+            <!-- 3) Figurbetonter Satin-Raumanzug (Sanduhr-Silhouette, Rücken- & Hüftnähte) -->
+            <path d="M-27,-39 C-35,-16 -31,1 -26,15 C-32,28 -30,41 -24,49 L23,55 C30,43 31,28 26,15 C31,0 30,-18 24,-39 Z" fill="url(#suitContour)" stroke="#17323A" stroke-width="2.5" stroke-linejoin="round" />
+            <!-- Feine Rücken-Mittelnaht & Taillenfalten -->
+            <path d="M-2,-38 C-4,-18 -4,0 -2,14" fill="none" stroke="#9C7444" stroke-width="1.4" opacity="0.75" />
+            <path d="M-1,-38 L-12,-14" fill="none" stroke="#9C7444" stroke-width="1" opacity="0.55" />
+            <path d="M0,-38 L11,-14" fill="none" stroke="#9C7444" stroke-width="1" opacity="0.55" />
+            <path d="M-22,7 Q-12,11 -4,8" fill="none" stroke="#9C7444" stroke-width="1.2" />
+            <path d="M5,8 Q14,11 22,7" fill="none" stroke="#9C7444" stroke-width="1.2" />
+            <path d="M-20,36 Q-9,42 1,35 Q11,42 21,36" fill="none" stroke="#9C7444" stroke-width="1.2" opacity="0.7" />
+
+            <!-- Rotes Atom-Orbit-Schulterabzeichen -->
+            <g transform="translate(-17, -23) rotate(-12)">
+                <ellipse rx="7.5" ry="2.8" fill="none" stroke="#C86432" stroke-width="1.3" transform="rotate(30)" />
+                <ellipse rx="7.5" ry="2.8" fill="none" stroke="#C86432" stroke-width="1.3" transform="rotate(-30)" />
+                <ellipse rx="7.5" ry="2.8" fill="none" stroke="#C86432" stroke-width="1.3" transform="rotate(90)" />
+                <circle r="2" fill="#C86432" />
+            </g>
+
+            <!-- 4) Breiter Kupfer-Bronze-Gürtel mit Chromschnalle & Strahlenpistole -->
+            <path d="M-28,13 Q-1,18 27,13 L26,24 Q-1,29 -27,24 Z" fill="#9C7444" stroke="#17323A" stroke-width="2.2" />
+            <rect x="-5" y="14" width="13" height="12" rx="2.5" fill="#F6F0E4" stroke="#17323A" stroke-width="1.8" />
+            <line x1="1.5" y1="14" x2="1.5" y2="26" stroke="#C86432" stroke-width="1.6" />
+
+            <!-- Geholsterte Retro-Strahlenpistole mit Kühlrippen, Bakelit-Griff & Energiespule -->
+            <g transform="translate(-33, 21) rotate(-28)">
+                <!-- Holster-Riemen -->
+                <path d="M-6,-8 L6,-8 L4,9 L-5,9 Z" fill="#7D562E" stroke="#17323A" stroke-width="1.8" />
+                <!-- Bakelit-Griff -->
+                <path d="M-4,2 L4,2 L7,15 L-2,16 Z" fill="#6E331A" stroke="#17323A" stroke-width="1.8" />
+                <!-- Pistolengehäuse & Kühlrippenlauf -->
+                <rect x="-25" y="-7" width="28" height="11" rx="4" fill="#C86432" stroke="#17323A" stroke-width="2" />
+                <rect x="-18" y="-4" width="11" height="5" rx="2" fill="#FFF3D1" stroke="#17323A" stroke-width="1.2" />
+                <line x1="-25" y1="-1.5" x2="-39" y2="-1.5" stroke="#EDE4D3" stroke-width="3.2" />
+                <line x1="-29" y1="-5.5" x2="-29" y2="2.5" stroke="#17323A" stroke-width="1.6" />
+                <line x1="-33" y1="-4.5" x2="-33" y2="1.5" stroke="#17323A" stroke-width="1.6" />
+                <circle cx="-41" cy="-1.5" r="2.8" fill="#C86432" stroke="#17323A" stroke-width="1.2" />
+            </g>
+
+            <!-- 5) Erhobener linker Arm mit Handschuh & gespreizten Fingern -->
+            <path d="M-26,-31 L-67,-70 L-54,-82 L-15,-40 Z" fill="url(#suitContour)" stroke="#17323A" stroke-width="2.4" stroke-linejoin="round" />
+            <path d="M-44,-54 Q-41,-48 -36,-50" fill="none" stroke="#9C7444" stroke-width="1.2" />
+            <!-- Handschuhstulpe & gespreizte Finger -->
+            <g transform="translate(-63, -78) rotate(-42)">
+                <rect x="-7" y="-2" width="14" height="6" rx="2" fill="#DFD2BC" stroke="#17323A" stroke-width="1.6" />
+                <ellipse cx="0" cy="-7" rx="7.5" ry="6.5" fill="#EDE4D3" stroke="#17323A" stroke-width="1.8" />
+                <!-- 5 Finger -->
+                <line x1="-7" y1="-7" x2="-12" y2="-12" stroke="#EDE4D3" stroke-width="2.6" stroke-linecap="round" />
+                <line x1="-4" y1="-12" x2="-6" y2="-20" stroke="#EDE4D3" stroke-width="2.5" stroke-linecap="round" />
+                <line x1="0" y1="-13" x2="0" y2="-22" stroke="#EDE4D3" stroke-width="2.5" stroke-linecap="round" />
+                <line x1="4" y1="-12" x2="6" y2="-20" stroke="#EDE4D3" stroke-width="2.5" stroke-linecap="round" />
+                <line x1="7" y1="-10" x2="11" y2="-16" stroke="#EDE4D3" stroke-width="2.3" stroke-linecap="round" />
+            </g>
+
+            <!-- 6) Herabhängender rechter Arm mit goldenen Armreifen & Zifferblatt -->
+            <path d="M23,-31 L53,35 L39,41 L11,-22 Z" fill="url(#suitContour)" stroke="#17323A" stroke-width="2.4" stroke-linejoin="round" />
+            <path d="M35,-1 Q30,4 26,1" fill="none" stroke="#9C7444" stroke-width="1.2" />
+            <!-- Gestapelte goldene Armreifen & kleines Zifferblatt -->
+            <g transform="translate(45, 31) rotate(-23)">
+                <rect x="-8" y="-5" width="16" height="3" rx="1.5" fill="#C7954B" stroke="#17323A" stroke-width="1.3" />
+                <rect x="-8" y="-1" width="16" height="3" rx="1.5" fill="#DDA95B" stroke="#17323A" stroke-width="1.3" />
+                <rect x="-8" y="3" width="16" height="3" rx="1.5" fill="#C7954B" stroke="#17323A" stroke-width="1.3" />
+                <circle cx="0" cy="1" r="3.4" fill="#F6F0E4" stroke="#17323A" stroke-width="1.3" />
+                <line x1="0" y1="1" x2="1.5" y2="-0.5" stroke="#C86432" stroke-width="1.2" />
+            </g>
+            <!-- Rechter Handschuh mit Fingern -->
+            <g transform="translate(49, 45) rotate(156)">
+                <ellipse cx="0" cy="-5" rx="7" ry="6" fill="#EDE4D3" stroke="#17323A" stroke-width="1.8" />
+                <line x1="-6" y1="-6" x2="-10" y2="-11" stroke="#EDE4D3" stroke-width="2.3" stroke-linecap="round" />
+                <line x1="-3" y1="-10" x2="-4" y2="-18" stroke="#EDE4D3" stroke-width="2.3" stroke-linecap="round" />
+                <line x1="1" y1="-11" x2="1" y2="-19" stroke="#EDE4D3" stroke-width="2.3" stroke-linecap="round" />
+                <line x1="5" y1="-9" x2="7" y2="-16" stroke="#EDE4D3" stroke-width="2.2" stroke-linecap="round" />
+            </g>
+
+            <!-- 7) Kopf im Profil nach links oben + 1950s Victory-Roll-Frisur + Glaskuppel-Helm -->
+            <!-- Hals -->
+            <path d="M-8,-54 L-7,-41 L7,-41 L6,-54 Z" fill="#F4C7A1" stroke="#17323A" stroke-width="1.8" />
+            <!-- Gesichtsprofil nach links -->
+            <path d="M-14,-95 C-23,-91 -26,-82 -24,-75 L-29,-71 L-24,-68 C-25,-64 -23,-61 -25,-59 C-22,-55 -16,-53 -8,-54 C6,-54 18,-64 18,-78 C18,-91 4,-99 -14,-95 Z" fill="#F4C7A1" stroke="#17323A" stroke-width="2.1" stroke-linejoin="round" />
+            <!-- Ausdrucksstarkes Auge, Wimpern, Augenbraue & rote Pin-up-Lippen -->
+            <path d="M-21,-84 Q-16,-87 -12,-84" fill="none" stroke="#7D4E2D" stroke-width="1.5" stroke-linecap="round" />
+            <ellipse cx="-17" cy="-79" rx="2.6" ry="1.9" fill="#17323A" />
+            <path d="M-20,-80 L-22,-82 M-18,-81 L-19,-83" stroke="#17323A" stroke-width="1.1" stroke-linecap="round" />
+            <circle cx="-13" cy="-71" r="3.4" fill="#E37B5B" opacity="0.35" />
+            <path d="M-25,-63 C-22,-64 -19,-63 -18,-62 C-20,-60 -23,-60 -25,-63 Z" fill="#C86432" stroke="#17323A" stroke-width="0.9" />
+
+            <!-- Kunstvolle blonde bis erdbeerblonde 1950s Victory-Roll-Locken -->
+            <path d="M-19,-92 C-12,-109 18,-108 25,-86 C29,-72 20,-54 7,-56 C1,-57 -3,-63 1,-69 C8,-74 4,-88 -19,-92 Z" fill="url(#hairRollGrad)" stroke="#17323A" stroke-width="2.1" />
+            <!-- Victory-Roll Stirnwelle -->
+            <path d="M-18,-92 C-12,-103 2,-101 2,-91 C2,-84 -7,-83 -11,-88" fill="url(#hairRollGrad)" stroke="#17323A" stroke-width="1.8" />
+            <!-- Nacken-Lockenrolle -->
+            <circle cx="15" cy="-64" r="8.5" fill="url(#hairRollGrad)" stroke="#17323A" stroke-width="1.8" />
+            <path d="M12,-64 A3.5,3.5 0 1,1 18,-64" fill="none" stroke="#8F5422" stroke-width="1.4" />
+
+            <!-- Polierter Kupfer-Halsring mit Nieten -->
+            <rect x="-25" y="-46" width="46" height="11" rx="5.5" fill="url(#copperMetal)" stroke="#17323A" stroke-width="2.3" />
+            <g fill="#EDE4D3">
+                <circle cx="-17" cy="-40.5" r="1.4" /><circle cx="-6" cy="-40.5" r="1.4" />
+                <circle cx="5" cy="-40.5" r="1.4" /><circle cx="16" cy="-40.5" r="1.4" />
+            </g>
+
+            <!-- Sphärischer Kristallglas-Kuppelhelm (r=46) -->
+            <circle cx="-2" cy="-79" r="46" fill="url(#glassHelmet)" stroke="#EDE4D3" stroke-width="2.8" />
+            <circle cx="-2" cy="-79" r="44.2" fill="none" stroke="#17323A" stroke-width="1.1" opacity="0.6" />
+            <!-- Mehrschichtige Glanzreflexe auf dem Glas -->
+            <path d="M-29,-106 A35,35 0 0,1 16,-112" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" opacity="0.82" />
+            <path d="M-36,-90 A38,38 0 0,1 -31,-101" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity="0.65" />
+            <path d="M26,-52 A35,35 0 0,1 10,-42" fill="none" stroke="#EDE4D3" stroke-width="2" stroke-linecap="round" opacity="0.45" />
+
+            <!-- Kupfer-Kopfhörer-Hörmuschel mit Spiralgravur & Bügel -->
+            <path d="M6,-122 C13,-108 15,-94 14,-82" fill="none" stroke="#DFD2BC" stroke-width="3.5" stroke-linecap="round" />
+            <circle cx="13" cy="-76" r="10.5" fill="url(#copperMetal)" stroke="#17323A" stroke-width="2.1" />
+            <path d="M13,-76 m-6,0 a6,6 0 1,0 12,0 a4.5,4.5 0 1,0 -9,0 a2.5,2.5 0 1,0 5,0" fill="none" stroke="#EDE4D3" stroke-width="1.4" />
+
+            <!-- Chrom-Antenne & glühende Vakuumröhre oben auf dem Helm -->
+            <rect x="-6" y="-128" width="8" height="5" rx="2" fill="#9C7444" stroke="#17323A" stroke-width="1.6" />
+            <line x1="-2" y1="-128" x2="-2" y2="-152" stroke="#EDE4D3" stroke-width="2.8" />
+            <rect x="-5.5" y="-161" width="7" height="10" rx="3.5" fill="#FFF3D1" fill-opacity="0.45" stroke="#EDE4D3" stroke-width="1.5" />
+            <circle cx="-2" cy="-156" r="2.8" fill="#C86432" class="vacuum-glow" />
+        </g>
+    </svg>
+</div>
+
+<!-- ===================================================================== -->
+<!-- 2) DECKENDE, KONTRASTREICHE PERGAMENT-HAUPTNAVIGATION (#EDE4D3)        -->
+<!-- ===================================================================== -->
+<header class="sticky top-0 z-40 pulp-navbar">
+    <div class="max-w-[1140px] mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-3">
+        <!-- Markenlogo ASTRA NOVA -->
+        <a href="#top" class="flex items-center gap-3 shrink-0 group">
+            <div class="w-11 h-11 rounded-full bg-midnight border-2 border-copper flex items-center justify-center shadow-retro-sm group-hover:scale-105 transition-transform">
+                <svg viewBox="0 0 40 40" class="w-7 h-7">
+                    <ellipse cx="20" cy="20" rx="15" ry="6" fill="none" stroke="#EDE4D3" stroke-width="1.8" transform="rotate(30 20 20)" />
+                    <ellipse cx="20" cy="20" rx="15" ry="6" fill="none" stroke="#EDE4D3" stroke-width="1.8" transform="rotate(-30 20 20)" />
+                    <circle cx="20" cy="20" r="4.5" fill="#C86432" />
+                </svg>
+            </div>
+            <div>
+                <span class="font-display text-xl sm:text-2xl tracking-wider text-midnight block leading-none">ASTRA NOVA</span>
+                <span class="font-condensed text-[11px] uppercase tracking-[0.18em] text-bronze font-bold block mt-0.5">
+            Institut für Interplanetare Expeditionen
+          </span>
+            </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Hauptnavigation" class="hidden lg:flex items-center gap-2 xl:gap-3 font-condensed uppercase tracking-wider text-sm font-bold text-[#17323A]">
+            <a href="#expeditionen" class="whitespace-nowrap px-2.5 py-1.5 rounded-lg border-2 border-transparent hover:border-[#17323A] hover:bg-[#F6F0E4] hover:text-[#C86432] underline-offset-4 hover:underline transition-all">
+                Expeditionen
+            </a>
+            <a href="#ausruestung" class="whitespace-nowrap px-2.5 py-1.5 rounded-lg border-2 border-transparent hover:border-[#17323A] hover:bg-[#F6F0E4] hover:text-[#C86432] underline-offset-4 hover:underline transition-all">
+                Flotte &amp; Ausrüstung
+            </a>
+            <a href="#logbuch" class="whitespace-nowrap px-2.5 py-1.5 rounded-lg border-2 border-transparent hover:border-[#17323A] hover:bg-[#F6F0E4] hover:text-[#C86432] underline-offset-4 hover:underline transition-all">
+                Crew-Stimmen
+            </a>
+            <button onclick="openGameModal()" class="pulp-btn whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#17323A] text-[#EDE4D3] border-2 border-[#C86432] hover:bg-[#C86432] hover:text-[#F6F0E4] transition-all shadow-retro-sm">
+                <span>🚀</span>
+                <span>Radar-Spiel</span>
+            </button>
+            <button onclick="openBuilderModal()" class="pulp-btn whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#9C7444] text-[#F6F0E4] border-2 border-[#17323A] hover:bg-[#C86432] transition-all shadow-retro-sm">
+                <span>🛠️</span>
+                <span>Raketen-Werft</span>
+            </button>
+        </nav>
+
+        <!-- CTA & Mobile Toggle -->
+        <div class="flex items-center gap-2.5 shrink-0">
+            <a href="#reservierung" class="hidden sm:inline-block pulp-btn bg-copper hover:bg-copperHover text-paperLight font-condensed font-bold uppercase tracking-wider text-sm px-4 py-2.5 rounded-lg shadow-retro-sm whitespace-nowrap">
+                Ticket sichern
+            </a>
+            <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Menü öffnen" class="lg:hidden pulp-btn px-3 py-2 rounded-lg bg-paperDark text-midnight font-condensed font-bold uppercase text-xs shadow-retro-sm">
+                Menü ☰
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-[#EDE4D3] border-t-2 border-[#17323A] px-4 pt-3 pb-5 space-y-2 shadow-retro">
+        <a href="#expeditionen" onclick="toggleMobileMenu()" class="block font-condensed uppercase tracking-wider text-base font-bold text-[#17323A] py-2 px-3.5 rounded-lg hover:bg-[#F6F0E4] hover:text-[#C86432]">Expeditionen</a>
+        <a href="#ausruestung" onclick="toggleMobileMenu()" class="block font-condensed uppercase tracking-wider text-base font-bold text-[#17323A] py-2 px-3.5 rounded-lg hover:bg-[#F6F0E4] hover:text-[#C86432]">Flotte &amp; Ausrüstung</a>
+        <a href="#logbuch" onclick="toggleMobileMenu()" class="block font-condensed uppercase tracking-wider text-base font-bold text-[#17323A] py-2 px-3.5 rounded-lg hover:bg-[#F6F0E4] hover:text-[#C86432]">Crew-Stimmen</a>
+        <button onclick="toggleMobileMenu(); openGameModal();" class="w-full text-left font-condensed uppercase tracking-wider text-base font-bold bg-[#17323A] text-[#EDE4D3] py-2.5 px-3.5 rounded-lg border-2 border-[#C86432]">
+            🚀 Radar-Spiel: Asteroiden-Ausweichmanöver
+        </button>
+        <button onclick="toggleMobileMenu(); openBuilderModal();" class="w-full text-left font-condensed uppercase tracking-wider text-base font-bold bg-[#9C7444] text-[#F6F0E4] py-2.5 px-3.5 rounded-lg border-2 border-[#17323A]">
+            🛠️ Raketen-Werft &amp; Grußkarten-Atelier
+        </button>
+        <a href="#reservierung" onclick="toggleMobileMenu()" class="block text-center font-condensed uppercase tracking-wider text-base font-bold bg-copper text-paperLight py-2.5 px-3.5 rounded-lg border-2 border-midnight">
+            Ticket sichern
+        </a>
+    </div>
+</header>
+
+<!-- ===================================================================== -->
+<!-- 3) ZENTRIERTER SEITENINHALT (Lässt Rand-Illustrationen sichtbar)      -->
+<!-- ===================================================================== -->
+<main id="top" class="relative z-10 max-w-[1020px] mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-16">
+
+    <!-- HERO-SEKTION IM RETRO-PULP-MAGAZIN-COVER-STIL -->
+    <section class="pulp-card rounded-2xl p-6 sm:p-10 md:p-12 relative overflow-hidden">
+        <!-- Magazin-Kopfzeile -->
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-midnight pb-3 mb-7 text-xs font-condensed uppercase tracking-[0.18em] text-bronze font-bold">
+            <span>Sonderausgabe Nr. 47 · Jahrgang 1954</span>
+            <span class="bg-copper text-paperLight px-3 py-0.5 rounded border border-midnight">Atom-Antrieb Klasse IV</span>
+            <span>Preis: 25 Sternen-Credits</span>
+        </div>
+
+        <div class="text-center max-w-3xl mx-auto space-y-5">
+            <p class="font-condensed uppercase tracking-[0.22em] text-copper font-bold text-sm">
+                ★ Willkommen im Goldenen Zeitalter der Raumfahrt ★
+            </p>
+            <h1 class="font-display text-3xl sm:text-5xl md:text-[52px] text-midnight leading-tight">
+                ZU DEN STERNEN MIT STIL &amp; ELEGANZ!
+            </h1>
+            <p class="text-lg sm:text-xl leading-relaxed text-midnight/90">
+                Erleben Sie schwerelose Luxus-Expeditionen durch das Sonnensystem an Bord unserer
+                stromlinienförmigen <strong>Valkyrie-Atomraketen</strong>. Maßgeschneiderte Satin-Druckanzüge,
+                Kristallglas-Kuppelhelme und erstklassiger Salon-Service erwarten mutige Entdecker!
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-3.5 pt-2">
+                <a href="#expeditionen" class="pulp-btn bg-copper hover:bg-copperHover text-paperLight font-condensed uppercase tracking-wider font-bold text-base px-6 py-3.5 rounded-xl shadow-retro">
+                    6 Expeditionen entdecken
+                </a>
+                <button onclick="openGameModal()" class="pulp-btn bg-midnight hover:bg-midnightDeep text-paperLight font-condensed uppercase tracking-wider font-bold text-base px-6 py-3.5 rounded-xl border-copper shadow-retro-copper">
+                    🚀 Radar-Simulator starten
+                </button>
+                <button onclick="openBuilderModal()" class="pulp-btn bg-bronze hover:bg-copper text-paperLight font-condensed uppercase tracking-wider font-bold text-base px-6 py-3.5 rounded-xl shadow-retro">
+                    🛠️ Eigene Rakete bauen
+                </button>
+            </div>
+
+            <!-- Kompakte Faktenleiste -->
+            <div class="grid grid-cols-3 gap-3 pt-6 mt-6 border-t-2 border-midnight/25 font-condensed uppercase">
+                <div class="bg-paperLight/90 border border-midnight rounded-xl p-3">
+                    <span class="font-display text-xl sm:text-2xl text-copper block">6 Welten</span>
+                    <span class="text-[11px] tracking-wider text-midnight font-bold">Direktflug-Routen</span>
+                </div>
+                <div class="bg-paperLight/90 border border-midnight rounded-xl p-3">
+                    <span class="font-display text-xl sm:text-2xl text-midnight block">100%</span>
+                    <span class="text-[11px] tracking-wider text-bronze font-bold">Strahlungsfrei</span>
+                </div>
+                <div class="bg-paperLight/90 border border-midnight rounded-xl p-3">
+                    <span class="font-display text-xl sm:text-2xl text-copper block">Mk. IV</span>
+                    <span class="text-[11px] tracking-wider text-midnight font-bold">Ionen-Ringantrieb</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPEDITIONEN (6 FILTERBARE ZIELE + FLUGPLAN-MODAL) -->
+    <section id="expeditionen" class="space-y-6">
+        <div class="pulp-card rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <span class="font-condensed text-xs uppercase tracking-[0.2em] text-copper font-bold">Fahrplan &amp; Destinationen</span>
+                <h2 class="font-display text-2xl sm:text-3xl text-midnight mt-1">INTERPLANETARE EXPEDITIONEN</h2>
+            </div>
+            <div class="flex flex-wrap gap-2 font-condensed text-xs uppercase font-bold">
+                <button onclick="filterExpeditions('alle')" data-filter="alle" class="filter-btn pulp-btn bg-midnight text-paperLight px-3.5 py-2 rounded-lg">
+                    Alle Ziele (6)
+                </button>
+                <button onclick="filterExpeditions('innen')" data-filter="innen" class="filter-btn pulp-btn bg-paperLight text-midnight px-3.5 py-2 rounded-lg hover:bg-paperDark">
+                    Innere Planeten
+                </button>
+                <button onclick="filterExpeditions('aussen')" data-filter="aussen" class="filter-btn pulp-btn bg-paperLight text-midnight px-3.5 py-2 rounded-lg hover:bg-paperDark">
+                    Äußere Welten
+                </button>
+            </div>
+        </div>
+
+        <div id="expeditionsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- FLOTTE & AUSRÜSTUNG -->
+    <section id="ausruestung" class="pulp-card rounded-2xl p-6 sm:p-8 space-y-6">
+        <div class="border-b-2 border-midnight pb-4">
+            <span class="font-condensed text-xs uppercase tracking-[0.2em] text-copper font-bold">Technik &amp; Bord-Ausstattung</span>
+            <h2 class="font-display text-2xl sm:text-3xl text-midnight mt-1">FLOTTE &amp; RAYGUN-AUSRÜSTUNG</h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-6">
+            <div class="border-2 border-midnight rounded-xl bg-paperLight p-5 space-y-2 shadow-retro-sm">
+                <div class="flex items-center justify-between gap-2">
+                    <h3 class="font-condensed font-bold uppercase text-lg text-midnight">Raketenkreuzer „Valkyrie IV“</h3>
+                    <span class="text-[11px] font-condensed uppercase bg-copper text-paperLight px-2.5 py-0.5 rounded border border-midnight font-bold">Flaggschiff</span>
+                </div>
+                <p class="text-sm leading-relaxed text-midnight/90">
+                    Vernieteter Silber-Creme-Rumpf mit Kupfer-Bugspitze, drei aerodynamischen Heckflossen und flüsterleisem Ionen-Ringtriebwerk.
+                </p>
+            </div>
+
+            <div class="border-2 border-midnight rounded-xl bg-paperLight p-5 space-y-2 shadow-retro-sm">
+                <div class="flex items-center justify-between gap-2">
+                    <h3 class="font-condensed font-bold uppercase text-lg text-midnight">Kristall-Kuppelhelm Mk. II</h3>
+                    <span class="text-[11px] font-condensed uppercase bg-midnight text-paperLight px-2.5 py-0.5 rounded font-bold">360° Rundumsicht</span>
+                </div>
+                <p class="text-sm leading-relaxed text-midnight/90">
+                    Sphärische Glasglocke mit poliertem Kupfer-Halsring, Spiral-Ätherfunk-Hörmuscheln und Vakuumröhren-Antenne.
+                </p>
+            </div>
+
+            <div class="border-2 border-midnight rounded-xl bg-paperLight p-5 space-y-2 shadow-retro-sm">
+                <div class="flex items-center justify-between gap-2">
+                    <h3 class="font-condensed font-bold uppercase text-lg text-midnight">Satin-Druckanzug „Celeste“</h3>
+                    <span class="text-[11px] font-condensed uppercase bg-bronze text-paperLight px-2.5 py-0.5 rounded border border-midnight font-bold">Maßanfertigung</span>
+                </div>
+                <p class="text-sm leading-relaxed text-midnight/90">
+                    Elastisches Creme-Elfenbein-Gewebe mit Bronzegürtel, magnetischen Stiefelsohlen und Atom-Orbit-Schulterabzeichen.
+                </p>
+            </div>
+
+            <div class="border-2 border-midnight rounded-xl bg-paperLight p-5 space-y-2 shadow-retro-sm">
+                <div class="flex items-center justify-between gap-2">
+                    <h3 class="font-condensed font-bold uppercase text-lg text-midnight">Signal-Strahler „Helios-7“</h3>
+                    <span class="text-[11px] font-condensed uppercase bg-copper text-paperLight px-2.5 py-0.5 rounded border border-midnight font-bold">Standard-Holster</span>
+                </div>
+                <p class="text-sm leading-relaxed text-midnight/90">
+                    Kompakter Raygun-Signalgeber mit Kühlrippenlauf, Bakelit-Griff und glühender Kupferspule für Notfall-Leuchtzeichen.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CREW-STIMMEN -->
+    <section id="logbuch" class="grid md:grid-cols-2 gap-6">
+        <blockquote class="pulp-panel-navy rounded-2xl text-paperLight p-6 sm:p-7 space-y-3">
+            <p class="italic text-lg leading-relaxed">
+                „Der Blick durch den Kristallhelm auf die Saturnringe bei einer Tasse Venus-Mokka ist schlicht unvergleichlich!“
+            </p>
+            <footer class="font-condensed uppercase tracking-wider text-xs text-copper font-bold">
+                — Kapitänin Stella Vance, Erste Pilotin der Valkyrie IV
+            </footer>
+        </blockquote>
+
+        <blockquote class="pulp-panel-navy rounded-2xl text-paperLight p-6 sm:p-7 space-y-3">
+            <p class="italic text-lg leading-relaxed">
+                „Selbst im dichtesten Asteroidengürtel gleitet die Maschine dank unserer Radar-Navigation wie auf Seide.“
+            </p>
+            <footer class="font-condensed uppercase tracking-wider text-xs text-copper font-bold">
+                — Prof. Dr. Arthur Pendelton, Chef-Astrogator
+            </footer>
+        </blockquote>
+    </section>
+
+    <!-- RETRO-BORDKARTEN-GENERATOR -->
+    <section id="reservierung" class="pulp-card rounded-2xl p-6 sm:p-10">
+        <div class="grid md:grid-cols-12 gap-8 items-start">
+            <div class="md:col-span-6 space-y-4">
+                <span class="font-condensed text-xs uppercase tracking-[0.2em] text-copper font-bold">Passagier-Abfertigung</span>
+                <h2 class="font-display text-2xl sm:text-3xl text-midnight">RETRO-BORDKARTE AUSSTELLEN</h2>
+                <p class="text-sm text-midnight/85">
+                    Tragen Sie Ihren Namen, Ihr Reiseziel und Ihre Kabinenklasse ein, um sofort Ihren offiziell gestempelten Passierschein auszustellen.
+                </p>
+
+                <form onsubmit="generateTicket(event)" class="space-y-4">
+                    <div>
+                        <label for="passengerName" class="block font-condensed uppercase text-xs font-bold mb-1">Name des Passagiers</label>
+                        <input id="passengerName" type="text" required placeholder="z. B. Valentina Nova" class="w-full px-3.5 py-2.5 rounded-lg bg-paperLight border-2 border-midnight font-serif focus:outline-none focus:border-copper" />
+                    </div>
+                    <div>
+                        <label for="passengerDest" class="block font-condensed uppercase text-xs font-bold mb-1">Expeditionsziel</label>
+                        <select id="passengerDest" class="w-full px-3.5 py-2.5 rounded-lg bg-paperLight border-2 border-midnight font-serif focus:outline-none focus:border-copper">
+                            <option value="Venus-Wolkenstadt (3 Tage)">Venus-Wolkenstadt (3 Tage)</option>
+                            <option value="Mars-Kanäle & Kristall-Oase (7 Tage)">Mars-Kanäle &amp; Kristall-Oase (7 Tage)</option>
+                            <option value="Mond-Krater-Resort (Wochenende)">Mond-Krater-Resort (Wochenende)</option>
+                            <option value="Saturn-Ring-Promenade (14 Tage)">Saturn-Ring-Promenade (14 Tage)</option>
+                            <option value="Titan-Bernsteinmeer (18 Tage)">Titan-Bernsteinmeer (18 Tage)</option>
+                            <option value="Merkur-Sonnenwarte (5 Tage)">Merkur-Sonnenwarte (5 Tage)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="passengerClass" class="block font-condensed uppercase text-xs font-bold mb-1">Kabinen-Klasse</label>
+                        <select id="passengerClass" class="w-full px-3.5 py-2.5 rounded-lg bg-paperLight border-2 border-midnight font-serif focus:outline-none focus:border-copper">
+                            <option value="Salon-Kuppel A1 (Panoramadeck)">Salon-Kuppel A1 (Panoramadeck)</option>
+                            <option value="Offiziers-Suite B4">Offiziers-Suite B4</option>
+                            <option value="Entdecker-Koje C9">Entdecker-Koje C9</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full pulp-btn bg-copper hover:bg-copperHover text-paperLight font-condensed font-bold uppercase tracking-wider py-3 rounded-xl shadow-retro">
+                        Bordkarte stempeln
+                    </button>
+                </form>
+            </div>
+
+            <!-- Gestempelte Bordkarten-Vorschau -->
+            <div class="md:col-span-6">
+                <div class="border-4 border-double border-midnight rounded-2xl bg-paperLight p-6 relative shadow-retro space-y-4">
+                    <div class="flex justify-between items-center border-b-2 border-dashed border-midnight pb-3">
+                        <div>
+                            <span class="font-display text-xl text-midnight block">ASTRA NOVA</span>
+                            <span class="font-condensed text-[10px] uppercase tracking-widest text-bronze font-bold">Offizieller Raumfahrt-Passierschein</span>
+                        </div>
+                        <span class="px-2.5 py-1 bg-copper text-paperLight font-condensed text-xs font-bold uppercase rounded border border-midnight transform -rotate-3">
+                BESTÄTIGT
+              </span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <div>
+                            <span class="block font-condensed text-[10px] uppercase text-bronze font-bold">Passagier</span>
+                            <strong id="ticketNameOut" class="font-condensed text-base uppercase text-midnight">Valentina Nova</strong>
+                        </div>
+                        <div>
+                            <span class="block font-condensed text-[10px] uppercase text-bronze font-bold">Kabinen-Klasse</span>
+                            <strong id="ticketClassOut" class="font-condensed text-base uppercase text-midnight">Salon-Kuppel A1</strong>
+                        </div>
+                        <div class="col-span-2">
+                            <span class="block font-condensed text-[10px] uppercase text-bronze font-bold">Reiseziel</span>
+                            <strong id="ticketDestOut" class="font-condensed text-base uppercase text-copper">Venus-Wolkenstadt (3 Tage)</strong>
+                        </div>
+                    </div>
+
+                    <div class="border-t-2 border-dashed border-midnight pt-3 flex items-center justify-between text-xs font-condensed uppercase text-midnight/80">
+                        <span id="ticketCodeOut">Flug: AN-1954-VK</span>
+                        <span>Startrampe 4 · Gute Reise!</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center text-paper/85 text-xs font-condensed uppercase tracking-widest pb-6">
+        © 1954 ASTRA NOVA Institut für Interplanetare Expeditionen · Alle Rechte im gesamten Sonnensystem vorbehalten
+    </footer>
+</main>
+
+<!-- ===================================================================== -->
+<!-- MODAL: EXPEDITIONS-FLUGPLAN DETAILS                                   -->
+<!-- ===================================================================== -->
+<div id="flightModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-midnightDeep/85 backdrop-blur-sm">
+    <div class="bg-paperLight border-2 border-midnight rounded-2xl max-w-lg w-full p-6 shadow-retro-lg space-y-4">
+        <div class="flex items-start justify-between gap-3 border-b-2 border-midnight pb-3">
+            <div>
+                <span id="flightModalBadge" class="font-condensed text-xs uppercase tracking-widest text-copper font-bold"></span>
+                <h3 id="flightModalTitle" class="font-display text-2xl text-midnight mt-0.5"></h3>
+            </div>
+            <button onclick="closeFlightModal()" class="pulp-btn bg-midnight text-paperLight font-condensed font-bold uppercase text-xs px-3 py-1.5 rounded-lg">
+                ✕
+            </button>
+        </div>
+        <p id="flightModalDesc" class="text-sm leading-relaxed text-midnight/90"></p>
+        <div class="bg-paper border border-midnight rounded-xl p-4 space-y-2 text-xs font-condensed uppercase">
+            <div class="flex justify-between"><span class="text-bronze font-bold">Reisedauer:</span><span id="flightModalDuration" class="font-bold text-midnight"></span></div>
+            <div class="flex justify-between"><span class="text-bronze font-bold">Tarif pro Passagier:</span><span id="flightModalPrice" class="font-bold text-copper"></span></div>
+            <div class="flex justify-between"><span class="text-bronze font-bold">Schiffsklasse:</span><span class="font-bold text-midnight">Valkyrie IV Atom-Kreuzer</span></div>
+            <div class="pt-2 border-t border-midnight/20 text-midnight/85 normal-case font-serif text-xs" id="flightModalHighlights"></div>
+        </div>
+        <div class="flex justify-end gap-3 pt-1">
+            <button onclick="closeFlightModal()" class="pulp-btn bg-paperDark text-midnight font-condensed font-bold uppercase text-xs px-4 py-2.5 rounded-lg">
+                Schließen
+            </button>
+            <button id="flightModalSelectBtn" class="pulp-btn bg-copper hover:bg-copperHover text-paperLight font-condensed font-bold uppercase text-xs px-5 py-2.5 rounded-lg">
+                Für Bordkarte übernehmen →
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- TOAST BENACHRICHTIGUNG -->
+<div id="retroToast" class="fixed bottom-5 right-5 z-50 hidden bg-midnight text-paperLight border-2 border-copper px-5 py-3.5 rounded-xl shadow-retro flex items-center gap-3 max-w-sm">
+    <span class="text-copper text-xl">★</span>
+    <span id="retroToastText" class="font-condensed uppercase tracking-wider text-sm font-semibold"></span>
+</div>
+
+<!-- ===================================================================== -->
+<!-- 4) MODAL: ASTEROIDEN-AUSWEICHMANÖVER (RADAR-MINISPIEL)                -->
+<!--    - Organisch zerklüftete Asteroiden (11-14 Vertices, Krater, Risse) -->
+<!--    - Extra-Leben Power-up (Atom-Herz ♥) + Chrono-Zeitlupe (⏳ 6 Sek.)  -->
+<!-- ===================================================================== -->
+<div id="gameModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-midnightDeep/85 backdrop-blur-sm">
+    <div class="bg-paperLight border-2 border-midnight rounded-2xl max-w-2xl w-full p-4 sm:p-6 shadow-retro-lg space-y-3.5">
+
+        <!-- Modal Kopfzeile -->
+        <div class="flex items-center justify-between border-b-2 border-midnight pb-3">
+            <div>
+          <span class="font-condensed text-[11px] uppercase tracking-[0.18em] text-copper font-bold block">
+            BORD-RADAR &amp; ASTROGATIONS-TRAINING · VALKYRIE IV
+          </span>
+                <h3 class="font-display text-xl sm:text-2xl text-midnight tracking-wide">
+                    ASTEROIDEN-AUSWEICHMANÖVER
+                </h3>
+            </div>
+            <button onclick="closeGameModal()" class="pulp-btn bg-midnight hover:bg-copper text-paperLight font-condensed font-bold uppercase text-xs px-3.5 py-2 rounded-lg">
+                Schließen ✕
+            </button>
+        </div>
+
+        <!-- Spiel-HUD: Leben, Punkte, Rekord & Chrono-Zeitfeld-Anzeige -->
+        <div class="bg-midnight text-paperLight px-4 py-2.5 rounded-xl border-2 border-bronze space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-condensed uppercase text-sm">
+                <div class="flex items-center gap-2">
+                    <span class="text-paperDark text-xs tracking-wider">Schilde:</span>
+                    <span id="hudLives" class="text-base sm:text-lg tracking-widest">❤️❤️❤️</span>
+                </div>
+
+                <!-- Aktiver Zeitlupen-Indikator -->
+                <div id="chronoHudBadge" class="hidden items-center gap-2 bg-[#163D47] border border-[#56C2C9] px-2.5 py-0.5 rounded-md">
+                    <span class="text-[#7CE8EF] font-bold text-xs tracking-wider animate-pulse">⏳ ZEITFELD AKTIV</span>
+                    <div class="w-16 h-2 bg-midnightDeep rounded-full overflow-hidden border border-[#56C2C9]/60">
+                        <div id="chronoHudBar" class="h-full bg-[#6FE3EA] transition-all duration-75" style="width: 100%"></div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <div>Punkte: <strong id="hudScore" class="text-paperLight font-mono">0</strong></div>
+                    <div>Rekord: <strong id="hudBest" class="text-copper font-mono">0</strong></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Spielfeld Canvas -->
+        <div class="relative border-2 border-midnight rounded-xl bg-midnightDeep overflow-hidden select-none shadow-retro-sm">
+            <canvas id="gameCanvas" width="640" height="390" class="w-full h-[310px] sm:h-[365px] block cursor-crosshair"></canvas>
+
+            <!-- Start- / Game-Over-Overlay -->
+            <div id="gameOverlay" class="absolute inset-0 bg-navyDeep/90 bg-[#0F2329]/90 flex flex-col items-center justify-center text-center p-5 sm:p-7 text-paperLight space-y-3.5">
+                <div id="overlayBadge" class="px-3 py-1 bg-copper text-paperLight font-condensed text-xs uppercase tracking-[0.18em] font-bold rounded border border-paperLight">
+                    Bereit zum Start
+                </div>
+                <h4 id="overlayTitle" class="font-display text-2xl sm:text-3xl text-paperLight tracking-wide">
+                    WEICHE DEN ASTEROIDEN AUS!
+                </h4>
+                <p id="overlayDesc" class="font-serif text-xs sm:text-sm text-paper/90 max-w-md leading-relaxed">
+                    Steuere die <strong>Valkyrie IV</strong> mit den <strong>Pfeiltasten / WASD</strong> oder per <strong>Maus / Touch</strong> durch zerklüftete Felsbrocken.<br/>
+                    Sammle <strong>♥ Atom-Herzen (+1 Leben)</strong> und <strong>⏳ Chrono-Sanduhren (Zeitlupe)</strong> ein!
+                </p>
+                <button onclick="startGame()" class="pulp-btn bg-copper hover:bg-copperHover text-paperLight font-condensed font-bold uppercase tracking-wider px-6 py-3 rounded-xl border-paperLight text-sm sm:text-base">
+                    🚀 Mission starten
+                </button>
+            </div>
+        </div>
+
+        <!-- Power-up Legende & Steuerungshinweis -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] font-condensed uppercase tracking-wider text-midnight bg-paper px-3.5 py-2.5 rounded-xl border border-midnight/30">
+            <div class="flex items-center gap-1.5">
+                <span class="text-copper font-bold">🕹️ Steuerung:</span>
+                <span>Pfeiltasten / WASD / Maus</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <span class="text-copper font-bold">♥ Atom-Herz:</span>
+                <span>+1 Schild-Leben (max. 5)</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <span class="text-[#237B82] font-bold">⏳ Chrono-Spule:</span>
+                <span>6 Sek. Zeitlupe (35% Tempo)</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===================================================================== -->
+<!-- 5) MODAL: RAKETEN-WERFT & GRUSSKARTEN-ATELIER (MIT PNG-EXPORT)        -->
+<!--    - 5 Komponenten-Kategorien + Zufalls-Prototyp                      -->
+<!--    - Hochauflösendes 800x1000px 1950er Pulp-Grußkarten-Canvas         -->
+<!--    - Zeitgemäße Retro-Zukunftsslogans + Widmung + 1-Klick PNG-Export  -->
+<!-- ===================================================================== -->
+<div id="builderModal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-4 bg-midnightDeep/85 backdrop-blur-sm overflow-y-auto">
+    <div class="bg-paperLight border-2 border-midnight rounded-2xl max-w-5xl w-full p-4 sm:p-6 shadow-retro-lg my-auto space-y-4">
+
+        <!-- Modal Kopfzeile -->
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-midnight pb-3">
+            <div>
+          <span class="font-condensed text-[11px] uppercase tracking-[0.18em] text-copper font-bold block">
+            ASTRA NOVA KONSTRUKTIONSBÜRO · PROTOTYPEN-WERFT 1954
+          </span>
+                <h3 class="font-display text-xl sm:text-2xl text-midnight tracking-wide">
+                    RAKETEN-WERFT &amp; GRUSSKARTEN-ATELIER
+                </h3>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="randomizeRocket()" class="pulp-btn bg-bronze hover:bg-copper text-paperLight font-condensed font-bold uppercase text-xs px-3.5 py-2 rounded-lg shadow-retro-sm">
+                    🎲 Zufalls-Prototyp
+                </button>
+                <button onclick="closeBuilderModal()" class="pulp-btn bg-midnight hover:bg-copper text-paperLight font-condensed font-bold uppercase text-xs px-3.5 py-2 rounded-lg">
+                    Schließen ✕
+                </button>
+            </div>
+        </div>
+
+        <!-- Hauptbereich: Links Komponenten & Grußtext, Rechts 800x1000 Grußkarten-Vorschau -->
+        <div class="grid lg:grid-cols-12 gap-5 items-start">
+
+            <!-- LINKE SPALTE: 5 Komponenten-Kategorien & Slogan-Steuerung -->
+            <div class="lg:col-span-7 space-y-3.5 max-h-[74vh] overflow-y-auto pr-1">
+
+                <!-- 1. Bugspitze -->
+                <div class="bg-paper border-2 border-midnight rounded-xl p-3.5 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-condensed uppercase text-xs font-bold tracking-wider text-copper">1. Bugspitze (Nose Cone)</span>
+                        <span id="labelNose" class="font-condensed uppercase text-xs font-bold text-midnight"></span>
+                    </div>
+                    <div id="optsNose" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+                </div>
+
+                <!-- 2. Rumpf & Bullaugen -->
+                <div class="bg-paper border-2 border-midnight rounded-xl p-3.5 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-condensed uppercase text-xs font-bold tracking-wider text-copper">2. Rumpf &amp; Bullaugen (Fuselage)</span>
+                        <span id="labelBody" class="font-condensed uppercase text-xs font-bold text-midnight"></span>
+                    </div>
+                    <div id="optsBody" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+                </div>
+
+                <!-- 3. Heckflossen -->
+                <div class="bg-paper border-2 border-midnight rounded-xl p-3.5 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-condensed uppercase text-xs font-bold tracking-wider text-copper">3. Heckflossen (Stabilisatoren)</span>
+                        <span id="labelFins" class="font-condensed uppercase text-xs font-bold text-midnight"></span>
+                    </div>
+                    <div id="optsFins" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+                </div>
+
+                <!-- 4. Triebwerk & Schubstrahl -->
+                <div class="bg-paper border-2 border-midnight rounded-xl p-3.5 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-condensed uppercase text-xs font-bold tracking-wider text-copper">4. Triebwerk &amp; Schubstrahl</span>
+                        <span id="labelEngine" class="font-condensed uppercase text-xs font-bold text-midnight"></span>
+                    </div>
+                    <div id="optsEngine" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+                </div>
+
+                <!-- 5. Lackierung & Abzeichen -->
+                <div class="bg-paper border-2 border-midnight rounded-xl p-3.5 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-condensed uppercase text-xs font-bold tracking-wider text-copper">5. Abzeichen &amp; Finish</span>
+                        <span id="labelDecal" class="font-condensed uppercase text-xs font-bold text-midnight"></span>
+                    </div>
+                    <div id="optsDecal" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+                </div>
+
+                <!-- Grußkarten-Slogan & Absender -->
+                <div class="bg-midnight text-paperLight border-2 border-bronze rounded-xl p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+              <span class="font-condensed uppercase text-xs font-bold tracking-widest text-copper">
+                ★ 1950er Grußkarten-Slogan &amp; Widmung ★
+              </span>
+                        <span class="font-condensed text-[11px] uppercase text-paperDark">Postkarten-Format 800×1000</span>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="sloganPreset" class="block font-condensed uppercase text-[11px] text-paperDark mb-1">Zeitgemäßer Slogan</label>
+                            <select id="sloganPreset" onchange="applySloganPreset()" class="w-full px-3 py-2 rounded-lg bg-paperLight text-midnight border-2 border-copper font-condensed uppercase text-xs font-bold focus:outline-none">
+                                <option value="GRÜSSE AUS DEM JAHR 2000 – WIR SEHEN UNS AUF DEM MARS!">Grüße aus dem Jahr 2000 – Mars!</option>
+                                <option value="SCHWERELOSE GRÜSSE AUS DER ZUKUNFT!">Schwerelose Grüße aus der Zukunft!</option>
+                                <option value="AUF ZU NEUEN HORIZONTEN – ATOMKRAFT VORAUS!">Auf zu neuen Horizonten – Atomkraft voraus!</option>
+                                <option value="EIN HOCH AUF MORGEN – SONNIGE GRÜSSE VOM SATURN!">Sonnige Grüße vom Saturn!</option>
+                                <option value="MIT LICHTGESCHWINDIGKEIT INS ABENTEUER!">Mit Lichtgeschwindigkeit ins Abenteuer!</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="cardSender" class="block font-condensed uppercase text-[11px] text-paperDark mb-1">Absender / Widmung</label>
+                            <input id="cardSender" type="text" maxlength="44" value="Herzlichst, Deine Crew der Valkyrie IV" oninput="renderGreetingCard()" placeholder="Dein Name oder Gruß..." class="w-full px-3 py-2 rounded-lg bg-paperLight text-midnight border-2 border-copper font-serif text-xs focus:outline-none" />
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="cardSloganText" class="block font-condensed uppercase text-[11px] text-paperDark mb-1">Slogan-Text auf der Karte (anpassbar)</label>
+                        <input id="cardSloganText" type="text" maxlength="64" value="GRÜSSE AUS DEM JAHR 2000 – WIR SEHEN UNS AUF DEM MARS!" oninput="renderGreetingCard()" class="w-full px-3 py-2 rounded-lg bg-paperLight text-midnight border-2 border-copper font-condensed uppercase text-xs font-bold focus:outline-none" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- RECHTE SPALTE: Live-Vorschau der 1950er Pulp-Grußkarte + PNG Export -->
+            <div class="lg:col-span-5 flex flex-col items-center space-y-3">
+                <div class="w-full max-w-[360px] bg-paper p-2.5 rounded-2xl border-2 border-midnight shadow-retro">
+                    <canvas id="postcardCanvas" width="800" height="1000" class="w-full h-auto rounded-xl border border-midnight/40 block bg-midnightDeep"></canvas>
+                </div>
+
+                <button onclick="exportGreetingCardPNG()" class="w-full max-w-[360px] pulp-btn bg-copper hover:bg-copperHover text-paperLight font-condensed font-bold uppercase tracking-wider text-base py-3.5 px-5 rounded-xl shadow-retro flex items-center justify-center gap-2">
+                    <span>📥</span>
+                    <span>Grußkarte als PNG speichern</span>
+                </button>
+                <p class="text-[11px] font-condensed uppercase tracking-wider text-midnight/75 text-center">
+                    Exportiert hochauflösendes 800×1000 px Retro-Magazin-PNG
+                </p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    // =========================================================================
+    // 1. HTML5 CANVAS STERNENFELD IM FIXIERTEN HINTERGRUND
+    // =========================================================================
+    (function initStarfield() {
+        const canvas = document.getElementById('starfieldCanvas');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            stars = Array.from({ length: 185 }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 1.8 + 0.4,
+                a: Math.random() * 0.8 + 0.2,
+                d: (Math.random() - 0.5) * 0.015
+            }));
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (const s of stars) {
+                s.a += s.d;
+                if (s.a > 1 || s.a < 0.2) s.d *= -1;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(237, 228, 211, ${s.a})`;
+                ctx.fill();
+            }
+            requestAnimationFrame(draw);
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+        draw();
+    })();
+
+    // =========================================================================
+    // 2. EXPEDITIONS-KATALOG, FILTER & FLUGPLAN-MODAL
+    // =========================================================================
+    const expeditions = [
+        {
+            id: 'venus',
+            title: 'Venus-Wolkenstadt',
+            cat: 'innen',
+            catLabel: 'Innere Planeten',
+            duration: '3 Tage',
+            price: '420 Cr',
+            desc: 'Schwebende Art-Deco-Pavillons über goldenen Schwefelwolken mit Cocktail-Observatorium.',
+            highlights: 'Inklusive Aerostat-Rundflug über Aphrodite Terra, Abendgaladinner in der Kupferkuppel und Kristallhelm-Promenade.'
+        },
+        {
+            id: 'mars',
+            title: 'Mars-Kanäle & Kristall-Oase',
+            cat: 'innen',
+            catLabel: 'Innere Planeten',
+            duration: '7 Tage',
+            price: '780 Cr',
+            desc: 'Gondelfahrt entlang der antiken roten Kanäle bis zu den gläsernen Gewächshäusern.',
+            highlights: 'Geführte Expedition zu den Terrassen von Syrtis Major, Besuch des Astrogations-Museums und Wüsten-Gleiterfahrt.'
+        },
+        {
+            id: 'mond',
+            title: 'Mond-Krater-Resort',
+            cat: 'innen',
+            catLabel: 'Innere Planeten',
+            duration: 'Wochenende',
+            price: '290 Cr',
+            desc: 'Schwereloses Tanzen im Tycho-Krater mit ungetrübtem Blick auf die leuchtende blaue Erde.',
+            highlights: 'Ideal für Erstflieger: 1/6-Schwerkraft-Ballsaal, Kraterrand-Spaziergang im Satin-Druckanzug und Erdaufgangs-Frühstück.'
+        },
+        {
+            id: 'saturn',
+            title: 'Saturn-Ring-Promenade',
+            cat: 'aussen',
+            catLabel: 'Äußere Welten',
+            duration: '14 Tage',
+            price: '1.450 Cr',
+            desc: 'Kreuzfahrt dicht entlang der glitzernden Eis- und Kristallringe des majestätischen Ringplaneten.',
+            highlights: 'Passage durch die Cassini-Teilung, Beobachtung der Schäfermonde und exklusives Kapitänsbankett im Salon.'
+        },
+        {
+            id: 'titan',
+            title: 'Titan-Bernsteinmeer',
+            cat: 'aussen',
+            catLabel: 'Äußere Welten',
+            duration: '18 Tage',
+            price: '1.890 Cr',
+            desc: 'Expedition per Luftkissenboot über die ruhigen goldenen Seen des größten Saturnmonds.',
+            highlights: 'Landung am Kraken-Mare, Forschungsexkursion mit Prof. Pendelton und Blick auf den riesigen Saturn am Horizont.'
+        },
+        {
+            id: 'merkur',
+            title: 'Merkur-Sonnenwarte',
+            cat: 'innen',
+            catLabel: 'Innere Planeten',
+            duration: '5 Tage',
+            price: '640 Cr',
+            desc: 'Spektakuläre Sonnenaufgänge hinter Hitzeschilden aus poliertem Kupfer und Titan.',
+            highlights: 'Stationierung an der Dämmerungszone, Beobachtung von Sonnenprotuberanzen durch gefilterte Quarzgläser.'
+        }
+    ];
+
+    function renderExpeditions(filter = 'alle') {
+        const grid = document.getElementById('expeditionsGrid');
+        const items = filter === 'alle' ? expeditions : expeditions.filter(e => e.cat === filter);
+
+        grid.innerHTML = items.map(item => `
+        <article class="pulp-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-xs font-condensed uppercase font-bold">
+              <span class="text-copper tracking-wider">${item.duration}</span>
+              <span class="bg-midnight text-paperLight px-2.5 py-0.5 rounded">${item.price}</span>
+            </div>
+            <h3 class="font-display text-xl text-midnight leading-snug">${item.title}</h3>
+            <p class="text-sm leading-relaxed text-midnight/90">${item.desc}</p>
+          </div>
+          <div class="flex gap-2 pt-1">
+            <button onclick="openFlightModal('${item.id}')" class="flex-1 pulp-btn bg-paperLight hover:bg-paperDark text-midnight font-condensed font-bold uppercase text-xs py-2.5 rounded-lg">
+              Flugplan
+            </button>
+            <button onclick="selectDestination('${item.title} (${item.duration})')" class="flex-1 pulp-btn bg-copper hover:bg-copperHover text-paperLight font-condensed font-bold uppercase text-xs py-2.5 rounded-lg">
+              Wählen →
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function filterExpeditions(cat) {
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            const active = btn.dataset.filter === cat;
+            btn.classList.toggle('bg-midnight', active);
+            btn.classList.toggle('text-paperLight', active);
+            btn.classList.toggle('bg-paperLight', !active);
+            btn.classList.toggle('text-midnight', !active);
+        });
+        renderExpeditions(cat);
+    }
+
+    function openFlightModal(id) {
+        const item = expeditions.find(e => e.id === id);
+        if (!item) return;
+        document.getElementById('flightModalBadge').textContent = `${item.catLabel} · Flugplan-Auszug`;
+        document.getElementById('flightModalTitle').textContent = item.title;
+        document.getElementById('flightModalDesc').textContent = item.desc;
+        document.getElementById('flightModalDuration').textContent = item.duration;
+        document.getElementById('flightModalPrice').textContent = item.price;
+        document.getElementById('flightModalHighlights').textContent = item.highlights;
+        document.getElementById('flightModalSelectBtn').onclick = () => {
+            closeFlightModal();
+            selectDestination(`${item.title} (${item.duration})`);
+        };
+        const modal = document.getElementById('flightModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+    function closeFlightModal() {
+        const modal = document.getElementById('flightModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    }
+
+    document.getElementById('flightModal').addEventListener('click', (e) => {
+        if (e.target.id === 'flightModal') closeFlightModal();
+    });
+
+    function selectDestination(destText) {
+        const select = document.getElementById('passengerDest');
+        if (![...select.options].some(o => o.value === destText)) {
+            select.add(new Option(destText, destText));
+        }
+        select.value = destText;
+        document.getElementById('ticketDestOut').textContent = destText;
+        document.getElementById('reservierung').scrollIntoView({ behavior: 'smooth' });
+        showToast(`Ziel übernommen: ${destText}`);
+    }
+
+    function generateTicket(e) {
+        e.preventDefault();
+        const name = document.getElementById('passengerName').value.trim() || 'Valentina Nova';
+        const dest = document.getElementById('passengerDest').value;
+        const cabin = document.getElementById('passengerClass').value.split(' (')[0];
+        const randomNum = Math.floor(100 + Math.random() * 899);
+
+        document.getElementById('ticketNameOut').textContent = name;
+        document.getElementById('ticketDestOut').textContent = dest;
+        document.getElementById('ticketClassOut').textContent = cabin;
+        document.getElementById('ticketCodeOut').textContent = `Flug: AN-1954-${randomNum}`;
+        showToast(`Bordkarte für ${name} gestempelt!`);
+    }
+
+    function toggleMobileMenu() {
+        document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    let toastTimeout;
+    function showToast(message) {
+        const toast = document.getElementById('retroToast');
+        const toastText = document.getElementById('retroToastText');
+        toastText.textContent = message;
+        toast.classList.remove('hidden');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => toast.classList.add('hidden'), 3400);
+    }
+
+    renderExpeditions();
+
+    // =========================================================================
+    // 3. RADAR-MINISPIEL: ASTEROIDEN-AUSWEICHMANÖVER
+    //    - Organisch zerklüftete Asteroiden (11-14 Vertices, Krater, Risse)
+    //    - Extra-Leben Power-up (Atom-Herz ♥) + Chrono-Zeitlupe (⏳ 6 Sek.)
+    // =========================================================================
+    const gameModal = document.getElementById('gameModal');
+    const gameCanvas = document.getElementById('gameCanvas');
+    const gCtx = gameCanvas.getContext('2d');
+    const hudLives = document.getElementById('hudLives');
+    const hudScore = document.getElementById('hudScore');
+    const hudBest = document.getElementById('hudBest');
+    const gameOverlay = document.getElementById('gameOverlay');
+    const chronoHudBadge = document.getElementById('chronoHudBadge');
+    const chronoHudBar = document.getElementById('chronoHudBar');
+
+    let animId = null;
+    let gameRunning = false;
+    let score = 0;
+    let bestScore = Number(localStorage.getItem('astra_nova_best') || 0);
+    let lives = 3;
+    let invulnTimer = 0;
+    let slowMoTimer = 0;
+    const SLOW_MO_MAX = 360; // 6 Sekunden bei 60 FPS
+    let frameCount = 0;
+    let asteroids = [];
+    let powerups = [];
+    let particles = [];
+    let floatingTexts = [];
+    const keys = {};
+
+    const ship = { x: 96, y: 195, r: 16, speed: 5.2 };
+    hudBest.textContent = bestScore;
+
+    function openGameModal() {
+        gameModal.classList.remove('hidden');
+        gameModal.classList.add('flex');
+        drawIdleRadar();
+    }
+
+    function closeGameModal() {
+        gameRunning = false;
+        cancelAnimationFrame(animId);
+        gameModal.classList.add('hidden');
+        gameModal.classList.remove('flex');
+    }
+
+    gameModal.addEventListener('click', (e) => {
+        if (e.target === gameModal) closeGameModal();
+    });
+
+    function updateHud() {
+        hudLives.textContent = lives > 0 ? '❤️'.repeat(lives) : '💀';
+        hudScore.textContent = Math.floor(score);
+        if (score > bestScore) {
+            bestScore = Math.floor(score);
+            localStorage.setItem('astra_nova_best', bestScore);
+            hudBest.textContent = bestScore;
+        }
+
+        if (slowMoTimer > 0) {
+            chronoHudBadge.classList.remove('hidden');
+            chronoHudBadge.classList.add('flex');
+            const pct = Math.max(0, Math.min(100, (slowMoTimer / SLOW_MO_MAX) * 100));
+            chronoHudBar.style.width = pct + '%';
+        } else {
+            chronoHudBadge.classList.add('hidden');
+            chronoHudBadge.classList.remove('flex');
+        }
+    }
+
+    // Erzeugt einen organisch zerklüfteten Asteroiden mit 11–14 Vertices, Kratern & Facetten
+    function createAsteroid(difficulty) {
+        const sizeRoll = Math.random();
+        let tier = 'medium';
+        let r = 22;
+        let speedMult = 1.0;
+
+        if (sizeRoll < 0.34) {
+            tier = 'small';
+            r = Math.random() * 6 + 13;
+            speedMult = 1.28;
+        } else if (sizeRoll < 0.78) {
+            tier = 'medium';
+            r = Math.random() * 8 + 21;
+            speedMult = 0.96;
+        } else {
+            tier = 'large';
+            r = Math.random() * 10 + 32;
+            speedMult = 0.68;
+        }
+
+        const vertexCount = Math.floor(Math.random() * 4) + 11; // 11 bis 14 Vertices
+        const vertices = [];
+        for (let i = 0; i < vertexCount; i++) {
+            const baseAngle = (i / vertexCount) * Math.PI * 2;
+            const angleJitter = (Math.random() - 0.5) * (Math.PI / vertexCount) * 0.7;
+            const radiusFactor = 0.72 + Math.random() * 0.36;
+            vertices.push({
+                angle: baseAngle + angleJitter,
+                rad: r * radiusFactor
+            });
+        }
+
+        const craterCount = tier === 'small' ? 2 : (tier === 'medium' ? 3 : 4);
+        const craters = [];
+        for (let c = 0; c < craterCount; c++) {
+            const cAngle = Math.random() * Math.PI * 2;
+            const cDist = Math.random() * (r * 0.44);
+            const cRad = r * (0.13 + Math.random() * 0.14);
+            craters.push({
+                x: Math.cos(cAngle) * cDist,
+                y: Math.sin(cAngle) * cDist,
+                r: cRad
+            });
+        }
+
+        const cracks = [];
+        for (let k = 0; k < 2; k++) {
+            const a1 = Math.random() * Math.PI * 2;
+            const a2 = a1 + (Math.random() * 1.1 + 0.5);
+            cracks.push({
+                x1: Math.cos(a1) * r * 0.55,
+                y1: Math.sin(a1) * r * 0.55,
+                mx: (Math.random() - 0.5) * r * 0.25,
+                my: (Math.random() - 0.5) * r * 0.25,
+                x2: Math.cos(a2) * r * 0.5,
+                y2: Math.sin(a2) * r * 0.5
+            });
+        }
+
+        const palettes = [
+            { base: '#8B653B', shade: '#5A3E21', highlight: '#C29A67' },
+            { base: '#7E5438', shade: '#4D311E', highlight: '#B5815B' },
+            { base: '#967148', shade: '#63482B', highlight: '#CFB082' }
+        ];
+        const palette = palettes[Math.floor(Math.random() * palettes.length)];
+
+        return {
+            x: gameCanvas.width + r + 10,
+            y: Math.random() * (gameCanvas.height - r * 2) + r,
+            r,
+            tier,
+            vx: (Math.random() * 1.9 + 2.5) * difficulty * speedMult,
+            vy: (Math.random() - 0.5) * 1.3 * speedMult,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * (tier === 'large' ? 0.025 : 0.055),
+            vertices,
+            craters,
+            cracks,
+            palette
+        };
+    }
+
+    function drawAsteroid(a) {
+        gCtx.save();
+        gCtx.translate(a.x, a.y);
+        gCtx.rotate(a.rot);
+
+        gCtx.beginPath();
+        a.vertices.forEach((v, idx) => {
+            const vx = Math.cos(v.angle) * v.rad;
+            const vy = Math.sin(v.angle) * v.rad;
+            if (idx === 0) gCtx.moveTo(vx, vy);
+            else gCtx.lineTo(vx, vy);
+        });
+        gCtx.closePath();
+
+        gCtx.fillStyle = a.palette.base;
+        gCtx.fill();
+
+        gCtx.save();
+        gCtx.clip();
+
+        // Schatten-Facette
+        gCtx.fillStyle = a.palette.shade;
+        gCtx.beginPath();
+        gCtx.arc(a.r * 0.32, a.r * 0.34, a.r * 0.92, 0, Math.PI * 2);
+        gCtx.globalCompositeOperation = 'source-atop';
+        gCtx.globalAlpha = 0.52;
+        gCtx.fill();
+
+        // Licht-Facette
+        gCtx.fillStyle = a.palette.highlight;
+        gCtx.beginPath();
+        gCtx.arc(-a.r * 0.42, -a.r * 0.42, a.r * 0.65, 0, Math.PI * 2);
+        gCtx.globalAlpha = 0.45;
+        gCtx.fill();
+        gCtx.globalAlpha = 1;
+        gCtx.globalCompositeOperation = 'source-over';
+
+        // Gesteinsrisse
+        gCtx.strokeStyle = a.palette.shade;
+        gCtx.lineWidth = 1.2;
+        for (const cr of a.cracks) {
+            gCtx.beginPath();
+            gCtx.moveTo(cr.x1, cr.y1);
+            gCtx.lineTo(cr.mx, cr.my);
+            gCtx.lineTo(cr.x2, cr.y2);
+            gCtx.stroke();
+        }
+
+        // Krater
+        for (const c of a.craters) {
+            gCtx.beginPath();
+            gCtx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+            gCtx.fillStyle = a.palette.shade;
+            gCtx.fill();
+            gCtx.lineWidth = 1.1;
+            gCtx.strokeStyle = a.palette.highlight;
+            gCtx.stroke();
+        }
+
+        gCtx.restore();
+
+        // Retro-Tuschekontur
+        gCtx.beginPath();
+        a.vertices.forEach((v, idx) => {
+            const vx = Math.cos(v.angle) * v.rad;
+            const vy = Math.sin(v.angle) * v.rad;
+            if (idx === 0) gCtx.moveTo(vx, vy);
+            else gCtx.lineTo(vx, vy);
+        });
+        gCtx.closePath();
+        gCtx.lineWidth = 2;
+        gCtx.strokeStyle = slowMoTimer > 0 ? '#6FE3EA' : '#EDE4D3';
+        gCtx.stroke();
+
+        gCtx.restore();
+    }
+
+    function drawPowerup(p) {
+        gCtx.save();
+        gCtx.translate(p.x, p.y);
+        const pulse = 1 + Math.sin(frameCount * 0.12) * 0.08;
+        gCtx.scale(pulse, pulse);
+
+        if (p.type === 'life') {
+            gCtx.beginPath();
+            gCtx.ellipse(0, 0, p.r + 5, p.r - 4, Math.PI / 5, 0, Math.PI * 2);
+            gCtx.strokeStyle = 'rgba(237, 228, 211, 0.55)';
+            gCtx.lineWidth = 1.3;
+            gCtx.stroke();
+
+            gCtx.beginPath();
+            gCtx.arc(0, 0, p.r, 0, Math.PI * 2);
+            gCtx.fillStyle = '#EDE4D3';
+            gCtx.fill();
+            gCtx.lineWidth = 2.6;
+            gCtx.strokeStyle = '#C86432';
+            gCtx.stroke();
+
+            gCtx.fillStyle = '#C86432';
+            gCtx.font = 'bold 15px sans-serif';
+            gCtx.textAlign = 'center';
+            gCtx.textBaseline = 'middle';
+            gCtx.fillText('♥', 0, 1);
+        } else {
+            gCtx.beginPath();
+            gCtx.arc(0, 0, p.r + 5, 0, Math.PI * 2);
+            gCtx.strokeStyle = 'rgba(111, 227, 234, 0.45)';
+            gCtx.lineWidth = 1.5;
+            gCtx.stroke();
+
+            gCtx.beginPath();
+            gCtx.arc(0, 0, p.r, 0, Math.PI * 2);
+            gCtx.fillStyle = '#143942';
+            gCtx.fill();
+            gCtx.lineWidth = 2.6;
+            gCtx.strokeStyle = '#6FE3EA';
+            gCtx.stroke();
+
+            gCtx.strokeStyle = '#C79F6B';
+            gCtx.lineWidth = 1.4;
+            for (let m = 0; m < 4; m++) {
+                const ang = (m * Math.PI) / 2;
+                gCtx.beginPath();
+                gCtx.moveTo(Math.cos(ang) * (p.r - 4), Math.sin(ang) * (p.r - 4));
+                gCtx.lineTo(Math.cos(ang) * (p.r - 1.5), Math.sin(ang) * (p.r - 1.5));
+                gCtx.stroke();
+            }
+
+            gCtx.strokeStyle = '#EDE4D3';
+            gCtx.fillStyle = '#6FE3EA';
+            gCtx.lineWidth = 1.6;
+            gCtx.beginPath();
+            gCtx.moveTo(-5, -6);
+            gCtx.lineTo(5, -6);
+            gCtx.lineTo(0, 0);
+            gCtx.lineTo(5, 6);
+            gCtx.lineTo(-5, 6);
+            gCtx.lineTo(0, 0);
+            gCtx.closePath();
+            gCtx.fill();
+            gCtx.stroke();
+        }
+
+        gCtx.restore();
+    }
+
+    function spawnBurst(x, y, color, count = 16) {
+        for (let i = 0; i < count; i++) {
+            const ang = Math.random() * Math.PI * 2;
+            const spd = Math.random() * 3.4 + 1;
+            particles.push({
+                x,
+                y,
+                vx: Math.cos(ang) * spd,
+                vy: Math.sin(ang) * spd,
+                life: 30,
+                color
+            });
+        }
+    }
+
+    function spawnFloatingText(x, y, text, color) {
+        floatingTexts.push({ x, y, text, color, life: 52 });
+    }
+
+    function drawShip(x, y) {
+        if (invulnTimer > 0 && Math.floor(invulnTimer / 5) % 2 === 0) return;
+        gCtx.save();
+        gCtx.translate(x, y);
+
+        if (slowMoTimer > 0) {
+            gCtx.beginPath();
+            gCtx.arc(0, 0, 27, 0, Math.PI * 2);
+            gCtx.strokeStyle = 'rgba(111, 227, 234, 0.55)';
+            gCtx.lineWidth = 2;
+            gCtx.setLineDash([5, 4]);
+            gCtx.stroke();
+            gCtx.setLineDash([]);
+        }
+
+        // Schubflamme
+        gCtx.beginPath();
+        gCtx.moveTo(-18, -6);
+        gCtx.lineTo(-34 - Math.random() * 11, 0);
+        gCtx.lineTo(-18, 6);
+        gCtx.closePath();
+        gCtx.fillStyle = slowMoTimer > 0 ? '#6FE3EA' : '#C86432';
+        gCtx.fill();
+
+        // Heckflossen
+        gCtx.fillStyle = '#C86432';
+        gCtx.strokeStyle = '#17323A';
+        gCtx.lineWidth = 1.6;
+        gCtx.beginPath();
+        gCtx.moveTo(-16, -8);
+        gCtx.lineTo(-25, -18);
+        gCtx.lineTo(-6, -8);
+        gCtx.closePath();
+        gCtx.fill();
+        gCtx.stroke();
+
+        gCtx.beginPath();
+        gCtx.moveTo(-16, 8);
+        gCtx.lineTo(-25, 18);
+        gCtx.lineTo(-6, 8);
+        gCtx.closePath();
+        gCtx.fill();
+        gCtx.stroke();
+
+        // Rumpf
+        gCtx.fillStyle = '#EDE4D3';
+        gCtx.strokeStyle = '#17323A';
+        gCtx.lineWidth = 2;
+        gCtx.beginPath();
+        gCtx.moveTo(25, 0);
+        gCtx.quadraticCurveTo(4, -13, -18, -10);
+        gCtx.lineTo(-18, 10);
+        gCtx.quadraticCurveTo(4, 13, 25, 0);
+        gCtx.fill();
+        gCtx.stroke();
+
+        // Kupferspitze
+        gCtx.fillStyle = '#C86432';
+        gCtx.beginPath();
+        gCtx.moveTo(25, 0);
+        gCtx.quadraticCurveTo(17, -6, 12, -7);
+        gCtx.lineTo(12, 7);
+        gCtx.quadraticCurveTo(17, 6, 25, 0);
+        gCtx.fill();
+
+        // Bullauge
+        gCtx.beginPath();
+        gCtx.arc(1, 0, 5, 0, Math.PI * 2);
+        gCtx.fillStyle = '#17323A';
+        gCtx.fill();
+        gCtx.strokeStyle = '#C86432';
+        gCtx.lineWidth = 2;
+        gCtx.stroke();
+
+        gCtx.restore();
+    }
+
+    function drawIdleRadar() {
+        gCtx.fillStyle = '#0F2329';
+        gCtx.fillRect(0, 0, gameCanvas.width, gameCanvas.height);
+        drawShip(115, 195);
+    }
+
+    function startGame() {
+        gameRunning = true;
+        score = 0;
+        lives = 3;
+        invulnTimer = 60;
+        slowMoTimer = 0;
+        frameCount = 0;
+        asteroids = [];
+        powerups = [];
+        particles = [];
+        floatingTexts = [];
+        ship.x = 96;
+        ship.y = gameCanvas.height / 2;
+        updateHud();
+        gameOverlay.classList.add('hidden');
+        cancelAnimationFrame(animId);
+        gameLoop();
+    }
+
+    function endGame() {
+        gameRunning = false;
+        slowMoTimer = 0;
+        updateHud();
+        cancelAnimationFrame(animId);
+        document.getElementById('overlayBadge').textContent = 'Mission abgebrochen';
+        document.getElementById('overlayTitle').textContent = 'ALLE SCHILDE VERBRAUCHT!';
+        document.getElementById('overlayDesc').innerHTML =
+            `Die Valkyrie IV wurde im Asteroidenfeld getroffen.<br/>Erreichte Punktzahl: <strong>${Math.floor(score)} Punkte</strong> (Rekord: <strong>${bestScore}</strong>).`;
+        gameOverlay.querySelector('button').textContent = '🔄 Erneut versuchen';
+        gameOverlay.classList.remove('hidden');
+    }
+
+    function gameLoop() {
+        if (!gameRunning) return;
+        frameCount++;
+
+        // Zeitfaktor: Bei aktivem Chrono-Feld bewegen sich Asteroiden mit 35% Tempo
+        const timeScale = slowMoTimer > 0 ? 0.35 : 1.0;
+        if (slowMoTimer > 0) slowMoTimer--;
+        if (invulnTimer > 0) invulnTimer--;
+
+        score += 0.16;
+
+        if (keys['ArrowUp'] || keys['w'] || keys['W']) ship.y -= ship.speed;
+        if (keys['ArrowDown'] || keys['s'] || keys['S']) ship.y += ship.speed;
+        if (keys['ArrowLeft'] || keys['a'] || keys['A']) ship.x -= ship.speed;
+        if (keys['ArrowRight'] || keys['d'] || keys['D']) ship.x += ship.speed;
+
+        ship.x = Math.max(28, Math.min(gameCanvas.width - 28, ship.x));
+        ship.y = Math.max(24, Math.min(gameCanvas.height - 24, ship.y));
+
+        const difficulty = 1 + score / 260;
+        const baseSpawn = Math.max(20, Math.floor(44 / difficulty));
+        const effectiveSpawn = slowMoTimer > 0 ? baseSpawn * 2 : baseSpawn;
+
+        if (frameCount % effectiveSpawn === 0) {
+            asteroids.push(createAsteroid(difficulty));
+        }
+
+        if (frameCount % 260 === 0) {
+            const spawnType = Math.random() < 0.55 ? 'slowmo' : 'life';
+            powerups.push({
+                type: spawnType,
+                x: gameCanvas.width + 22,
+                y: Math.random() * (gameCanvas.height - 64) + 32,
+                r: 15,
+                vx: 2.7
+            });
+        }
+
+        // Radar-Hintergrund & Gitter
+        gCtx.fillStyle = slowMoTimer > 0 ? '#0D2932' : '#0F2329';
+        gCtx.fillRect(0, 0, gameCanvas.width, gameCanvas.height);
+
+        gCtx.strokeStyle = slowMoTimer > 0
+            ? 'rgba(111, 227, 234, 0.18)'
+            : 'rgba(156, 116, 68, 0.16)';
+        gCtx.lineWidth = 1;
+        const gridStep = (frameCount * -2 * timeScale) % 40;
+        for (let gx = gridStep; gx < gameCanvas.width; gx += 40) {
+            gCtx.beginPath();
+            gCtx.moveTo(gx, 0);
+            gCtx.lineTo(gx, gameCanvas.height);
+            gCtx.stroke();
+        }
+        for (let gy = 40; gy < gameCanvas.height; gy += 40) {
+            gCtx.beginPath();
+            gCtx.moveTo(0, gy);
+            gCtx.lineTo(gameCanvas.width, gy);
+            gCtx.stroke();
+        }
+
+        // Leuchtender Äther-Rand bei aktivem Zeitfeld
+        if (slowMoTimer > 0) {
+            gCtx.save();
+            gCtx.strokeStyle = 'rgba(111, 227, 234, 0.65)';
+            gCtx.lineWidth = 6;
+            gCtx.strokeRect(3, 3, gameCanvas.width - 6, gameCanvas.height - 6);
+            gCtx.restore();
+        }
+
+        // Power-ups aktualisieren & einsammeln
+        for (let i = powerups.length - 1; i >= 0; i--) {
+            const p = powerups[i];
+            p.x -= p.vx * (slowMoTimer > 0 ? 0.75 : 1);
+            drawPowerup(p);
+
+            if (Math.hypot(ship.x - p.x, ship.y - p.y) < ship.r + p.r + 3) {
+                if (p.type === 'life') {
+                    if (lives < 5) {
+                        lives++;
+                        spawnFloatingText(p.x, p.y - 12, '+1 LEBEN!', '#EDE4D3');
+                    } else {
+                        score += 100;
+                        spawnFloatingText(p.x, p.y - 12, '+100 PKT!', '#EDE4D3');
+                    }
+                    spawnBurst(p.x, p.y, '#EDE4D3', 18);
+                } else {
+                    slowMoTimer = SLOW_MO_MAX;
+                    score += 40;
+                    spawnBurst(p.x, p.y, '#6FE3EA', 22);
+                    spawnFloatingText(p.x, p.y - 12, '⏳ ZEITFELD!', '#6FE3EA');
+                }
+                powerups.splice(i, 1);
+                updateHud();
+                continue;
+            }
+            if (p.x < -35) powerups.splice(i, 1);
+        }
+
+        // Asteroiden aktualisieren & Kollision prüfen
+        for (let i = asteroids.length - 1; i >= 0; i--) {
+            const a = asteroids[i];
+            a.x -= a.vx * timeScale;
+            a.y += a.vy * timeScale;
+            a.rot += a.vRot * timeScale;
+
+            drawAsteroid(a);
+
+            if (invulnTimer <= 0 && Math.hypot(ship.x - a.x, ship.y - a.y) < ship.r + a.r * 0.8) {
+                lives--;
+                invulnTimer = 68;
+                spawnBurst(ship.x, ship.y, '#C86432', 22);
+                spawnFloatingText(ship.x, ship.y - 16, '-1 SCHILD!', '#E34A27');
+                asteroids.splice(i, 1);
+                updateHud();
+                if (lives <= 0) {
+                    endGame();
+                    return;
+                }
+                continue;
+            }
+
+            if (a.x < -a.r - 40) asteroids.splice(i, 1);
+        }
+
+        // Funken-Partikel
+        for (let i = particles.length - 1; i >= 0; i--) {
+            const pt = particles[i];
+            pt.x += pt.vx;
+            pt.y += pt.vy;
+            pt.life--;
+            gCtx.fillStyle = pt.color;
+            gCtx.fillRect(pt.x, pt.y, 3.2, 3.2);
+            if (pt.life <= 0) particles.splice(i, 1);
+        }
+
+        // Schwebende Status-Meldungen
+        for (let i = floatingTexts.length - 1; i >= 0; i--) {
+            const ft = floatingTexts[i];
+            ft.y -= 0.7;
+            ft.life--;
+            gCtx.save();
+            gCtx.globalAlpha = Math.max(0, ft.life / 52);
+            gCtx.font = 'bold 14px Oswald, sans-serif';
+            gCtx.fillStyle = ft.color;
+            gCtx.textAlign = 'center';
+            gCtx.fillText(ft.text, ft.x, ft.y);
+            gCtx.restore();
+            if (ft.life <= 0) floatingTexts.splice(i, 1);
+        }
+
+        drawShip(ship.x, ship.y);
+        updateHud();
+        animId = requestAnimationFrame(gameLoop);
+    }
+
+    window.addEventListener('keydown', e => {
+        keys[e.key] = true;
+        if (gameRunning && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) {
+            e.preventDefault();
+        }
+    });
+    window.addEventListener('keyup', e => { keys[e.key] = false; });
+
+    function moveShipToPointer(clientX, clientY) {
+        if (!gameRunning) return;
+        const rect = gameCanvas.getBoundingClientRect();
+        ship.x = ((clientX - rect.left) / rect.width) * gameCanvas.width;
+        ship.y = ((clientY - rect.top) / rect.height) * gameCanvas.height;
+    }
+
+    gameCanvas.addEventListener('mousemove', e => moveShipToPointer(e.clientX, e.clientY));
+    gameCanvas.addEventListener('touchmove', e => {
+        e.preventDefault();
+        if (e.touches[0]) moveShipToPointer(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: false });
+
+    // =========================================================================
+    // 4. RAKETEN-WERFT (RAKETEN-BAU-SPIEL) & PNG-GRUSSKARTEN-EXPORT
+    // =========================================================================
+    const builderModal = document.getElementById('builderModal');
+    const postcardCanvas = document.getElementById('postcardCanvas');
+    const pCtx = postcardCanvas.getContext('2d');
+
+    const rocketParts = {
+        nose: [
+            { id: 'copper_needle', name: 'Kupfer-Nadel', thrust: 12, range: 'Mars', code: 'KN-1' },
+            { id: 'chrome_torpedo', name: 'Chrom-Torpedo', thrust: 18, range: 'Saturn', code: 'CT-4' },
+            { id: 'atom_dome', name: 'Atom-Radar-Kuppel', thrust: 15, range: 'Jupiter', code: 'AR-7' },
+            { id: 'gold_phoenix', name: 'Gold-Phönix-Bug', thrust: 22, range: 'Pluto', code: 'GP-9' }
+        ],
+        body: [
+            { id: 'silver_riveted', name: 'Silber-Creme Genietet', hull: '#EDE4D3', shade: '#C8BEAD', trim: '#C86432', code: 'SC' },
+            { id: 'copper_deluxe', name: 'Kupfer-Gürtel Deluxe', hull: '#F6F0E4', shade: '#D4C7B0', trim: '#9C7444', code: 'KD' },
+            { id: 'midnight_cruiser', name: 'Mitternachts-Kreuzer', hull: '#204550', shade: '#132A31', trim: '#C86432', code: 'MK' },
+            { id: 'ivory_streamline', name: 'Elfenbein-Stromlinie', hull: '#EFE6D5', shade: '#CBBFA9', trim: '#17323A', code: 'ES' }
+        ],
+        fins: [
+            { id: 'swept_copper', name: '3 Kupfer-Schwingen', color: '#C86432', stability: 94 },
+            { id: 'artdeco_delta', name: 'Art-Deco Delta', color: '#9C7444', stability: 98 },
+            { id: 'atom_ring', name: 'Atom-Ring-Leitwerk', color: '#C86432', stability: 99 },
+            { id: 'twin_bronze', name: 'Doppel-Leitwerk Bronze', color: '#B07D46', stability: 96 }
+        ],
+        engine: [
+            { id: 'ion_ring', name: 'Ionen-Ringdüse', flame1: '#FFF6E0', flame2: '#C86432', power: '4.200 PS' },
+            { id: 'nova_plasma', name: 'Nova-Plasmabrenner', flame1: '#E8FFFF', flame2: '#56C2C9', power: '6.800 PS' },
+            { id: 'triple_turbo', name: 'Triple-Turbo-Glocken', flame1: '#FFF3D1', flame2: '#E36B2C', power: '5.500 PS' },
+            { id: 'aether_pulse', name: 'Äther-Impuls-Reaktor', flame1: '#FFF9EB', flame2: '#D49B4B', power: '7.400 PS' }
+        ],
+        decal: [
+            { id: 'atom_orbit', name: 'Atom-Orbit-Emblem' },
+            { id: 'star_stripes', name: 'Sternen-Streifen \'54' },
+            { id: 'valkyrie_wings', name: 'Valkyrie-Flügelwappen' },
+            { id: 'nova_star', name: 'Polarstern-Siegel' }
+        ]
+    };
+
+    const currentRocket = {
+        nose: 'copper_needle',
+        body: 'silver_riveted',
+        fins: 'swept_copper',
+        engine: 'ion_ring',
+        decal: 'atom_orbit'
+    };
+
+    function initBuilderUI() {
+        const categories = ['nose', 'body', 'fins', 'engine', 'decal'];
+        const containerIds = {
+            nose: 'optsNose',
+            body: 'optsBody',
+            fins: 'optsFins',
+            engine: 'optsEngine',
+            decal: 'optsDecal'
+        };
+
+        categories.forEach(cat => {
+            const container = document.getElementById(containerIds[cat]);
+            container.innerHTML = rocketParts[cat].map(opt => `
+          <button
+            type="button"
+            data-cat="${cat}"
+            data-id="${opt.id}"
+            onclick="selectRocketPart('${cat}', '${opt.id}')"
+            class="builder-opt-btn text-left px-2.5 py-2 rounded-lg border-2 font-condensed uppercase text-xs font-bold leading-tight transition-all"
+          >
+            ${opt.name}
+          </button>
+        `).join('');
+        });
+
+        syncBuilderButtons();
+        renderGreetingCard();
+    }
+
+    function syncBuilderButtons() {
+        document.querySelectorAll('.builder-opt-btn').forEach(btn => {
+            const cat = btn.dataset.cat;
+            const id = btn.dataset.id;
+            const active = currentRocket[cat] === id;
+            btn.classList.toggle('bg-midnight', active);
+            btn.classList.toggle('text-paperLight', active);
+            btn.classList.toggle('border-copper', active);
+            btn.classList.toggle('bg-paperLight', !active);
+            btn.classList.toggle('text-midnight', !active);
+            btn.classList.toggle('border-midnight', !active);
+        });
+
+        document.getElementById('labelNose').textContent = rocketParts.nose.find(x => x.id === currentRocket.nose).name;
+        document.getElementById('labelBody').textContent = rocketParts.body.find(x => x.id === currentRocket.body).name;
+        document.getElementById('labelFins').textContent = rocketParts.fins.find(x => x.id === currentRocket.fins).name;
+        document.getElementById('labelEngine').textContent = rocketParts.engine.find(x => x.id === currentRocket.engine).name;
+        document.getElementById('labelDecal').textContent = rocketParts.decal.find(x => x.id === currentRocket.decal).name;
+    }
+
+    function selectRocketPart(cat, id) {
+        currentRocket[cat] = id;
+        syncBuilderButtons();
+        renderGreetingCard();
+    }
+
+    function randomizeRocket() {
+        Object.keys(rocketParts).forEach(cat => {
+            const list = rocketParts[cat];
+            currentRocket[cat] = list[Math.floor(Math.random() * list.length)].id;
+        });
+        syncBuilderButtons();
+        renderGreetingCard();
+        showToast('Neuer Raketen-Prototyp montiert!');
+    }
+
+    function applySloganPreset() {
+        const preset = document.getElementById('sloganPreset').value;
+        document.getElementById('cardSloganText').value = preset;
+        renderGreetingCard();
+    }
+
+    function openBuilderModal() {
+        builderModal.classList.remove('hidden');
+        builderModal.classList.add('flex');
+        renderGreetingCard();
+    }
+
+    function closeBuilderModal() {
+        builderModal.classList.add('hidden');
+        builderModal.classList.remove('flex');
+    }
+
+    builderModal.addEventListener('click', (e) => {
+        if (e.target === builderModal) closeBuilderModal();
+    });
+
+    // Hilfsfunktion: Vierpunkt-Glitzerstern auf Grußkarten-Canvas
+    function drawSparkleStar(ctx, x, y, size, color) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(0, -size);
+        ctx.quadraticCurveTo(0, 0, size, 0);
+        ctx.quadraticCurveTo(0, 0, 0, size);
+        ctx.quadraticCurveTo(0, 0, -size, 0);
+        ctx.quadraticCurveTo(0, 0, 0, -size);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+    }
+
+    // Hilfsfunktion: Mehrzeiliger Textumbruch im Canvas
+    function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight) {
+        const words = text.split(' ');
+        let line = '';
+        const lines = [];
+        for (let n = 0; n < words.length; n++) {
+            const testLine = line + words[n] + ' ';
+            if (ctx.measureText(testLine).width > maxWidth && n > 0) {
+                lines.push(line.trim());
+                line = words[n] + ' ';
+            } else {
+                line = testLine;
+            }
+        }
+        lines.push(line.trim());
+        lines.forEach((l, idx) => {
+            ctx.fillText(l, x, y + idx * lineHeight);
+        });
+        return lines.length;
+    }
+
+    // Rendert die komplette 800x1000 px 1950er Pulp-Grußkarte
+    function renderGreetingCard() {
+        const W = postcardCanvas.width;  // 800
+        const H = postcardCanvas.height; // 1000
+
+        const noseSpec = rocketParts.nose.find(x => x.id === currentRocket.nose);
+        const bodySpec = rocketParts.body.find(x => x.id === currentRocket.body);
+        const finSpec = rocketParts.fins.find(x => x.id === currentRocket.fins);
+        const engineSpec = rocketParts.engine.find(x => x.id === currentRocket.engine);
+        const decalSpec = rocketParts.decal.find(x => x.id === currentRocket.decal);
+
+        // 1. Gealterter Creme-Elfenbein Postkarten-Rahmen
+        pCtx.fillStyle = '#EDE4D3';
+        pCtx.fillRect(0, 0, W, H);
+
+        // Subtile Papierkörnung am Rahmen
+        pCtx.fillStyle = 'rgba(156, 116, 68, 0.14)';
+        for (let gx = 12; gx < W; gx += 18) {
+            for (let gy = 12; gy < H; gy += 18) {
+                pCtx.fillRect(gx, gy, 2, 2);
+            }
+        }
+
+        // Äußere Retro-Drucklinien
+        pCtx.strokeStyle = '#17323A';
+        pCtx.lineWidth = 6;
+        pCtx.strokeRect(22, 22, W - 44, H - 44);
+        pCtx.strokeStyle = '#C86432';
+        pCtx.lineWidth = 3;
+        pCtx.strokeRect(32, 32, W - 64, H - 64);
+
+        // 2. Tiefes Mitternachts-Blaugrün Weltraum-Bildfeld
+        const artX = 48;
+        const artY = 122;
+        const artW = W - 96;
+        const artH = 615;
+
+        const spaceGrad = pCtx.createRadialGradient(W * 0.5, artY + artH * 0.45, 40, W * 0.5, artY + artH * 0.5, 440);
+        spaceGrad.addColorStop(0, '#1D414B');
+        spaceGrad.addColorStop(1, '#0E2228');
+        pCtx.fillStyle = spaceGrad;
+        pCtx.fillRect(artX, artY, artW, artH);
+
+        pCtx.save();
+        pCtx.beginPath();
+        pCtx.rect(artX, artY, artW, artH);
+        pCtx.clip();
+
+        // Deterministisches Sternenfeld
+        for (let i = 0; i < 125; i++) {
+            const sx = artX + ((i * 197 + 43) % artW);
+            const sy = artY + ((i * 311 + 89) % artH);
+            const sr = (i % 3 === 0) ? 2.1 : 1.2;
+            pCtx.fillStyle = i % 5 === 0 ? '#DFD2BC' : 'rgba(237, 228, 211, 0.8)';
+            pCtx.beginPath();
+            pCtx.arc(sx, sy, sr, 0, Math.PI * 2);
+            pCtx.fill();
+        }
+
+        // Vierpunkt-Glitzersterne
+        drawSparkleStar(pCtx, 130, 210, 18, '#EDE4D3');
+        drawSparkleStar(pCtx, 655, 235, 22, '#C86432');
+        drawSparkleStar(pCtx, 615, 580, 15, '#EDE4D3');
+        drawSparkleStar(pCtx, 150, 620, 14, '#9C7444');
+
+        // Dekorativer Saturn im Hintergrund links oben
+        pCtx.save();
+        pCtx.translate(155, 290);
+        pCtx.fillStyle = '#C86432';
+        pCtx.beginPath();
+        pCtx.arc(0, 0, 34, 0, Math.PI * 2);
+        pCtx.fill();
+        pCtx.strokeStyle = '#EDE4D3';
+        pCtx.lineWidth = 4;
+        pCtx.beginPath();
+        pCtx.ellipse(0, 0, 74, 16, -0.32, 0, Math.PI * 2);
+        pCtx.stroke();
+        pCtx.restore();
+
+        // Kratermond rechts unten
+        pCtx.save();
+        pCtx.translate(645, 645);
+        pCtx.fillStyle = '#DFD2BC';
+        pCtx.beginPath();
+        pCtx.arc(0, 0, 52, 0, Math.PI * 2);
+        pCtx.fill();
+        pCtx.strokeStyle = '#17323A';
+        pCtx.lineWidth = 3;
+        pCtx.stroke();
+        pCtx.fillStyle = '#B8A78B';
+        pCtx.beginPath(); pCtx.arc(-16, -12, 11, 0, Math.PI * 2); pCtx.fill();
+        pCtx.beginPath(); pCtx.arc(18, 14, 14, 0, Math.PI * 2); pCtx.fill();
+        pCtx.beginPath(); pCtx.arc(10, -22, 6, 0, Math.PI * 2); pCtx.fill();
+        pCtx.restore();
+
+        // =====================================================================
+        // 3. INDIVIDUELL ZUSAMMENGESETZTE RAKETE IM 34°-STEIGFLUG
+        // =====================================================================
+        pCtx.save();
+        pCtx.translate(415, 425);
+        pCtx.rotate(34 * Math.PI / 180);
+
+        // A) Schubstrahl & Abgaswolken (starr auf Mittelachse x=0 an Düse y=132)
+        const exhaustGrad = pCtx.createLinearGradient(0, 130, 0, 360);
+        exhaustGrad.addColorStop(0, engineSpec.flame1);
+        exhaustGrad.addColorStop(0.45, engineSpec.flame2);
+        exhaustGrad.addColorStop(1, 'rgba(237, 228, 211, 0)');
+
+        pCtx.fillStyle = exhaustGrad;
+        pCtx.beginPath();
+        pCtx.moveTo(-22, 130);
+        pCtx.lineTo(22, 130);
+        pCtx.lineTo(66, 355);
+        pCtx.lineTo(-66, 355);
+        pCtx.closePath();
+        pCtx.fill();
+
+        // Billowing Cream-White Abgaswolken
+        pCtx.fillStyle = 'rgba(237, 228, 211, 0.34)';
+        pCtx.beginPath(); pCtx.arc(-26, 265, 32, 0, Math.PI * 2); pCtx.fill();
+        pCtx.beginPath(); pCtx.arc(24, 290, 38, 0, Math.PI * 2); pCtx.fill();
+        pCtx.beginPath(); pCtx.arc(0, 330, 46, 0, Math.PI * 2); pCtx.fill();
+
+        // B) Triebwerk (4 Varianten)
+        pCtx.strokeStyle = '#17323A';
+        pCtx.lineWidth = 3.5;
+        if (engineSpec.id === 'triple_turbo') {
+            [-22, 0, 22].forEach(dx => {
+                pCtx.fillStyle = '#9C7444';
+                pCtx.beginPath();
+                pCtx.moveTo(dx - 9, 108);
+                pCtx.lineTo(dx + 9, 108);
+                pCtx.lineTo(dx + 13, 134);
+                pCtx.lineTo(dx - 13, 134);
+                pCtx.closePath();
+                pCtx.fill();
+                pCtx.stroke();
+            });
+        } else if (engineSpec.id === 'nova_plasma') {
+            pCtx.fillStyle = '#204B57';
+            pCtx.fillRect(-26, 106, 52, 26);
+            pCtx.strokeRect(-26, 106, 52, 26);
+            pCtx.strokeStyle = '#6FE3EA';
+            pCtx.lineWidth = 3;
+            pCtx.beginPath();
+            pCtx.moveTo(-28, 115); pCtx.lineTo(28, 115);
+            pCtx.moveTo(-28, 124); pCtx.lineTo(28, 124);
+            pCtx.stroke();
+        } else if (engineSpec.id === 'aether_pulse') {
+            pCtx.fillStyle = '#C86432';
+            pCtx.beginPath();
+            pCtx.ellipse(0, 118, 32, 14, 0, 0, Math.PI * 2);
+            pCtx.fill();
+            pCtx.stroke();
+            pCtx.fillStyle = '#9C7444';
+            pCtx.fillRect(-20, 105, 40, 28);
+            pCtx.strokeRect(-20, 105, 40, 28);
+        } else {
+            // Ionen-Ringdüse
+            pCtx.fillStyle = '#9C7444';
+            pCtx.fillRect(-25, 105, 50, 28);
+            pCtx.strokeRect(-25, 105, 50, 28);
+            pCtx.beginPath();
+            pCtx.moveTo(-25, 114); pCtx.lineTo(25, 114);
+            pCtx.moveTo(-25, 123); pCtx.lineTo(25, 123);
+            pCtx.stroke();
+        }
+
+        // C) Heckflossen (4 Varianten)
+        pCtx.fillStyle = finSpec.color;
+        pCtx.strokeStyle = '#17323A';
+        pCtx.lineWidth = 3.5;
+
+        if (finSpec.id === 'artdeco_delta') {
+            // Große geschwungene Delta-Schwingen
+            pCtx.beginPath();
+            pCtx.moveTo(-34, 15);
+            pCtx.quadraticCurveTo(-96, 65, -86, 132);
+            pCtx.lineTo(-28, 110);
+            pCtx.closePath();
+            pCtx.fill(); pCtx.stroke();
+
+            pCtx.beginPath();
+            pCtx.moveTo(34, 15);
+            pCtx.quadraticCurveTo(96, 65, 86, 132);
+            pCtx.lineTo(28, 110);
+            pCtx.closePath();
+            pCtx.fill(); pCtx.stroke();
+        } else if (finSpec.id === 'atom_ring') {
+            // Flossen + Ring-Stabilisator
+            pCtx.beginPath();
+            pCtx.moveTo(-32, 42); pCtx.lineTo(-82, 126); pCtx.lineTo(-26, 110); pCtx.closePath();
+            pCtx.fill(); pCtx.stroke();
+            pCtx.beginPath();
+            pCtx.moveTo(32, 42); pCtx.lineTo(82, 126); pCtx.lineTo(26, 110); pCtx.closePath();
+            pCtx.fill(); pCtx.stroke();
+
+            pCtx.strokeStyle = '#EDE4D3';
+            pCtx.lineWidth = 6;
+            pCtx.beginPath();
+            pCtx.ellipse(0, 104, 76, 14, 0, 0, Math.PI * 2);
+            pCtx.stroke();
+            pCtx.strokeStyle = '#17323A';
+            pCtx.lineWidth = 2;
+            pCtx.stroke();
+        } else if (finSpec.id === 'twin_bronze') {
+            // Doppel-Leitwerk mit Pod-Spitzen
+            pCtx.beginPath();
+            pCtx.moveTo(-32, 35); pCtx.lineTo(-78, 128); pCtx.lineTo(-26, 108); pCtx.closePath();
+            pCtx.fill(); pCtx.stroke();
+            pCtx.beginPath();
+            pCtx.moveTo(32, 35); pCtx.lineTo(78, 128); pCtx.lineTo(26, 108); pCtx.closePath();
+            pCtx.fill(); pCtx.stroke();
+
+            pCtx.fillStyle = '#C86432';
+            pCtx.beginPath(); pCtx.ellipse(-78, 112, 7, 22, 0, 0, Math.PI * 2); pCtx.fill(); pCtx.stroke();
+            pCtx.beginPath(); pCtx.ellipse(78, 112, 7, 22, 0, 0, Math.PI * 2); pCtx.fill(); pCtx.stroke();
+        } else {
+            // 3 geschwungene Kupferflossen
+            pCtx.beginPath();
+            pCtx.moveTo(-32, 40); pCtx.lineTo(-84, 132); pCtx.lineTo(-26, 110); pCtx.closePath();
+            pCtx.fill(); pCtx.stroke();
+            pCtx.beginPath();
+            pCtx.moveTo(32, 40); pCtx.lineTo(84, 132); pCtx.lineTo(26, 110); pCtx.closePath();
+            pCtx.fill(); pCtx.stroke();
+        }
+
+        // D) Stromlinien-Rumpf
+        pCtx.beginPath();
+        pCtx.moveTo(-34, 108);
+        pCtx.bezierCurveTo(-44, 25, -36, -65, 0, -128);
+        pCtx.bezierCurveTo(36, -65, 44, 25, 34, 108);
+        pCtx.closePath();
+
+        const bodyGrad = pCtx.createLinearGradient(-40, 0, 40, 0);
+        bodyGrad.addColorStop(0, bodySpec.shade);
+        bodyGrad.addColorStop(0.45, bodySpec.hull);
+        bodyGrad.addColorStop(1, bodySpec.shade);
+        pCtx.fillStyle = bodyGrad;
+        pCtx.fill();
+        pCtx.strokeStyle = '#17323A';
+        pCtx.lineWidth = 3.8;
+        pCtx.stroke();
+
+        // Ziergürtel bei Kupfer-Gürtel Deluxe
+        if (bodySpec.id === 'copper_deluxe') {
+            pCtx.fillStyle = '#C86432';
+            pCtx.fillRect(-37, 36, 74, 14);
+            pCtx.strokeRect(-37, 36, 74, 14);
+        }
+
+        // Nietenreihen
+        pCtx.fillStyle = bodySpec.id === 'midnight_cruiser' ? '#EDE4D3' : '#17323A';
+        for (let ry = 18; ry <= 86; ry += 17) {
+            pCtx.beginPath(); pCtx.arc(-26, ry, 2, 0, Math.PI * 2); pCtx.fill();
+            pCtx.beginPath(); pCtx.arc(26, ry, 2, 0, Math.PI * 2); pCtx.fill();
+        }
+
+        // E) Bugspitze (4 Varianten)
+        pCtx.save();
+        pCtx.beginPath();
+        pCtx.moveTo(-34, 108);
+        pCtx.bezierCurveTo(-44, 25, -36, -65, 0, -128);
+        pCtx.bezierCurveTo(36, -65, 44, 25, 34, 108);
+        pCtx.closePath();
+        pCtx.clip();
+
+        if (noseSpec.id === 'chrome_torpedo') {
+            pCtx.fillStyle = '#D9D2C5';
+            pCtx.fillRect(-45, -135, 90, 65);
+            pCtx.strokeStyle = '#17323A';
+            pCtx.lineWidth = 3.5;
+            pCtx.beginPath(); pCtx.moveTo(-45, -70); pCtx.lineTo(45, -70); pCtx.stroke();
+        } else if (noseSpec.id === 'atom_dome') {
+            pCtx.fillStyle = '#245864';
+            pCtx.fillRect(-45, -135, 90, 62);
+            pCtx.strokeStyle = '#EDE4D3';
+            pCtx.lineWidth = 3;
+            pCtx.beginPath(); pCtx.moveTo(-45, -73); pCtx.lineTo(45, -73); pCtx.stroke();
+        } else if (noseSpec.id === 'gold_phoenix') {
+            pCtx.fillStyle = '#C7954B';
+            pCtx.fillRect(-45, -135, 90, 68);
+            pCtx.strokeStyle = '#17323A';
+            pCtx.lineWidth = 3.5;
+            pCtx.beginPath(); pCtx.moveTo(-45, -67); pCtx.lineTo(45, -67); pCtx.stroke();
+        } else {
+            pCtx.fillStyle = '#C86432';
+            pCtx.fillRect(-45, -135, 90, 65);
+            pCtx.strokeStyle = '#17323A';
+            pCtx.lineWidth = 3.5;
+            pCtx.beginPath(); pCtx.moveTo(-45, -70); pCtx.lineTo(45, -70); pCtx.stroke();
+        }
+        pCtx.restore();
+
+        // Antenne / Vakuumröhre auf der Spitze
+        pCtx.strokeStyle = '#EDE4D3';
+        pCtx.lineWidth = 4;
+        pCtx.beginPath();
+        pCtx.moveTo(0, -128);
+        pCtx.lineTo(0, -168);
+        pCtx.stroke();
+        pCtx.fillStyle = noseSpec.id === 'atom_dome' ? '#6FE3EA' : '#C86432';
+        pCtx.beginPath();
+        pCtx.arc(0, -172, 6.5, 0, Math.PI * 2);
+        pCtx.fill();
+        pCtx.strokeStyle = '#17323A';
+        pCtx.lineWidth = 2;
+        pCtx.stroke();
+
+        // F) Bullauge
+        pCtx.beginPath();
+        pCtx.ellipse(0, -22, 16, 22, 0, 0, Math.PI * 2);
+        pCtx.fillStyle = '#132C33';
+        pCtx.fill();
+        pCtx.lineWidth = 5;
+        pCtx.strokeStyle = bodySpec.trim;
+        pCtx.stroke();
+        // Glasreflex
+        pCtx.beginPath();
+        pCtx.ellipse(-5, -28, 5, 9, -0.2, 0, Math.PI * 2);
+        pCtx.fillStyle = 'rgba(237, 228, 211, 0.45)';
+        pCtx.fill();
+
+        // G) Lackierung & Abzeichen (4 Varianten)
+        pCtx.save();
+        pCtx.translate(0, 62);
+        if (decalSpec.id === 'atom_orbit') {
+            pCtx.strokeStyle = '#C86432';
+            pCtx.lineWidth = 2.2;
+            for (let r = 0; r < 3; r++) {
+                pCtx.beginPath();
+                pCtx.ellipse(0, 0, 18, 6.5, (r * Math.PI) / 3, 0, Math.PI * 2);
+                pCtx.stroke();
+            }
+            pCtx.fillStyle = '#C86432';
+            pCtx.beginPath(); pCtx.arc(0, 0, 4, 0, Math.PI * 2); pCtx.fill();
+        } else if (decalSpec.id === 'star_stripes') {
+            pCtx.fillStyle = '#C86432';
+            pCtx.fillRect(-24, -6, 48, 5);
+            pCtx.fillStyle = '#9C7444';
+            pCtx.fillRect(-22, 3, 44, 5);
+        } else if (decalSpec.id === 'valkyrie_wings') {
+            pCtx.fillStyle = '#C86432';
+            pCtx.beginPath();
+            pCtx.moveTo(0, -8); pCtx.lineTo(-24, 4); pCtx.lineTo(-10, 10);
+            pCtx.lineTo(0, 2); pCtx.lineTo(10, 10); pCtx.lineTo(24, 4);
+            pCtx.closePath();
+            pCtx.fill();
+        } else {
+            drawSparkleStar(pCtx, 0, 0, 18, '#C86432');
+        }
+        pCtx.restore();
+
+        // Zentrale Heckflosse vorne
+        pCtx.strokeStyle = '#17323A';
+        pCtx.lineWidth = 6;
+        pCtx.lineCap = 'round';
+        pCtx.beginPath();
+        pCtx.moveTo(0, 56);
+        pCtx.lineTo(0, 134);
+        pCtx.stroke();
+        pCtx.strokeStyle = finSpec.color;
+        pCtx.lineWidth = 2.5;
+        pCtx.stroke();
+
+        pCtx.restore(); // Ende Raketen-Transform
+
+        // Kleines technisches Typenschild unten im Weltraum-Fenster
+        pCtx.fillStyle = 'rgba(23, 50, 58, 0.88)';
+        pCtx.fillRect(artX + 16, artY + artH - 44, artW - 32, 30);
+        pCtx.strokeStyle = '#9C7444';
+        pCtx.lineWidth = 1.5;
+        pCtx.strokeRect(artX + 16, artY + artH - 44, artW - 32, 30);
+
+        pCtx.fillStyle = '#EDE4D3';
+        pCtx.font = 'bold 15px Oswald, sans-serif';
+        pCtx.textAlign = 'center';
+        pCtx.fillText(
+            `KLASSE: ${noseSpec.code}-${bodySpec.code}  •  SCHUB: ${engineSpec.power}  •  ZIELORBIT: ${noseSpec.range.toUpperCase()}`,
+            W / 2,
+            artY + artH - 24
+        );
+
+        pCtx.restore(); // Ende Weltraum-Clip
+
+        // Rahmen um Weltraum-Bildfeld
+        pCtx.strokeStyle = '#17323A';
+        pCtx.lineWidth = 4;
+        pCtx.strokeRect(artX, artY, artW, artH);
+
+        // 4. Magazin-Kopfzeile oben auf der Grußkarte
+        pCtx.fillStyle = '#17323A';
+        pCtx.font = 'bold 28px "Bungee Inline", Oswald, sans-serif';
+        pCtx.textAlign = 'left';
+        pCtx.fillText('ASTRA NOVA', 50, 82);
+
+        pCtx.fillStyle = '#C86432';
+        pCtx.font = 'bold 16px Oswald, sans-serif';
+        pCtx.textAlign = 'right';
+        pCtx.fillText('INTERPLANETARE POST · JAHRGANG 1954', W - 50, 78);
+
+        pCtx.strokeStyle = '#17323A';
+        pCtx.lineWidth = 2.5;
+        pCtx.beginPath();
+        pCtx.moveTo(48, 98);
+        pCtx.lineTo(W - 48, 98);
+        pCtx.stroke();
+
+        // 5. Unterer Grußkarten-Textbereich mit zeitgemäßem Slogan & Absender
+        const rawSlogan = (document.getElementById('cardSloganText').value || 'GRÜSSE AUS DEM JAHR 2000 – WIR SEHEN UNS AUF DEM MARS!').toUpperCase();
+        const rawSender = document.getElementById('cardSender').value || 'Herzlichst, Deine Crew der Valkyrie IV';
+
+        pCtx.fillStyle = '#17323A';
+        pCtx.font = 'bold 29px Oswald, sans-serif';
+        pCtx.textAlign = 'center';
+        const lineCount = drawWrappedText(pCtx, rawSlogan, W / 2, 795, W - 120, 36);
+
+        // Trennlinie & Absender-Widmung
+        const senderY = 795 + lineCount * 36 + 18;
+        pCtx.strokeStyle = '#C86432';
+        pCtx.lineWidth = 2;
+        pCtx.beginPath();
+        pCtx.moveTo(220, senderY - 22);
+        pCtx.lineTo(W - 220, senderY - 22);
+        pCtx.stroke();
+
+        pCtx.fillStyle = '#9C7444';
+        pCtx.font = 'bold 21px "Josefin Sans", sans-serif';
+        pCtx.fillText(rawSender, W / 2, senderY + 6);
+
+        // Kleiner Poststempel rechts unten
+        pCtx.save();
+        pCtx.translate(W - 110, H - 72);
+        pCtx.rotate(-0.14);
+        pCtx.strokeStyle = '#C86432';
+        pCtx.lineWidth = 2.5;
+        pCtx.strokeRect(-54, -18, 108, 34);
+        pCtx.fillStyle = '#C86432';
+        pCtx.font = 'bold 13px Oswald, sans-serif';
+        pCtx.fillText('ATOM-LUFTPOST', 0, 4);
+        pCtx.restore();
+    }
+
+    function exportGreetingCardPNG() {
+        renderGreetingCard();
+        const link = document.createElement('a');
+        link.download = 'astra-nova-raketengruss.png';
+        link.href = postcardCanvas.toDataURL('image/png');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast('Grußkarte als „astra-nova-raketengruss.png“ gespeichert!');
+    }
+
+    initBuilderUI();
+</script>
 </body>
 </html>
