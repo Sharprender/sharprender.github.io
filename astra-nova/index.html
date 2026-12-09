@@ -1,13 +1,15 @@
 <!DOCTYPE html>
 <html lang="de" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>ASTRA NOVA – Institut für Interplanetare Expeditionen</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bungee+Inline&family=Josefin+Sans:wght@400;600;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee+Inline&family=Josefin+Sans:wght@400;600;700&family=Oswald:wght@500;700&display=swap"
+          rel="stylesheet"/>
 
     <script>
         // Konfiguration der 1930er–1950er Raygun-Gothic- & Vintage-Pulp-Farbpalette
@@ -90,37 +92,60 @@
             border: 2px solid var(--navy);
             transition: transform 0.12s ease, background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
         }
+
         .pulp-btn:active:not(:disabled) {
             transform: translate(2px, 2px);
         }
 
         /* Rakete und Schubstrahl bleiben starr entlang der Mittelachse x=0 unter Düse y=118 gekoppelt */
         @keyframes floatRocketBg {
-            0%, 100% { transform: translate(212px, 266px) rotate(45deg) translateY(0px); }
-            50% { transform: translate(212px, 266px) rotate(45deg) translateY(-10px); }
+            0%, 100% {
+                transform: translate(212px, 266px) rotate(45deg) translateY(0px);
+            }
+            50% {
+                transform: translate(212px, 266px) rotate(45deg) translateY(-10px);
+            }
         }
+
         @keyframes pulseExhaustGlow {
-            0%, 100% { opacity: 0.86; }
-            50% { opacity: 1; }
+            0%, 100% {
+                opacity: 0.86;
+            }
+            50% {
+                opacity: 1;
+            }
         }
+
         @keyframes floatAstronautBg {
-            0%, 100% { transform: translate(1365px, 475px) translateY(0px) rotate(0deg); }
-            50% { transform: translate(1365px, 475px) translateY(-11px) rotate(-1.2deg); }
+            0%, 100% {
+                transform: translate(1365px, 475px) translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translate(1365px, 475px) translateY(-11px) rotate(-1.2deg);
+            }
         }
+
         @keyframes pulseVacuumGlow {
-            0%, 100% { opacity: 0.72; }
-            50% { opacity: 1; }
+            0%, 100% {
+                opacity: 0.72;
+            }
+            50% {
+                opacity: 1;
+            }
         }
 
         .rocket-bg-unit {
             animation: floatRocketBg 6.5s ease-in-out infinite;
         }
+
         .exhaust-bg-plume {
             animation: pulseExhaustGlow 0.9s ease-in-out infinite;
         }
+
         .astronaut-bg-unit {
             animation: floatAstronautBg 7.5s ease-in-out infinite;
         }
+
         .vacuum-tube-glow {
             animation: pulseVacuumGlow 1.8s ease-in-out infinite;
         }
@@ -137,207 +162,238 @@
     <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 w-full h-full">
         <defs>
             <radialGradient id="spaceVignette" cx="50%" cy="50%" r="72%">
-                <stop offset="0%" stop-color="#17323A" stop-opacity="0.34" />
-                <stop offset="100%" stop-color="#0B191E" stop-opacity="0.88" />
+                <stop offset="0%" stop-color="#17323A" stop-opacity="0.34"/>
+                <stop offset="100%" stop-color="#0B191E" stop-opacity="0.88"/>
             </radialGradient>
             <linearGradient id="hullMetal" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#C8BEAD" />
-                <stop offset="45%" stop-color="#F6F0E4" />
-                <stop offset="100%" stop-color="#A69B88" />
+                <stop offset="0%" stop-color="#C8BEAD"/>
+                <stop offset="45%" stop-color="#F6F0E4"/>
+                <stop offset="100%" stop-color="#A69B88"/>
             </linearGradient>
             <linearGradient id="copperGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#96421A" />
-                <stop offset="50%" stop-color="#DC7742" />
-                <stop offset="100%" stop-color="#853713" />
+                <stop offset="0%" stop-color="#96421A"/>
+                <stop offset="50%" stop-color="#DC7742"/>
+                <stop offset="100%" stop-color="#853713"/>
             </linearGradient>
             <linearGradient id="exhaustBeam" x1="0%" y1="118" x2="0%" y2="335" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#FFF7E6" stop-opacity="0.98" />
-                <stop offset="42%" stop-color="#E68A4C" stop-opacity="0.85" />
-                <stop offset="100%" stop-color="#EDE4D3" stop-opacity="0" />
+                <stop offset="0%" stop-color="#FFF7E6" stop-opacity="0.98"/>
+                <stop offset="42%" stop-color="#E68A4C" stop-opacity="0.85"/>
+                <stop offset="100%" stop-color="#EDE4D3" stop-opacity="0"/>
             </linearGradient>
             <linearGradient id="suitContour" x1="0%" y1="0%" x2="100%" y2="20%">
-                <stop offset="0%" stop-color="#D6C8B0" />
-                <stop offset="45%" stop-color="#EDE4D3" />
-                <stop offset="80%" stop-color="#F6F0E4" />
-                <stop offset="100%" stop-color="#CFC0A6" />
+                <stop offset="0%" stop-color="#D6C8B0"/>
+                <stop offset="45%" stop-color="#EDE4D3"/>
+                <stop offset="80%" stop-color="#F6F0E4"/>
+                <stop offset="100%" stop-color="#CFC0A6"/>
             </linearGradient>
             <linearGradient id="hairRollGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#F2C879" />
-                <stop offset="55%" stop-color="#DDA254" />
-                <stop offset="100%" stop-color="#B97336" />
+                <stop offset="0%" stop-color="#F2C879"/>
+                <stop offset="55%" stop-color="#DDA254"/>
+                <stop offset="100%" stop-color="#B97336"/>
             </linearGradient>
             <radialGradient id="glassHelmet" cx="35%" cy="30%" r="65%">
-                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.48" />
-                <stop offset="60%" stop-color="#EDE4D3" stop-opacity="0.15" />
-                <stop offset="100%" stop-color="#9C7444" stop-opacity="0.34" />
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.48"/>
+                <stop offset="60%" stop-color="#EDE4D3" stop-opacity="0.15"/>
+                <stop offset="100%" stop-color="#9C7444" stop-opacity="0.34"/>
             </radialGradient>
             <radialGradient id="moonGrad" cx="35%" cy="32%" r="68%">
-                <stop offset="0%" stop-color="#EFE6D5" />
-                <stop offset="65%" stop-color="#DFD2BC" />
-                <stop offset="100%" stop-color="#B5A488" />
+                <stop offset="0%" stop-color="#EFE6D5"/>
+                <stop offset="65%" stop-color="#DFD2BC"/>
+                <stop offset="100%" stop-color="#B5A488"/>
             </radialGradient>
         </defs>
 
-        <rect width="1600" height="900" fill="url(#spaceVignette)" />
+        <rect width="1600" height="900" fill="url(#spaceVignette)"/>
 
         <!-- Vierstrahlige Funkelsterne -->
         <g fill="#EDE4D3" opacity="0.85">
-            <path d="M120,130 L124,142 L136,146 L124,150 L120,162 L116,150 L104,146 L116,142 Z" />
-            <path d="M365,110 L368,119 L377,122 L368,125 L365,134 L362,125 L353,122 L362,119 Z" fill="#C86432" />
-            <path d="M1485,118 L1489,131 L1502,135 L1489,139 L1485,152 L1481,139 L1468,135 L1481,131 Z" />
-            <path d="M1255,785 L1258,795 L1268,798 L1258,801 L1255,811 L1252,801 L1242,798 L1252,795 Z" fill="#9C7444" />
+            <path d="M120,130 L124,142 L136,146 L124,150 L120,162 L116,150 L104,146 L116,142 Z"/>
+            <path d="M365,110 L368,119 L377,122 L368,125 L365,134 L362,125 L353,122 L362,119 Z" fill="#C86432"/>
+            <path d="M1485,118 L1489,131 L1502,135 L1489,139 L1485,152 L1481,139 L1468,135 L1481,131 Z"/>
+            <path d="M1255,785 L1258,795 L1268,798 L1258,801 L1255,811 L1252,801 L1242,798 L1252,795 Z" fill="#9C7444"/>
         </g>
 
         <!-- LINKER RAND: Ringplanet -->
         <g transform="translate(132, 655)">
-            <ellipse rx="54" ry="12" fill="none" stroke="#9C7444" stroke-width="2" transform="rotate(-18)" opacity="0.7" />
-            <circle r="24" fill="#C86432" stroke="#17323A" stroke-width="2.5" />
-            <path d="M-18,-8 A22,22 0 0,1 14,-15" fill="none" stroke="#EDE4D3" stroke-width="2.5" opacity="0.55" />
-            <path d="M-50,6 A54,12 -18 0,0 50,-6" fill="none" stroke="#EDE4D3" stroke-width="3.2" opacity="0.9" />
+            <ellipse rx="54" ry="12" fill="none" stroke="#9C7444" stroke-width="2" transform="rotate(-18)"
+                     opacity="0.7"/>
+            <circle r="24" fill="#C86432" stroke="#17323A" stroke-width="2.5"/>
+            <path d="M-18,-8 A22,22 0 0,1 14,-15" fill="none" stroke="#EDE4D3" stroke-width="2.5" opacity="0.55"/>
+            <path d="M-50,6 A54,12 -18 0,0 50,-6" fill="none" stroke="#EDE4D3" stroke-width="3.2" opacity="0.9"/>
         </g>
 
         <!-- LINKER RAND: Stromlinienförmige Art-Deco-Rakete mit starr zentriertem Schubstrahl -->
         <g class="rocket-bg-unit">
             <g class="exhaust-bg-plume">
-                <polygon points="-17,118 17,118 48,330 -48,330" fill="url(#exhaustBeam)" />
-                <polygon points="-10,118 10,118 24,235 -24,235" fill="#FFF8EB" opacity="0.82" />
-                <circle cx="-18" cy="248" r="24" fill="#EDE4D3" opacity="0.34" />
-                <circle cx="17" cy="274" r="29" fill="#EDE4D3" opacity="0.28" />
-                <circle cx="0" cy="316" r="36" fill="#EDE4D3" opacity="0.2" />
+                <polygon points="-17,118 17,118 48,330 -48,330" fill="url(#exhaustBeam)"/>
+                <polygon points="-10,118 10,118 24,235 -24,235" fill="#FFF8EB" opacity="0.82"/>
+                <circle cx="-18" cy="248" r="24" fill="#EDE4D3" opacity="0.34"/>
+                <circle cx="17" cy="274" r="29" fill="#EDE4D3" opacity="0.28"/>
+                <circle cx="0" cy="316" r="36" fill="#EDE4D3" opacity="0.2"/>
             </g>
 
-            <path d="M-26,42 L-68,116 L-22,102 Z" fill="url(#copperGrad)" stroke="#17323A" stroke-width="2.6" />
-            <path d="M26,42 L68,116 L22,102 Z" fill="url(#copperGrad)" stroke="#17323A" stroke-width="2.6" />
+            <path d="M-26,42 L-68,116 L-22,102 Z" fill="url(#copperGrad)" stroke="#17323A" stroke-width="2.6"/>
+            <path d="M26,42 L68,116 L22,102 Z" fill="url(#copperGrad)" stroke="#17323A" stroke-width="2.6"/>
 
-            <rect x="-20" y="94" width="40" height="24" rx="4" fill="#9C7444" stroke="#17323A" stroke-width="2.5" />
-            <line x1="-20" y1="102" x2="20" y2="102" stroke="#17323A" stroke-width="2" />
-            <line x1="-20" y1="110" x2="20" y2="110" stroke="#17323A" stroke-width="2" />
+            <rect x="-20" y="94" width="40" height="24" rx="4" fill="#9C7444" stroke="#17323A" stroke-width="2.5"/>
+            <line x1="-20" y1="102" x2="20" y2="102" stroke="#17323A" stroke-width="2"/>
+            <line x1="-20" y1="110" x2="20" y2="110" stroke="#17323A" stroke-width="2"/>
 
-            <path d="M-28,94 C-34,28 -28,-46 0,-96 C28,-46 34,28 28,94 Z" fill="url(#hullMetal)" stroke="#17323A" stroke-width="2.8" />
+            <path d="M-28,94 C-34,28 -28,-46 0,-96 C28,-46 34,28 28,94 Z" fill="url(#hullMetal)" stroke="#17323A"
+                  stroke-width="2.8"/>
             <g fill="#17323A" opacity="0.6">
-                <circle cx="-22" cy="-36" r="1.5" /><circle cx="-23" cy="-18" r="1.5" /><circle cx="-23" cy="0" r="1.5" />
-                <circle cx="-22" cy="18" r="1.5" /><circle cx="-21" cy="36" r="1.5" /><circle cx="-20" cy="54" r="1.5" /><circle cx="-19" cy="72" r="1.5" />
-                <circle cx="22" cy="-36" r="1.5" /><circle cx="23" cy="-18" r="1.5" /><circle cx="23" cy="0" r="1.5" />
-                <circle cx="22" cy="18" r="1.5" /><circle cx="21" cy="36" r="1.5" /><circle cx="20" cy="54" r="1.5" /><circle cx="19" cy="72" r="1.5" />
+                <circle cx="-22" cy="-36" r="1.5"/>
+                <circle cx="-23" cy="-18" r="1.5"/>
+                <circle cx="-23" cy="0" r="1.5"/>
+                <circle cx="-22" cy="18" r="1.5"/>
+                <circle cx="-21" cy="36" r="1.5"/>
+                <circle cx="-20" cy="54" r="1.5"/>
+                <circle cx="-19" cy="72" r="1.5"/>
+                <circle cx="22" cy="-36" r="1.5"/>
+                <circle cx="23" cy="-18" r="1.5"/>
+                <circle cx="23" cy="0" r="1.5"/>
+                <circle cx="22" cy="18" r="1.5"/>
+                <circle cx="21" cy="36" r="1.5"/>
+                <circle cx="20" cy="54" r="1.5"/>
+                <circle cx="19" cy="72" r="1.5"/>
             </g>
 
-            <path d="M-19,-52 C-12,-72 -5,-85 0,-96 C5,-85 12,-72 19,-52 Z" fill="url(#copperGrad)" stroke="#17323A" stroke-width="2.5" />
-            <line x1="0" y1="-96" x2="0" y2="-128" stroke="#EDE4D3" stroke-width="3" />
-            <circle cx="0" cy="-131" r="4.5" fill="#C86432" stroke="#17323A" stroke-width="1.5" />
+            <path d="M-19,-52 C-12,-72 -5,-85 0,-96 C5,-85 12,-72 19,-52 Z" fill="url(#copperGrad)" stroke="#17323A"
+                  stroke-width="2.5"/>
+            <line x1="0" y1="-96" x2="0" y2="-128" stroke="#EDE4D3" stroke-width="3"/>
+            <circle cx="0" cy="-131" r="4.5" fill="#C86432" stroke="#17323A" stroke-width="1.5"/>
 
-            <ellipse cx="0" cy="-12" rx="12" ry="17" fill="#17323A" stroke="#C86432" stroke-width="4" />
-            <ellipse cx="-3" cy="-16" rx="4" ry="7" fill="#EDE4D3" opacity="0.5" />
+            <ellipse cx="0" cy="-12" rx="12" ry="17" fill="#17323A" stroke="#C86432" stroke-width="4"/>
+            <ellipse cx="-3" cy="-16" rx="4" ry="7" fill="#EDE4D3" opacity="0.5"/>
 
-            <path d="M0,40 L0,118" stroke="#17323A" stroke-width="4.8" stroke-linecap="round" />
-            <path d="M0,42 L0,116" stroke="#C86432" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M0,40 L0,118" stroke="#17323A" stroke-width="4.8" stroke-linecap="round"/>
+            <path d="M0,42 L0,116" stroke="#C86432" stroke-width="2.2" stroke-linecap="round"/>
         </g>
 
         <!-- RECHTER RAND: Kratermond & Atom-Orbit -->
         <g transform="translate(1485, 740)">
-            <circle r="48" fill="url(#moonGrad)" stroke="#17323A" stroke-width="2.6" />
-            <circle cx="-15" cy="-12" r="10" fill="#B5A488" stroke="#9A886D" stroke-width="1.2" />
-            <circle cx="17" cy="13" r="13" fill="#B5A488" stroke="#9A886D" stroke-width="1.2" />
-            <circle cx="10" cy="-20" r="6" fill="#B5A488" />
-            <circle cx="-13" cy="19" r="6.5" fill="#B5A488" />
-            <circle cx="2" cy="2" r="4.5" fill="#C4B49A" />
+            <circle r="48" fill="url(#moonGrad)" stroke="#17323A" stroke-width="2.6"/>
+            <circle cx="-15" cy="-12" r="10" fill="#B5A488" stroke="#9A886D" stroke-width="1.2"/>
+            <circle cx="17" cy="13" r="13" fill="#B5A488" stroke="#9A886D" stroke-width="1.2"/>
+            <circle cx="10" cy="-20" r="6" fill="#B5A488"/>
+            <circle cx="-13" cy="19" r="6.5" fill="#B5A488"/>
+            <circle cx="2" cy="2" r="4.5" fill="#C4B49A"/>
         </g>
 
         <g transform="translate(1498, 205)" opacity="0.62">
-            <ellipse rx="58" ry="18" fill="none" stroke="#EDE4D3" stroke-width="1.8" transform="rotate(30)" />
-            <ellipse rx="58" ry="18" fill="none" stroke="#EDE4D3" stroke-width="1.8" transform="rotate(-30)" />
-            <ellipse rx="58" ry="18" fill="none" stroke="#EDE4D3" stroke-width="1.8" transform="rotate(90)" />
-            <circle r="6.5" fill="#C86432" />
-            <circle cx="48" cy="12" r="3" fill="#EDE4D3" />
-            <circle cx="-42" cy="-22" r="2.8" fill="#9C7444" />
+            <ellipse rx="58" ry="18" fill="none" stroke="#EDE4D3" stroke-width="1.8" transform="rotate(30)"/>
+            <ellipse rx="58" ry="18" fill="none" stroke="#EDE4D3" stroke-width="1.8" transform="rotate(-30)"/>
+            <ellipse rx="58" ry="18" fill="none" stroke="#EDE4D3" stroke-width="1.8" transform="rotate(90)"/>
+            <circle r="6.5" fill="#C86432"/>
+            <circle cx="48" cy="12" r="3" fill="#EDE4D3"/>
+            <circle cx="-42" cy="-22" r="2.8" fill="#9C7444"/>
         </g>
 
         <!-- RECHTER RAND: Detailreiche 1950er Pin-up-Astronautin -->
         <g class="astronaut-bg-unit">
-            <path d="M-24,42 C-48,82 -74,122 -98,162 L-77,173 C-52,134 -26,95 -2,58 Z" fill="url(#suitContour)" stroke="#17323A" stroke-width="2.4" stroke-linejoin="round" />
-            <path d="M-14,50 C-39,88 -64,128 -87,167" fill="none" stroke="#9C7444" stroke-width="1.2" opacity="0.65" />
-            <path d="M-58,104 Q-49,109 -44,103" fill="none" stroke="#9C7444" stroke-width="1.3" />
-            <path d="M-86,146 Q-77,151 -71,145" fill="none" stroke="#9C7444" stroke-width="1.3" />
-            <path d="M-98,162 L-121,192 L-97,204 L-77,173 Z" fill="#C86432" stroke="#17323A" stroke-width="2.4" stroke-linejoin="round" />
+            <path d="M-24,42 C-48,82 -74,122 -98,162 L-77,173 C-52,134 -26,95 -2,58 Z" fill="url(#suitContour)"
+                  stroke="#17323A" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M-14,50 C-39,88 -64,128 -87,167" fill="none" stroke="#9C7444" stroke-width="1.2" opacity="0.65"/>
+            <path d="M-58,104 Q-49,109 -44,103" fill="none" stroke="#9C7444" stroke-width="1.3"/>
+            <path d="M-86,146 Q-77,151 -71,145" fill="none" stroke="#9C7444" stroke-width="1.3"/>
+            <path d="M-98,162 L-121,192 L-97,204 L-77,173 Z" fill="#C86432" stroke="#17323A" stroke-width="2.4"
+                  stroke-linejoin="round"/>
             <g transform="translate(-110, 199) rotate(-32)">
-                <ellipse cx="0" cy="0" rx="15" ry="6.5" fill="#DFD2BC" stroke="#17323A" stroke-width="1.9" />
-                <line x1="-2" y1="-6" x2="-2" y2="6" stroke="#9C7444" stroke-width="1.2" />
-                <circle cx="-8" cy="-1.5" r="0.9" fill="#17323A" /><circle cx="-6" cy="2" r="0.9" fill="#17323A" />
-                <circle cx="4" cy="-2" r="0.9" fill="#17323A" /><circle cx="7" cy="1.5" r="0.9" fill="#17323A" />
+                <ellipse cx="0" cy="0" rx="15" ry="6.5" fill="#DFD2BC" stroke="#17323A" stroke-width="1.9"/>
+                <line x1="-2" y1="-6" x2="-2" y2="6" stroke="#9C7444" stroke-width="1.2"/>
+                <circle cx="-8" cy="-1.5" r="0.9" fill="#17323A"/>
+                <circle cx="-6" cy="2" r="0.9" fill="#17323A"/>
+                <circle cx="4" cy="-2" r="0.9" fill="#17323A"/>
+                <circle cx="7" cy="1.5" r="0.9" fill="#17323A"/>
             </g>
 
-            <path d="M6,50 C-4,76 -14,102 -24,126 L2,134 C13,108 23,82 30,56 Z" fill="url(#suitContour)" stroke="#17323A" stroke-width="2.4" stroke-linejoin="round" />
-            <path d="M18,54 C9,80 -1,105 -11,130" fill="none" stroke="#9C7444" stroke-width="1.2" opacity="0.65" />
-            <path d="M-12,92 Q-2,98 6,91" fill="none" stroke="#9C7444" stroke-width="1.4" />
-            <path d="M-24,126 L-37,157 L-10,163 L2,134 Z" fill="#C86432" stroke="#17323A" stroke-width="2.4" stroke-linejoin="round" />
+            <path d="M6,50 C-4,76 -14,102 -24,126 L2,134 C13,108 23,82 30,56 Z" fill="url(#suitContour)"
+                  stroke="#17323A" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M18,54 C9,80 -1,105 -11,130" fill="none" stroke="#9C7444" stroke-width="1.2" opacity="0.65"/>
+            <path d="M-12,92 Q-2,98 6,91" fill="none" stroke="#9C7444" stroke-width="1.4"/>
+            <path d="M-24,126 L-37,157 L-10,163 L2,134 Z" fill="#C86432" stroke="#17323A" stroke-width="2.4"
+                  stroke-linejoin="round"/>
             <g transform="translate(-24, 161) rotate(-14)">
-                <ellipse cx="0" cy="0" rx="15" ry="6.5" fill="#EDE4D3" stroke="#17323A" stroke-width="1.9" />
-                <line x1="-2" y1="-6" x2="-2" y2="6" stroke="#9C7444" stroke-width="1.2" />
-                <circle cx="-8" cy="-1" r="0.9" fill="#17323A" /><circle cx="-5" cy="2" r="0.9" fill="#17323A" />
-                <circle cx="4" cy="-2" r="0.9" fill="#17323A" /><circle cx="8" cy="1.5" r="0.9" fill="#17323A" />
+                <ellipse cx="0" cy="0" rx="15" ry="6.5" fill="#EDE4D3" stroke="#17323A" stroke-width="1.9"/>
+                <line x1="-2" y1="-6" x2="-2" y2="6" stroke="#9C7444" stroke-width="1.2"/>
+                <circle cx="-8" cy="-1" r="0.9" fill="#17323A"/>
+                <circle cx="-5" cy="2" r="0.9" fill="#17323A"/>
+                <circle cx="4" cy="-2" r="0.9" fill="#17323A"/>
+                <circle cx="8" cy="1.5" r="0.9" fill="#17323A"/>
             </g>
 
-            <path d="M-27,-39 C-35,-16 -31,1 -26,15 C-32,28 -30,41 -24,49 L23,55 C30,43 31,28 26,15 C31,0 30,-18 24,-39 Z" fill="url(#suitContour)" stroke="#17323A" stroke-width="2.5" stroke-linejoin="round" />
-            <path d="M-2,-38 C-4,-18 -4,0 -2,14" fill="none" stroke="#9C7444" stroke-width="1.4" opacity="0.75" />
+            <path d="M-27,-39 C-35,-16 -31,1 -26,15 C-32,28 -30,41 -24,49 L23,55 C30,43 31,28 26,15 C31,0 30,-18 24,-39 Z"
+                  fill="url(#suitContour)" stroke="#17323A" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M-2,-38 C-4,-18 -4,0 -2,14" fill="none" stroke="#9C7444" stroke-width="1.4" opacity="0.75"/>
 
             <g transform="translate(-17, -23) rotate(-12)">
-                <ellipse rx="7.5" ry="2.8" fill="none" stroke="#C86432" stroke-width="1.3" transform="rotate(30)" />
-                <ellipse rx="7.5" ry="2.8" fill="none" stroke="#C86432" stroke-width="1.3" transform="rotate(-30)" />
-                <ellipse rx="7.5" ry="2.8" fill="none" stroke="#C86432" stroke-width="1.3" transform="rotate(90)" />
-                <circle r="2" fill="#C86432" />
+                <ellipse rx="7.5" ry="2.8" fill="none" stroke="#C86432" stroke-width="1.3" transform="rotate(30)"/>
+                <ellipse rx="7.5" ry="2.8" fill="none" stroke="#C86432" stroke-width="1.3" transform="rotate(-30)"/>
+                <ellipse rx="7.5" ry="2.8" fill="none" stroke="#C86432" stroke-width="1.3" transform="rotate(90)"/>
+                <circle r="2" fill="#C86432"/>
             </g>
 
-            <path d="M-28,13 Q-1,18 27,13 L26,24 Q-1,29 -27,24 Z" fill="#9C7444" stroke="#17323A" stroke-width="2.2" />
-            <rect x="-5" y="14" width="13" height="12" rx="2.5" fill="#F6F0E4" stroke="#17323A" stroke-width="1.8" />
+            <path d="M-28,13 Q-1,18 27,13 L26,24 Q-1,29 -27,24 Z" fill="#9C7444" stroke="#17323A" stroke-width="2.2"/>
+            <rect x="-5" y="14" width="13" height="12" rx="2.5" fill="#F6F0E4" stroke="#17323A" stroke-width="1.8"/>
 
             <g transform="translate(-33, 21) rotate(-28)">
-                <path d="M-6,-8 L6,-8 L4,9 L-5,9 Z" fill="#7D562E" stroke="#17323A" stroke-width="1.8" />
-                <path d="M-4,2 L4,2 L7,15 L-2,16 Z" fill="#6E331A" stroke="#17323A" stroke-width="1.8" />
-                <rect x="-25" y="-7" width="28" height="11" rx="4" fill="#C86432" stroke="#17323A" stroke-width="2" />
-                <line x1="-25" y1="-1.5" x2="-39" y2="-1.5" stroke="#EDE4D3" stroke-width="3.2" />
-                <circle cx="-41" cy="-1.5" r="2.8" fill="#C86432" stroke="#17323A" stroke-width="1.2" />
+                <path d="M-6,-8 L6,-8 L4,9 L-5,9 Z" fill="#7D562E" stroke="#17323A" stroke-width="1.8"/>
+                <path d="M-4,2 L4,2 L7,15 L-2,16 Z" fill="#6E331A" stroke="#17323A" stroke-width="1.8"/>
+                <rect x="-25" y="-7" width="28" height="11" rx="4" fill="#C86432" stroke="#17323A" stroke-width="2"/>
+                <line x1="-25" y1="-1.5" x2="-39" y2="-1.5" stroke="#EDE4D3" stroke-width="3.2"/>
+                <circle cx="-41" cy="-1.5" r="2.8" fill="#C86432" stroke="#17323A" stroke-width="1.2"/>
             </g>
 
-            <path d="M-26,-31 L-67,-70 L-54,-82 L-15,-40 Z" fill="url(#suitContour)" stroke="#17323A" stroke-width="2.4" stroke-linejoin="round" />
+            <path d="M-26,-31 L-67,-70 L-54,-82 L-15,-40 Z" fill="url(#suitContour)" stroke="#17323A" stroke-width="2.4"
+                  stroke-linejoin="round"/>
             <g transform="translate(-63, -78) rotate(-42)">
-                <ellipse cx="0" cy="-7" rx="7.5" ry="6.5" fill="#EDE4D3" stroke="#17323A" stroke-width="1.8" />
-                <line x1="-7" y1="-7" x2="-12" y2="-12" stroke="#EDE4D3" stroke-width="2.6" stroke-linecap="round" />
-                <line x1="-4" y1="-12" x2="-6" y2="-20" stroke="#EDE4D3" stroke-width="2.5" stroke-linecap="round" />
-                <line x1="0" y1="-13" x2="0" y2="-22" stroke="#EDE4D3" stroke-width="2.5" stroke-linecap="round" />
-                <line x1="4" y1="-12" x2="6" y2="-20" stroke="#EDE4D3" stroke-width="2.5" stroke-linecap="round" />
+                <ellipse cx="0" cy="-7" rx="7.5" ry="6.5" fill="#EDE4D3" stroke="#17323A" stroke-width="1.8"/>
+                <line x1="-7" y1="-7" x2="-12" y2="-12" stroke="#EDE4D3" stroke-width="2.6" stroke-linecap="round"/>
+                <line x1="-4" y1="-12" x2="-6" y2="-20" stroke="#EDE4D3" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="0" y1="-13" x2="0" y2="-22" stroke="#EDE4D3" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="4" y1="-12" x2="6" y2="-20" stroke="#EDE4D3" stroke-width="2.5" stroke-linecap="round"/>
             </g>
 
-            <path d="M23,-31 L53,35 L39,41 L11,-22 Z" fill="url(#suitContour)" stroke="#17323A" stroke-width="2.4" stroke-linejoin="round" />
+            <path d="M23,-31 L53,35 L39,41 L11,-22 Z" fill="url(#suitContour)" stroke="#17323A" stroke-width="2.4"
+                  stroke-linejoin="round"/>
             <g transform="translate(45, 31) rotate(-23)">
-                <rect x="-8" y="-5" width="16" height="3" rx="1.5" fill="#C7954B" stroke="#17323A" stroke-width="1.3" />
-                <rect x="-8" y="-1" width="16" height="3" rx="1.5" fill="#DDA95B" stroke="#17323A" stroke-width="1.3" />
-                <rect x="-8" y="3" width="16" height="3" rx="1.5" fill="#C7954B" stroke="#17323A" stroke-width="1.3" />
+                <rect x="-8" y="-5" width="16" height="3" rx="1.5" fill="#C7954B" stroke="#17323A" stroke-width="1.3"/>
+                <rect x="-8" y="-1" width="16" height="3" rx="1.5" fill="#DDA95B" stroke="#17323A" stroke-width="1.3"/>
+                <rect x="-8" y="3" width="16" height="3" rx="1.5" fill="#C7954B" stroke="#17323A" stroke-width="1.3"/>
             </g>
             <g transform="translate(49, 45) rotate(156)">
-                <ellipse cx="0" cy="-5" rx="7" ry="6" fill="#EDE4D3" stroke="#17323A" stroke-width="1.8" />
-                <line x1="-6" y1="-6" x2="-10" y2="-11" stroke="#EDE4D3" stroke-width="2.3" stroke-linecap="round" />
-                <line x1="-3" y1="-10" x2="-4" y2="-18" stroke="#EDE4D3" stroke-width="2.3" stroke-linecap="round" />
-                <line x1="1" y1="-11" x2="1" y2="-19" stroke="#EDE4D3" stroke-width="2.3" stroke-linecap="round" />
+                <ellipse cx="0" cy="-5" rx="7" ry="6" fill="#EDE4D3" stroke="#17323A" stroke-width="1.8"/>
+                <line x1="-6" y1="-6" x2="-10" y2="-11" stroke="#EDE4D3" stroke-width="2.3" stroke-linecap="round"/>
+                <line x1="-3" y1="-10" x2="-4" y2="-18" stroke="#EDE4D3" stroke-width="2.3" stroke-linecap="round"/>
+                <line x1="1" y1="-11" x2="1" y2="-19" stroke="#EDE4D3" stroke-width="2.3" stroke-linecap="round"/>
             </g>
 
-            <path d="M-8,-54 L-7,-41 L7,-41 L6,-54 Z" fill="#F4C7A1" stroke="#17323A" stroke-width="1.8" />
-            <path d="M-14,-95 C-23,-91 -26,-82 -24,-75 L-29,-71 L-24,-68 C-25,-64 -23,-61 -25,-59 C-22,-55 -16,-53 -8,-54 C6,-54 18,-64 18,-78 C18,-91 4,-99 -14,-95 Z" fill="#F4C7A1" stroke="#17323A" stroke-width="2.1" stroke-linejoin="round" />
-            <ellipse cx="-17" cy="-79" rx="2.6" ry="1.9" fill="#17323A" />
-            <path d="M-25,-63 C-22,-64 -19,-63 -18,-62 C-20,-60 -23,-60 -25,-63 Z" fill="#C86432" stroke="#17323A" stroke-width="0.9" />
+            <path d="M-8,-54 L-7,-41 L7,-41 L6,-54 Z" fill="#F4C7A1" stroke="#17323A" stroke-width="1.8"/>
+            <path d="M-14,-95 C-23,-91 -26,-82 -24,-75 L-29,-71 L-24,-68 C-25,-64 -23,-61 -25,-59 C-22,-55 -16,-53 -8,-54 C6,-54 18,-64 18,-78 C18,-91 4,-99 -14,-95 Z"
+                  fill="#F4C7A1" stroke="#17323A" stroke-width="2.1" stroke-linejoin="round"/>
+            <ellipse cx="-17" cy="-79" rx="2.6" ry="1.9" fill="#17323A"/>
+            <path d="M-25,-63 C-22,-64 -19,-63 -18,-62 C-20,-60 -23,-60 -25,-63 Z" fill="#C86432" stroke="#17323A"
+                  stroke-width="0.9"/>
 
-            <path d="M-19,-92 C-12,-109 18,-108 25,-86 C29,-72 20,-54 7,-56 C1,-57 -3,-63 1,-69 C8,-74 4,-88 -19,-92 Z" fill="url(#hairRollGrad)" stroke="#17323A" stroke-width="2.1" />
-            <circle cx="15" cy="-64" r="8.5" fill="url(#hairRollGrad)" stroke="#17323A" stroke-width="1.8" />
+            <path d="M-19,-92 C-12,-109 18,-108 25,-86 C29,-72 20,-54 7,-56 C1,-57 -3,-63 1,-69 C8,-74 4,-88 -19,-92 Z"
+                  fill="url(#hairRollGrad)" stroke="#17323A" stroke-width="2.1"/>
+            <circle cx="15" cy="-64" r="8.5" fill="url(#hairRollGrad)" stroke="#17323A" stroke-width="1.8"/>
 
-            <rect x="-25" y="-46" width="46" height="11" rx="5.5" fill="url(#copperGrad)" stroke="#17323A" stroke-width="2.3" />
+            <rect x="-25" y="-46" width="46" height="11" rx="5.5" fill="url(#copperGrad)" stroke="#17323A"
+                  stroke-width="2.3"/>
 
-            <circle cx="-2" cy="-79" r="46" fill="url(#glassHelmet)" stroke="#EDE4D3" stroke-width="2.8" />
-            <path d="M-29,-106 A35,35 0 0,1 16,-112" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" opacity="0.82" />
+            <circle cx="-2" cy="-79" r="46" fill="url(#glassHelmet)" stroke="#EDE4D3" stroke-width="2.8"/>
+            <path d="M-29,-106 A35,35 0 0,1 16,-112" fill="none" stroke="#FFFFFF" stroke-width="3.4"
+                  stroke-linecap="round" opacity="0.82"/>
 
-            <circle cx="13" cy="-76" r="10.5" fill="url(#copperGrad)" stroke="#17323A" stroke-width="2.1" />
-            <path d="M13,-76 m-6,0 a6,6 0 1,0 12,0 a4.5,4.5 0 1,0 -9,0" fill="none" stroke="#EDE4D3" stroke-width="1.4" />
+            <circle cx="13" cy="-76" r="10.5" fill="url(#copperGrad)" stroke="#17323A" stroke-width="2.1"/>
+            <path d="M13,-76 m-6,0 a6,6 0 1,0 12,0 a4.5,4.5 0 1,0 -9,0" fill="none" stroke="#EDE4D3"
+                  stroke-width="1.4"/>
 
-            <line x1="-2" y1="-125" x2="-2" y2="-152" stroke="#EDE4D3" stroke-width="2.8" />
-            <rect x="-5.5" y="-161" width="7" height="10" rx="3.5" fill="#FFF3D1" fill-opacity="0.45" stroke="#EDE4D3" stroke-width="1.5" />
-            <circle cx="-2" cy="-156" r="2.8" fill="#C86432" class="vacuum-tube-glow" />
+            <line x1="-2" y1="-125" x2="-2" y2="-152" stroke="#EDE4D3" stroke-width="2.8"/>
+            <rect x="-5.5" y="-161" width="7" height="10" rx="3.5" fill="#FFF3D1" fill-opacity="0.45" stroke="#EDE4D3"
+                  stroke-width="1.5"/>
+            <circle cx="-2" cy="-156" r="2.8" fill="#C86432" class="vacuum-tube-glow"/>
         </g>
     </svg>
 </div>
@@ -350,9 +406,11 @@
         <a href="#top" class="flex items-center gap-3 shrink-0 group">
             <div class="w-11 h-11 rounded-full bg-navy border-2 border-copper flex items-center justify-center shadow-pulp-sm group-hover:scale-105 transition-transform">
                 <svg viewBox="0 0 40 40" class="w-7 h-7">
-                    <ellipse cx="20" cy="20" rx="15" ry="6" fill="none" stroke="#EDE4D3" stroke-width="1.8" transform="rotate(30 20 20)" />
-                    <ellipse cx="20" cy="20" rx="15" ry="6" fill="none" stroke="#EDE4D3" stroke-width="1.8" transform="rotate(-30 20 20)" />
-                    <circle cx="20" cy="20" r="4.5" fill="#C86432" />
+                    <ellipse cx="20" cy="20" rx="15" ry="6" fill="none" stroke="#EDE4D3" stroke-width="1.8"
+                             transform="rotate(30 20 20)"/>
+                    <ellipse cx="20" cy="20" rx="15" ry="6" fill="none" stroke="#EDE4D3" stroke-width="1.8"
+                             transform="rotate(-30 20 20)"/>
+                    <circle cx="20" cy="20" r="4.5" fill="#C86432"/>
                 </svg>
             </div>
             <div>
@@ -364,46 +422,60 @@
         </a>
 
         <!-- Desktop-Navigation -->
-        <nav aria-label="Hauptnavigation" class="hidden xl:flex items-center gap-1.5 font-heading uppercase tracking-wider text-xs font-bold text-navy">
-            <a href="#expeditionen" class="whitespace-nowrap px-2 py-1.5 rounded-lg border-2 border-transparent hover:border-navy hover:bg-ivoryLight hover:text-copper transition-all">
+        <nav aria-label="Hauptnavigation"
+             class="hidden xl:flex items-center gap-1.5 font-heading uppercase tracking-wider text-xs font-bold text-navy">
+            <a href="#expeditionen"
+               class="whitespace-nowrap px-2 py-1.5 rounded-lg border-2 border-transparent hover:border-navy hover:bg-ivoryLight hover:text-copper transition-all">
                 Expeditionen
             </a>
-            <a href="#flotte" class="whitespace-nowrap px-2 py-1.5 rounded-lg border-2 border-transparent hover:border-navy hover:bg-ivoryLight hover:text-copper transition-all">
+            <a href="#flotte"
+               class="whitespace-nowrap px-2 py-1.5 rounded-lg border-2 border-transparent hover:border-navy hover:bg-ivoryLight hover:text-copper transition-all">
                 Flotte &amp; Ausrüstung
             </a>
-            <a href="#crew" class="whitespace-nowrap px-2 py-1.5 rounded-lg border-2 border-transparent hover:border-navy hover:bg-ivoryLight hover:text-copper transition-all">
+            <a href="#crew"
+               class="whitespace-nowrap px-2 py-1.5 rounded-lg border-2 border-transparent hover:border-navy hover:bg-ivoryLight hover:text-copper transition-all">
                 Crew-Stimmen
             </a>
-            <a href="#bordkarte" class="whitespace-nowrap px-2 py-1.5 rounded-lg border-2 border-transparent hover:border-navy hover:bg-ivoryLight hover:text-copper transition-all">
+            <a href="#bordkarte"
+               class="whitespace-nowrap px-2 py-1.5 rounded-lg border-2 border-transparent hover:border-navy hover:bg-ivoryLight hover:text-copper transition-all">
                 Bordkarte
             </a>
-            <a href="#lizenzen" class="whitespace-nowrap px-2 py-1.5 rounded-lg border-2 border-transparent hover:border-navy hover:bg-ivoryLight hover:text-copper transition-all">
+            <a href="#lizenzen"
+               class="whitespace-nowrap px-2 py-1.5 rounded-lg border-2 border-transparent hover:border-navy hover:bg-ivoryLight hover:text-copper transition-all">
                 Lizenzen
             </a>
-            <button type="button" onclick="toggleAudioMaster()" class="audio-toggle-btn pulp-btn whitespace-nowrap inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-ivoryLight text-navy hover:bg-ivoryDark transition-all shadow-pulp-sm" title="Retro-Synth-Musik & Soundeffekte umschalten">
+            <button type="button" onclick="toggleAudioMaster()"
+                    class="audio-toggle-btn pulp-btn whitespace-nowrap inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-ivoryLight text-navy hover:bg-ivoryDark transition-all shadow-pulp-sm"
+                    title="Retro-Synth-Musik & Soundeffekte umschalten">
                 <span class="audio-toggle-icon">🔇</span>
                 <span class="audio-toggle-label">Musik &amp; SFX</span>
             </button>
-            <button type="button" onclick="openGameModal()" class="pulp-btn whitespace-nowrap inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-navy text-ivory border-2 border-copper hover:bg-copper hover:text-ivoryLight transition-all shadow-pulp-sm">
+            <button type="button" onclick="openGameModal()"
+                    class="pulp-btn whitespace-nowrap inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-navy text-ivory border-2 border-copper hover:bg-copper hover:text-ivoryLight transition-all shadow-pulp-sm">
                 <span>🚀</span>
                 <span>Radar-Spiel</span>
             </button>
-            <button type="button" onclick="openBuilderModal()" class="pulp-btn whitespace-nowrap inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-bronze text-ivoryLight border-2 border-navy hover:bg-copper transition-all shadow-pulp-sm">
+            <button type="button" onclick="openBuilderModal()"
+                    class="pulp-btn whitespace-nowrap inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-bronze text-ivoryLight border-2 border-navy hover:bg-copper transition-all shadow-pulp-sm">
                 <span>🛠️</span>
                 <span>Raketen-Werft</span>
             </button>
-            <a href="#bordkarte" class="pulp-btn whitespace-nowrap inline-flex items-center px-3 py-1.5 rounded-lg bg-copper hover:bg-copperDark text-ivoryLight shadow-pulp-sm">
+            <a href="#bordkarte"
+               class="pulp-btn whitespace-nowrap inline-flex items-center px-3 py-1.5 rounded-lg bg-copper hover:bg-copperDark text-ivoryLight shadow-pulp-sm">
                 Ticket sichern
             </a>
         </nav>
 
         <!-- Mobile / Tablet Menü-Button -->
         <div class="flex items-center gap-2 shrink-0 xl:hidden">
-            <button type="button" onclick="toggleAudioMaster()" class="audio-toggle-btn pulp-btn px-2.5 py-2 rounded-lg bg-ivoryLight text-navy font-heading font-bold uppercase text-xs shadow-pulp-sm">
+            <button type="button" onclick="toggleAudioMaster()"
+                    class="audio-toggle-btn pulp-btn px-2.5 py-2 rounded-lg bg-ivoryLight text-navy font-heading font-bold uppercase text-xs shadow-pulp-sm">
                 <span class="audio-toggle-icon">🔇</span>
                 <span class="audio-toggle-label">Ton</span>
             </button>
-            <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobile-menu" class="pulp-btn px-3 py-2 rounded-lg bg-ivoryDark text-navy font-heading font-bold uppercase text-xs shadow-pulp-sm">
+            <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" aria-expanded="false"
+                    aria-controls="mobile-menu"
+                    class="pulp-btn px-3 py-2 rounded-lg bg-ivoryDark text-navy font-heading font-bold uppercase text-xs shadow-pulp-sm">
                 Menü ☰
             </button>
         </div>
@@ -411,18 +483,28 @@
 
     <!-- Mobile / Tablet Dropdown-Menü -->
     <div id="mobile-menu" class="hidden xl:hidden bg-ivory border-t-2 border-navy px-4 pt-3 pb-5 space-y-2 shadow-pulp">
-        <a href="#expeditionen" onclick="closeMobileMenu()" class="block font-heading uppercase tracking-wider text-sm font-bold text-navy py-2 px-3.5 rounded-lg hover:bg-ivoryLight hover:text-copper">Expeditionen</a>
-        <a href="#flotte" onclick="closeMobileMenu()" class="block font-heading uppercase tracking-wider text-sm font-bold text-navy py-2 px-3.5 rounded-lg hover:bg-ivoryLight hover:text-copper">Flotte &amp; Ausrüstung</a>
-        <a href="#crew" onclick="closeMobileMenu()" class="block font-heading uppercase tracking-wider text-sm font-bold text-navy py-2 px-3.5 rounded-lg hover:bg-ivoryLight hover:text-copper">Crew-Stimmen</a>
-        <a href="#bordkarte" onclick="closeMobileMenu()" class="block font-heading uppercase tracking-wider text-sm font-bold text-navy py-2 px-3.5 rounded-lg hover:bg-ivoryLight hover:text-copper">Bordkarte</a>
-        <a href="#lizenzen" onclick="closeMobileMenu()" class="block font-heading uppercase tracking-wider text-sm font-bold text-navy py-2 px-3.5 rounded-lg hover:bg-ivoryLight hover:text-copper">Lizenz- &amp; Royalty-Free-Nachweis</a>
-        <button type="button" onclick="closeMobileMenu(); openGameModal();" class="w-full text-left font-heading uppercase tracking-wider text-sm font-bold bg-navy text-ivory py-2.5 px-3.5 rounded-lg border-2 border-copper">
+        <a href="#expeditionen" onclick="closeMobileMenu()"
+           class="block font-heading uppercase tracking-wider text-sm font-bold text-navy py-2 px-3.5 rounded-lg hover:bg-ivoryLight hover:text-copper">Expeditionen</a>
+        <a href="#flotte" onclick="closeMobileMenu()"
+           class="block font-heading uppercase tracking-wider text-sm font-bold text-navy py-2 px-3.5 rounded-lg hover:bg-ivoryLight hover:text-copper">Flotte
+            &amp; Ausrüstung</a>
+        <a href="#crew" onclick="closeMobileMenu()"
+           class="block font-heading uppercase tracking-wider text-sm font-bold text-navy py-2 px-3.5 rounded-lg hover:bg-ivoryLight hover:text-copper">Crew-Stimmen</a>
+        <a href="#bordkarte" onclick="closeMobileMenu()"
+           class="block font-heading uppercase tracking-wider text-sm font-bold text-navy py-2 px-3.5 rounded-lg hover:bg-ivoryLight hover:text-copper">Bordkarte</a>
+        <a href="#lizenzen" onclick="closeMobileMenu()"
+           class="block font-heading uppercase tracking-wider text-sm font-bold text-navy py-2 px-3.5 rounded-lg hover:bg-ivoryLight hover:text-copper">Lizenz-
+            &amp; Royalty-Free-Nachweis</a>
+        <button type="button" onclick="closeMobileMenu(); openGameModal();"
+                class="w-full text-left font-heading uppercase tracking-wider text-sm font-bold bg-navy text-ivory py-2.5 px-3.5 rounded-lg border-2 border-copper">
             🚀 Radar-Spiel: Asteroiden-Ausweichmanöver
         </button>
-        <button type="button" onclick="closeMobileMenu(); openBuilderModal();" class="w-full text-left font-heading uppercase tracking-wider text-sm font-bold bg-bronze text-ivoryLight py-2.5 px-3.5 rounded-lg border-2 border-navy">
+        <button type="button" onclick="closeMobileMenu(); openBuilderModal();"
+                class="w-full text-left font-heading uppercase tracking-wider text-sm font-bold bg-bronze text-ivoryLight py-2.5 px-3.5 rounded-lg border-2 border-navy">
             🛠️ Raketen-Werft &amp; Grußkarten-Atelier
         </button>
-        <a href="#bordkarte" onclick="closeMobileMenu()" class="block text-center font-heading uppercase tracking-wider text-sm font-bold bg-copper text-ivoryLight py-2.5 px-3.5 rounded-lg border-2 border-navy">
+        <a href="#bordkarte" onclick="closeMobileMenu()"
+           class="block text-center font-heading uppercase tracking-wider text-sm font-bold bg-copper text-ivoryLight py-2.5 px-3.5 rounded-lg border-2 border-navy">
             Ticket sichern
         </a>
     </div>
@@ -457,16 +539,20 @@
                 </p>
 
                 <div class="flex flex-wrap gap-3.5 pt-2">
-                    <a href="#expeditionen" class="pulp-btn bg-copper hover:bg-copperDark text-ivoryLight font-heading uppercase tracking-wider font-bold text-sm sm:text-base px-5 py-3 rounded-xl shadow-pulp">
+                    <a href="#expeditionen"
+                       class="pulp-btn bg-copper hover:bg-copperDark text-ivoryLight font-heading uppercase tracking-wider font-bold text-sm sm:text-base px-5 py-3 rounded-xl shadow-pulp">
                         Expeditionen entdecken
                     </a>
-                    <button type="button" onclick="openGameModal()" class="pulp-btn bg-navy hover:bg-navyDeep text-ivory font-heading uppercase tracking-wider font-bold text-sm sm:text-base px-5 py-3 rounded-xl border-copper shadow-pulp-copper">
+                    <button type="button" onclick="openGameModal()"
+                            class="pulp-btn bg-navy hover:bg-navyDeep text-ivory font-heading uppercase tracking-wider font-bold text-sm sm:text-base px-5 py-3 rounded-xl border-copper shadow-pulp-copper">
                         🚀 Radar-Spiel starten
                     </button>
-                    <button type="button" onclick="openBuilderModal()" class="pulp-btn bg-bronze hover:bg-copper text-ivoryLight font-heading uppercase tracking-wider font-bold text-sm sm:text-base px-5 py-3 rounded-xl shadow-pulp">
+                    <button type="button" onclick="openBuilderModal()"
+                            class="pulp-btn bg-bronze hover:bg-copper text-ivoryLight font-heading uppercase tracking-wider font-bold text-sm sm:text-base px-5 py-3 rounded-xl shadow-pulp">
                         🛠️ Raketen-Werft
                     </button>
-                    <button type="button" onclick="toggleAudioMaster()" class="audio-toggle-btn pulp-btn bg-ivoryLight hover:bg-ivoryDark text-navy font-heading uppercase tracking-wider font-bold text-sm sm:text-base px-4 py-3 rounded-xl shadow-pulp-sm">
+                    <button type="button" onclick="toggleAudioMaster()"
+                            class="audio-toggle-btn pulp-btn bg-ivoryLight hover:bg-ivoryDark text-navy font-heading uppercase tracking-wider font-bold text-sm sm:text-base px-4 py-3 rounded-xl shadow-pulp-sm">
                         <span class="audio-toggle-icon">🔇</span>
                         <span class="audio-toggle-label">Musik &amp; SFX</span>
                     </button>
@@ -498,13 +584,16 @@
                 <h2 class="font-display text-2xl sm:text-3xl text-navy mt-1">INTERPLANETARE EXPEDITIONEN</h2>
             </div>
             <div class="flex flex-wrap gap-2 font-heading text-xs uppercase font-bold">
-                <button type="button" onclick="filterExpeditions('alle')" data-filter="alle" class="filter-btn pulp-btn bg-navy text-ivory px-3.5 py-2 rounded-lg">
+                <button type="button" onclick="filterExpeditions('alle')" data-filter="alle"
+                        class="filter-btn pulp-btn bg-navy text-ivory px-3.5 py-2 rounded-lg">
                     Alle Ziele
                 </button>
-                <button type="button" onclick="filterExpeditions('innen')" data-filter="innen" class="filter-btn pulp-btn bg-ivoryLight text-navy px-3.5 py-2 rounded-lg hover:bg-ivoryDark">
+                <button type="button" onclick="filterExpeditions('innen')" data-filter="innen"
+                        class="filter-btn pulp-btn bg-ivoryLight text-navy px-3.5 py-2 rounded-lg hover:bg-ivoryDark">
                     Innere Planeten
                 </button>
-                <button type="button" onclick="filterExpeditions('aussen')" data-filter="aussen" class="filter-btn pulp-btn bg-ivoryLight text-navy px-3.5 py-2 rounded-lg hover:bg-ivoryDark">
+                <button type="button" onclick="filterExpeditions('aussen')" data-filter="aussen"
+                        class="filter-btn pulp-btn bg-ivoryLight text-navy px-3.5 py-2 rounded-lg hover:bg-ivoryDark">
                     Äußere Welten
                 </button>
             </div>
@@ -527,7 +616,8 @@
                     <span class="text-[11px] font-heading uppercase bg-copper text-ivoryLight px-2.5 py-0.5 rounded border border-navy font-bold">Flaggschiff</span>
                 </div>
                 <p class="text-sm leading-relaxed text-navy/90">
-                    Vernieteter Silber-Creme-Rumpf mit Kupfer-Bugspitze, drei aerodynamischen Heckflossen und flüsterleisem Ionen-Ringtriebwerk.
+                    Vernieteter Silber-Creme-Rumpf mit Kupfer-Bugspitze, drei aerodynamischen Heckflossen und
+                    flüsterleisem Ionen-Ringtriebwerk.
                 </p>
             </div>
 
@@ -537,7 +627,8 @@
                     <span class="text-[11px] font-heading uppercase bg-navy text-ivory px-2.5 py-0.5 rounded font-bold">360° Rundumsicht</span>
                 </div>
                 <p class="text-sm leading-relaxed text-navy/90">
-                    Sphärische Glasglocke mit poliertem Kupfer-Halsring, Spiral-Ätherfunk-Hörmuscheln und Vakuumröhren-Antenne.
+                    Sphärische Glasglocke mit poliertem Kupfer-Halsring, Spiral-Ätherfunk-Hörmuscheln und
+                    Vakuumröhren-Antenne.
                 </p>
             </div>
 
@@ -547,7 +638,8 @@
                     <span class="text-[11px] font-heading uppercase bg-bronze text-ivoryLight px-2.5 py-0.5 rounded border border-navy font-bold">Maßanfertigung</span>
                 </div>
                 <p class="text-sm leading-relaxed text-navy/90">
-                    Elastisches Creme-Elfenbein-Gewebe mit Bronzegürtel, magnetischen Stiefelsohlen und Atom-Orbit-Schulterabzeichen.
+                    Elastisches Creme-Elfenbein-Gewebe mit Bronzegürtel, magnetischen Stiefelsohlen und
+                    Atom-Orbit-Schulterabzeichen.
                 </p>
             </div>
 
@@ -557,7 +649,8 @@
                     <span class="text-[11px] font-heading uppercase bg-copper text-ivoryLight px-2.5 py-0.5 rounded border border-navy font-bold">Standard-Holster</span>
                 </div>
                 <p class="text-sm leading-relaxed text-navy/90">
-                    Kompakter Raygun-Signalgeber mit Kühlrippenlauf, Bakelit-Griff und glühender Kupferspule für Notfall-Leuchtzeichen.
+                    Kompakter Raygun-Signalgeber mit Kühlrippenlauf, Bakelit-Griff und glühender Kupferspule für
+                    Notfall-Leuchtzeichen.
                 </p>
             </div>
         </div>
@@ -567,7 +660,8 @@
     <section id="crew" class="grid md:grid-cols-2 gap-6">
         <blockquote class="pulp-panel-navy rounded-2xl text-ivoryLight p-6 sm:p-7 space-y-3">
             <p class="italic text-lg leading-relaxed">
-                „Der Blick durch den Kristallhelm auf die Saturnringe bei einer Tasse Venus-Mokka ist schlicht unvergleichlich!“
+                „Der Blick durch den Kristallhelm auf die Saturnringe bei einer Tasse Venus-Mokka ist schlicht
+                unvergleichlich!“
             </p>
             <footer class="font-heading uppercase tracking-wider text-xs text-copper font-bold">
                 — Kapitänin Stella Vance, Erste Pilotin der Valkyrie IV
@@ -576,7 +670,8 @@
 
         <blockquote class="pulp-panel-navy rounded-2xl text-ivoryLight p-6 sm:p-7 space-y-3">
             <p class="italic text-lg leading-relaxed">
-                „Selbst im dichtesten Asteroidengürtel gleitet die Maschine dank unserer Radar-Navigation und Impuls-Spulen wie auf Seide.“
+                „Selbst im dichtesten Asteroidengürtel gleitet die Maschine dank unserer Radar-Navigation und
+                Impuls-Spulen wie auf Seide.“
             </p>
             <footer class="font-heading uppercase tracking-wider text-xs text-copper font-bold">
                 — Prof. Dr. Arthur Pendelton, Chef-Astrogator
@@ -591,33 +686,44 @@
                 <span class="font-heading text-xs uppercase tracking-[0.2em] text-copper font-bold">Passagier-Abfertigung</span>
                 <h2 class="font-display text-2xl sm:text-3xl text-navy">RETRO-BORDKARTE AUSSTELLEN</h2>
                 <p class="text-sm text-navy/85">
-                    Tragen Sie Ihren Namen und Ihr Wunschziel ein, um sofort Ihren gestempelten Raumfahrt-Passierschein zu erhalten.
+                    Tragen Sie Ihren Namen und Ihr Wunschziel ein, um sofort Ihren gestempelten Raumfahrt-Passierschein
+                    zu erhalten.
                 </p>
 
                 <form onsubmit="generateTicket(event)" class="space-y-4">
                     <div>
-                        <label for="passenger-name" class="block font-heading uppercase text-xs font-bold mb-1">Name des Passagiers</label>
-                        <input id="passenger-name" type="text" required maxlength="42" placeholder="z. B. Valentina Nova" class="w-full px-3.5 py-2.5 rounded-lg bg-ivoryLight border-2 border-navy font-body focus:outline-none focus:border-copper" />
+                        <label for="passenger-name" class="block font-heading uppercase text-xs font-bold mb-1">Name des
+                            Passagiers</label>
+                        <input id="passenger-name" type="text" required maxlength="42"
+                               placeholder="z. B. Valentina Nova"
+                               class="w-full px-3.5 py-2.5 rounded-lg bg-ivoryLight border-2 border-navy font-body focus:outline-none focus:border-copper"/>
                     </div>
                     <div>
                         <label for="passenger-dest" class="block font-heading uppercase text-xs font-bold mb-1">Expeditionsziel</label>
-                        <select id="passenger-dest" class="w-full px-3.5 py-2.5 rounded-lg bg-ivoryLight border-2 border-navy font-body focus:outline-none focus:border-copper">
+                        <select id="passenger-dest"
+                                class="w-full px-3.5 py-2.5 rounded-lg bg-ivoryLight border-2 border-navy font-body focus:outline-none focus:border-copper">
                             <option value="Venus-Wolkenstadt (3 Tage)">Venus-Wolkenstadt (3 Tage)</option>
-                            <option value="Mars-Kanäle & Kristall-Oase (7 Tage)">Mars-Kanäle &amp; Kristall-Oase (7 Tage)</option>
-                            <option value="Mond-Krater-Observatorium (Wochenende)">Mond-Krater-Observatorium (Wochenende)</option>
+                            <option value="Mars-Kanäle & Kristall-Oase (7 Tage)">Mars-Kanäle &amp; Kristall-Oase (7
+                                Tage)
+                            </option>
+                            <option value="Mond-Krater-Observatorium (Wochenende)">Mond-Krater-Observatorium
+                                (Wochenende)
+                            </option>
                             <option value="Saturn-Ring-Promenade (14 Tage)">Saturn-Ring-Promenade (14 Tage)</option>
                             <option value="Titan-Bernsteinmeer (18 Tage)">Titan-Bernsteinmeer (18 Tage)</option>
                             <option value="Merkur-Sonnenwarte (5 Tage)">Merkur-Sonnenwarte (5 Tage)</option>
                         </select>
                     </div>
-                    <button type="submit" class="w-full pulp-btn bg-copper hover:bg-copperDark text-ivoryLight font-heading font-bold uppercase tracking-wider py-3 rounded-xl shadow-pulp">
+                    <button type="submit"
+                            class="w-full pulp-btn bg-copper hover:bg-copperDark text-ivoryLight font-heading font-bold uppercase tracking-wider py-3 rounded-xl shadow-pulp">
                         Bordkarte stempeln
                     </button>
                 </form>
             </div>
 
             <div class="md:col-span-6">
-                <div id="ticket-preview" class="border-4 border-double border-navy rounded-2xl bg-ivoryLight p-6 relative shadow-pulp space-y-4">
+                <div id="ticket-preview"
+                     class="border-4 border-double border-navy rounded-2xl bg-ivoryLight p-6 relative shadow-pulp space-y-4">
                     <div class="flex justify-between items-center border-b-2 border-dashed border-navy pb-3">
                         <div>
                             <span class="font-display text-xl text-navy block">ASTRA NOVA</span>
@@ -631,7 +737,8 @@
                     <div class="grid grid-cols-2 gap-4 text-sm">
                         <div>
                             <span class="block font-heading text-[10px] uppercase text-bronze font-bold">Passagier</span>
-                            <strong id="ticket-name-out" class="font-heading text-base uppercase text-navy break-words">Valentina Nova</strong>
+                            <strong id="ticket-name-out" class="font-heading text-base uppercase text-navy break-words">Valentina
+                                Nova</strong>
                         </div>
                         <div>
                             <span class="block font-heading text-[10px] uppercase text-bronze font-bold">Kabinen-Klasse</span>
@@ -639,7 +746,9 @@
                         </div>
                         <div class="col-span-2">
                             <span class="block font-heading text-[10px] uppercase text-bronze font-bold">Reiseziel</span>
-                            <strong id="ticket-dest-out" class="font-heading text-base uppercase text-copper break-words">Venus-Wolkenstadt (3 Tage)</strong>
+                            <strong id="ticket-dest-out"
+                                    class="font-heading text-base uppercase text-copper break-words">Venus-Wolkenstadt
+                                (3 Tage)</strong>
                         </div>
                     </div>
 
@@ -670,13 +779,16 @@
                     1. Aktive Klang- &amp; Musik-Engine (Native Web Audio API)
                 </h3>
                 <p>
-                    Sämtliche Hintergrund-Synth-Klänge (1950er Äther-/Theremin-Akkordpad und sanfte Arpeggio-Pulse) sowie alle
-                    Spiel-Soundeffekte (Impuls-Schockwelle, Extra-Leben, Chrono-Zeitlupe, Impuls-Power-up, Schildtreffer und
+                    Sämtliche Hintergrund-Synth-Klänge (1950er Äther-/Theremin-Akkordpad und sanfte Arpeggio-Pulse)
+                    sowie alle
+                    Spiel-Soundeffekte (Impuls-Schockwelle, Extra-Leben, Chrono-Zeitlupe, Impuls-Power-up, Schildtreffer
+                    und
                     Bediensignale) werden <strong>lokal und prozedural in Echtzeit</strong> über die integrierte
                     <strong>Web Audio API</strong> des Browsers erzeugt.
                 </p>
                 <p class="text-xs font-heading uppercase tracking-wider text-bronze font-bold pt-1">
-                    ✓ Keine fremden Tonaufnahmen · ✓ Keine GEMA-/Verwertungsgesellschafts-Lizenz nötig · ✓ Lizenzfrei nutzbar
+                    ✓ Keine fremden Tonaufnahmen · ✓ Keine GEMA-/Verwertungsgesellschafts-Lizenz nötig · ✓ Lizenzfrei
+                    nutzbar
                 </p>
             </div>
 
@@ -685,36 +797,48 @@
                     2. Hinweise für optionale externe Royalty-Free-Bibliotheken
                 </h3>
                 <p>
-                    Falls künftig eigene vorproduzierte Audio-Dateien (MP3/WAV) ergänzt werden sollen, empfehlen sich geprüfte
+                    Falls künftig eigene vorproduzierte Audio-Dateien (MP3/WAV) ergänzt werden sollen, empfehlen sich
+                    geprüfte
                     lizenzfreie Quellen und Bibliotheken – stets unter Beachtung der jeweiligen Einzel-Lizenz (z. B.
                     <strong>CC0 / Public Domain</strong> oder <strong>CC BY 4.0</strong> mit Namensnennung):
                 </p>
                 <ul class="list-disc list-inside text-xs sm:text-sm space-y-1 text-navy/90">
-                    <li><strong>Soundimage.org</strong> (Eric Matyas – Retro-Sci-Fi- &amp; Space-Loops, i. d. R. CC BY 4.0)</li>
-                    <li><strong>Silverman Sound</strong> (Royalty-free Sci-Fi- &amp; Ambient-Musik, meist CC BY 4.0)</li>
-                    <li><strong>Pixabay</strong> &amp; <strong>Mixkit</strong> (Lizenzfreie Soundeffekte &amp; Loops gemäß Plattform-Lizenz)</li>
-                    <li><strong>Freesound</strong> (Community-SFX – jeweils individuelle CC0- oder CC-BY-Lizenz prüfen)</li>
+                    <li><strong>Soundimage.org</strong> (Eric Matyas – Retro-Sci-Fi- &amp; Space-Loops, i. d. R. CC BY
+                        4.0)
+                    </li>
+                    <li><strong>Silverman Sound</strong> (Royalty-free Sci-Fi- &amp; Ambient-Musik, meist CC BY 4.0)
+                    </li>
+                    <li><strong>Pixabay</strong> &amp; <strong>Mixkit</strong> (Lizenzfreie Soundeffekte &amp; Loops
+                        gemäß Plattform-Lizenz)
+                    </li>
+                    <li><strong>Freesound</strong> (Community-SFX – jeweils individuelle CC0- oder CC-BY-Lizenz prüfen)
+                    </li>
                 </ul>
             </div>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-3 bg-navy text-ivory px-4 py-3 rounded-xl border-2 border-bronze text-xs font-heading uppercase tracking-wider">
             <span>Klangstatus: <strong id="license-audio-status" class="text-copper">Bereit (Stumm – per Klick aktivierbar)</strong></span>
-            <button type="button" onclick="toggleAudioMaster()" class="pulp-btn bg-copper hover:bg-copperDark text-ivoryLight font-bold px-3.5 py-1.5 rounded-lg border-ivoryLight">
-                <span class="audio-toggle-icon">🔇</span> <span class="audio-toggle-label">Musik &amp; SFX umschalten</span>
+            <button type="button" onclick="toggleAudioMaster()"
+                    class="pulp-btn bg-copper hover:bg-copperDark text-ivoryLight font-bold px-3.5 py-1.5 rounded-lg border-ivoryLight">
+                <span class="audio-toggle-icon">🔇</span> <span
+                    class="audio-toggle-label">Musik &amp; SFX umschalten</span>
             </button>
         </div>
     </section>
 
     <!-- FLUGPLAN-MODAL -->
-    <div id="schedule-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navyDeep/80 backdrop-blur-sm">
+    <div id="schedule-modal"
+         class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navyDeep/80 backdrop-blur-sm">
         <div class="bg-ivoryLight border-2 border-navy rounded-2xl max-w-lg w-full p-6 shadow-pulp-lg relative space-y-4">
             <div class="flex items-start justify-between border-b-2 border-navy pb-3">
                 <div>
-                    <span id="modal-badge" class="inline-block bg-copper text-ivoryLight font-heading text-xs uppercase tracking-widest px-2.5 py-0.5 rounded border border-navy font-bold mb-1"></span>
+                    <span id="modal-badge"
+                          class="inline-block bg-copper text-ivoryLight font-heading text-xs uppercase tracking-widest px-2.5 py-0.5 rounded border border-navy font-bold mb-1"></span>
                     <h3 id="modal-title" class="font-display text-2xl text-navy"></h3>
                 </div>
-                <button type="button" onclick="closeScheduleModal()" class="pulp-btn bg-navy text-ivoryLight font-heading font-bold uppercase text-xs px-3 py-1.5 rounded-lg">
+                <button type="button" onclick="closeScheduleModal()"
+                        class="pulp-btn bg-navy text-ivoryLight font-heading font-bold uppercase text-xs px-3 py-1.5 rounded-lg">
                     ✕
                 </button>
             </div>
@@ -722,7 +846,8 @@
             <div id="modal-highlights" class="space-y-1.5 text-sm bg-ivory p-4 rounded-xl border border-navy/30"></div>
             <div class="flex items-center justify-between pt-2">
                 <span id="modal-price" class="font-display text-xl text-copper"></span>
-                <button id="modal-book-btn" type="button" class="pulp-btn bg-copper hover:bg-copperDark text-ivoryLight font-heading uppercase text-xs font-bold px-5 py-2.5 rounded-xl shadow-pulp-sm">
+                <button id="modal-book-btn" type="button"
+                        class="pulp-btn bg-copper hover:bg-copperDark text-ivoryLight font-heading uppercase text-xs font-bold px-5 py-2.5 rounded-xl shadow-pulp-sm">
                     In Bordkarte übernehmen
                 </button>
             </div>
@@ -730,13 +855,17 @@
     </div>
 
     <footer class="text-center text-ivory/85 text-xs font-heading uppercase tracking-widest pb-6 space-y-1">
-        <div>© 1954 ASTRA NOVA Institut für Interplanetare Expeditionen · Alle Rechte im gesamten Sonnensystem vorbehalten</div>
-        <div>Audio: 100% Royalty-Free Web Audio API Synthese · <a href="#lizenzen" class="underline hover:text-copper">Lizenzhinweise</a></div>
+        <div>© 1954 ASTRA NOVA Institut für Interplanetare Expeditionen · Alle Rechte im gesamten Sonnensystem
+            vorbehalten
+        </div>
+        <div>Audio: 100% Royalty-Free Web Audio API Synthese · <a href="#lizenzen" class="underline hover:text-copper">Lizenzhinweise</a>
+        </div>
     </footer>
 </main>
 
 <!-- TOAST-MELDUNG -->
-<div id="retro-toast" class="fixed bottom-5 right-5 z-50 hidden bg-navy text-ivoryLight border-2 border-copper px-5 py-3.5 rounded-xl shadow-pulp flex items-center gap-3 max-w-sm">
+<div id="retro-toast"
+     class="fixed bottom-5 right-5 z-50 hidden bg-navy text-ivoryLight border-2 border-copper px-5 py-3.5 rounded-xl shadow-pulp flex items-center gap-3 max-w-sm">
     <span class="text-copper text-xl">★</span>
     <span id="retro-toast-text" class="font-heading uppercase tracking-wider text-sm font-semibold"></span>
 </div>
@@ -744,7 +873,8 @@
 <!-- ===================================================================== -->
 <!-- 4) MINISPIEL-MODAL: ASTEROIDEN-AUSWEICHMANÖVER                        -->
 <!-- ===================================================================== -->
-<div id="game-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-navyDeep/85 backdrop-blur-sm">
+<div id="game-modal"
+     class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-navyDeep/85 backdrop-blur-sm">
     <div class="bg-ivoryLight border-2 border-navy rounded-2xl max-w-2xl w-full p-4 sm:p-6 shadow-pulp-lg space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-navy pb-3">
             <div>
@@ -755,7 +885,8 @@
                     ASTEROIDEN-AUSWEICHMANÖVER
                 </h3>
             </div>
-            <button type="button" onclick="closeGameModal()" class="pulp-btn bg-navy hover:bg-copper text-ivoryLight font-heading font-bold uppercase text-xs px-3.5 py-2 rounded-lg">
+            <button type="button" onclick="closeGameModal()"
+                    class="pulp-btn bg-navy hover:bg-copper text-ivoryLight font-heading font-bold uppercase text-xs px-3.5 py-2 rounded-lg">
                 Schließen ✕
             </button>
         </div>
@@ -784,38 +915,50 @@
                 </div>
 
                 <div class="col-span-4 flex items-center justify-end gap-2.5 min-w-0">
-                    <div class="whitespace-nowrap">Pkt: <strong id="hud-score" class="text-ivory font-mono inline-block w-14 text-right">0</strong></div>
-                    <div class="whitespace-nowrap hidden sm:block">Best: <strong id="hud-best" class="text-copper font-mono inline-block w-14 text-right">0</strong></div>
+                    <div class="whitespace-nowrap">Pkt: <strong id="hud-score"
+                                                                class="text-ivory font-mono inline-block w-14 text-right">0</strong>
+                    </div>
+                    <div class="whitespace-nowrap hidden sm:block">Best: <strong id="hud-best"
+                                                                                 class="text-copper font-mono inline-block w-14 text-right">0</strong>
+                    </div>
                 </div>
             </div>
 
             <!-- Feste, reservierte Status-Zeile für Zeitlupe, Schutzschild, Laser/Omega-Strahl & Subraum -->
             <div class="grid grid-cols-4 gap-1.5 pt-1 border-t border-bronze/40 font-heading uppercase text-[10px] sm:text-[11px] h-8 items-center">
-                <div id="chrono-hud-badge" class="flex items-center justify-between gap-1 bg-[#163D47]/40 border border-[#56C2C9]/30 px-1.5 py-1 rounded-md opacity-40 transition-opacity duration-150 overflow-hidden">
+                <div id="chrono-hud-badge"
+                     class="flex items-center justify-between gap-1 bg-[#163D47]/40 border border-[#56C2C9]/30 px-1.5 py-1 rounded-md opacity-40 transition-opacity duration-150 overflow-hidden">
                     <span class="text-[#7CE8EF] font-bold tracking-wider truncate">⏳ Zeit</span>
                     <div class="w-7 sm:w-10 h-2 bg-navyDeep rounded-full overflow-hidden border border-[#56C2C9]/50 shrink-0">
-                        <div id="chrono-hud-bar" class="h-full bg-[#6FE3EA] transition-all duration-75" style="width: 0%"></div>
+                        <div id="chrono-hud-bar" class="h-full bg-[#6FE3EA] transition-all duration-75"
+                             style="width: 0%"></div>
                     </div>
                 </div>
 
-                <div id="shield-hud-badge" class="flex items-center justify-between gap-1 bg-[#1B3942]/40 border border-[#9FE8FA]/30 px-1.5 py-1 rounded-md opacity-40 transition-opacity duration-150 overflow-hidden">
+                <div id="shield-hud-badge"
+                     class="flex items-center justify-between gap-1 bg-[#1B3942]/40 border border-[#9FE8FA]/30 px-1.5 py-1 rounded-md opacity-40 transition-opacity duration-150 overflow-hidden">
                     <span id="shield-hud-label" class="text-[#B8F2FF] font-bold tracking-wider truncate">🛡️ S.1</span>
                     <div class="w-7 sm:w-10 h-2 bg-navyDeep rounded-full overflow-hidden border border-[#9FE8FA]/50 shrink-0">
-                        <div id="shield-hud-bar" class="h-full bg-[#9FE8FA] transition-all duration-75" style="width: 0%"></div>
+                        <div id="shield-hud-bar" class="h-full bg-[#9FE8FA] transition-all duration-75"
+                             style="width: 0%"></div>
                     </div>
                 </div>
 
-                <div id="laser-hud-badge" class="flex items-center justify-between gap-1 bg-[#3D1D14]/40 border border-[#FF7A45]/30 px-1.5 py-1 rounded-md opacity-40 transition-opacity duration-150 overflow-hidden">
+                <div id="laser-hud-badge"
+                     class="flex items-center justify-between gap-1 bg-[#3D1D14]/40 border border-[#FF7A45]/30 px-1.5 py-1 rounded-md opacity-40 transition-opacity duration-150 overflow-hidden">
                     <span id="laser-hud-label" class="text-[#FF9E73] font-bold tracking-wider truncate">🔫 Laser</span>
                     <div class="w-7 sm:w-10 h-2 bg-navyDeep rounded-full overflow-hidden border border-[#FF7A45]/50 shrink-0">
-                        <div id="laser-hud-bar" class="h-full bg-[#FF7A45] transition-all duration-75" style="width: 0%"></div>
+                        <div id="laser-hud-bar" class="h-full bg-[#FF7A45] transition-all duration-75"
+                             style="width: 0%"></div>
                     </div>
                 </div>
 
-                <div id="subspace-hud-badge" class="flex items-center justify-between gap-1 bg-[#2E1A3B]/40 border border-[#FFD166]/30 px-1.5 py-1 rounded-md opacity-40 transition-opacity duration-150 overflow-hidden">
+                <div id="subspace-hud-badge"
+                     class="flex items-center justify-between gap-1 bg-[#2E1A3B]/40 border border-[#FFD166]/30 px-1.5 py-1 rounded-md opacity-40 transition-opacity duration-150 overflow-hidden">
                     <span class="text-[#FFD166] font-bold tracking-wider truncate">🌌 Subraum</span>
                     <div class="w-7 sm:w-10 h-2 bg-navyDeep rounded-full overflow-hidden border border-[#FFD166]/50 shrink-0">
-                        <div id="subspace-hud-bar" class="h-full bg-[#FFD166] transition-all duration-75" style="width: 0%"></div>
+                        <div id="subspace-hud-bar" class="h-full bg-[#FFD166] transition-all duration-75"
+                             style="width: 0%"></div>
                     </div>
                 </div>
             </div>
@@ -824,12 +967,15 @@
             <div class="flex items-center justify-between gap-2 pt-1 border-t border-bronze/40 text-xs font-heading uppercase tracking-wider h-6 overflow-hidden">
                 <div class="flex items-center gap-1.5 min-w-0 flex-1">
                     <span class="text-ivoryDark shrink-0">Sektor:</span>
-                    <strong id="hud-sector-badge" class="text-[#F29C50] truncate block">Sektor 0 · Mitternachts-Kosmos</strong>
+                    <strong id="hud-sector-badge" class="text-[#F29C50] truncate block">Sektor 0 ·
+                        Mitternachts-Kosmos</strong>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
-                    <span id="hud-sector-next" class="text-[11px] text-ivoryDark font-mono inline-block w-[54px] text-right">22s</span>
+                    <span id="hud-sector-next"
+                          class="text-[11px] text-ivoryDark font-mono inline-block w-[54px] text-right">22s</span>
                     <div class="w-20 sm:w-28 h-2.5 bg-navyDeep rounded-full overflow-hidden border border-bronze">
-                        <div id="hud-sector-bar" class="h-full bg-[#6FE3EA] transition-all duration-100" style="width: 0%"></div>
+                        <div id="hud-sector-bar" class="h-full bg-[#6FE3EA] transition-all duration-100"
+                             style="width: 0%"></div>
                     </div>
                 </div>
             </div>
@@ -839,12 +985,15 @@
                 <div class="flex items-center gap-2 flex-1 min-w-0">
                     <span class="font-heading uppercase text-xs tracking-wider text-ivoryDark shrink-0">Impuls:</span>
                     <div class="flex-1 h-3 bg-navyDeep rounded-full overflow-hidden border border-bronze">
-                        <div id="pulse-charge-bar" class="h-full bg-copper transition-all duration-100" style="width: 0%"></div>
+                        <div id="pulse-charge-bar" class="h-full bg-copper transition-all duration-100"
+                             style="width: 0%"></div>
                     </div>
-                    <span id="pulse-charge-label" class="font-mono text-xs font-bold text-ivoryDark w-12 text-right shrink-0">0/3</span>
+                    <span id="pulse-charge-label"
+                          class="font-mono text-xs font-bold text-ivoryDark w-12 text-right shrink-0">0/3</span>
                 </div>
 
-                <button id="impuls-boost-btn" type="button" onclick="triggerPulseBoost()" disabled class="pulp-btn bg-copper hover:bg-copperDark text-ivoryLight font-heading font-bold uppercase text-xs px-3 py-1 rounded-lg border-ivoryLight shadow-pulp-sm shrink-0 w-[186px] text-center whitespace-nowrap overflow-hidden text-ellipsis opacity-55 cursor-not-allowed">
+                <button id="impuls-boost-btn" type="button" onclick="triggerPulseBoost()" disabled
+                        class="pulp-btn bg-copper hover:bg-copperDark text-ivoryLight font-heading font-bold uppercase text-xs px-3 py-1 rounded-lg border-ivoryLight shadow-pulp-sm shrink-0 w-[186px] text-center whitespace-nowrap overflow-hidden text-ellipsis opacity-55 cursor-not-allowed">
                     ⚡ Impuls (0× bereit)
                 </button>
             </div>
@@ -852,20 +1001,26 @@
 
         <!-- Spielfeld-Canvas -->
         <div class="relative border-2 border-navy rounded-xl bg-navyDeep overflow-hidden select-none shadow-pulp-sm">
-            <canvas id="game-canvas" width="640" height="390" class="w-full h-[310px] sm:h-[365px] block cursor-crosshair"></canvas>
+            <canvas id="game-canvas" width="640" height="390"
+                    class="w-full h-[310px] sm:h-[365px] block cursor-crosshair"></canvas>
 
-            <div id="game-overlay" class="absolute inset-0 bg-navyDeep/90 flex flex-col items-center justify-center text-center p-5 sm:p-7 text-ivory space-y-3.5">
-                <div id="overlay-badge" class="px-3 py-1 bg-copper text-ivoryLight font-heading text-xs uppercase tracking-[0.18em] font-bold rounded border border-ivoryLight">
+            <div id="game-overlay"
+                 class="absolute inset-0 bg-navyDeep/90 flex flex-col items-center justify-center text-center p-5 sm:p-7 text-ivory space-y-3.5">
+                <div id="overlay-badge"
+                     class="px-3 py-1 bg-copper text-ivoryLight font-heading text-xs uppercase tracking-[0.18em] font-bold rounded border border-ivoryLight">
                     Bereit zum Start
                 </div>
                 <h4 id="overlay-title" class="font-display text-2xl sm:text-3xl text-ivory tracking-wide">
                     WEICHE DEN ASTEROIDEN AUS!
                 </h4>
                 <p id="overlay-desc" class="font-body text-xs sm:text-sm text-ivory/90 max-w-md leading-relaxed">
-                    Steuere die <strong>Valkyrie IV</strong> mit <strong>Pfeiltasten / WASD</strong> oder <strong>Maus / Touch</strong>.<br/>
-                    Sammle <strong>⚡ Impuls</strong>, <strong>🛡️ Schild</strong>, <strong>🔫 Laser-Kanone</strong>, <strong>♥ Leben</strong> und <strong>⏳ Zeitlupe</strong>!
+                    Steuere die <strong>Valkyrie IV</strong> mit <strong>Pfeiltasten / WASD</strong> oder <strong>Maus /
+                    Touch</strong>.<br/>
+                    Sammle <strong>⚡ Impuls</strong>, <strong>🛡️ Schild</strong>, <strong>🔫 Laser-Kanone</strong>,
+                    <strong>♥ Leben</strong> und <strong>⏳ Zeitlupe</strong>!
                 </p>
-                <button id="game-start-btn" type="button" onclick="startGame()" class="pulp-btn bg-copper hover:bg-copperDark text-ivoryLight font-heading font-bold uppercase tracking-wider px-6 py-3 rounded-xl border-ivoryLight text-sm sm:text-base">
+                <button id="game-start-btn" type="button" onclick="startGame()"
+                        class="pulp-btn bg-copper hover:bg-copperDark text-ivoryLight font-heading font-bold uppercase tracking-wider px-6 py-3 rounded-xl border-ivoryLight text-sm sm:text-base">
                     🚀 Mission starten
                 </button>
             </div>
@@ -885,7 +1040,8 @@
 <!-- ===================================================================== -->
 <!-- 5) MODAL: RAKETEN-WERFT & GRUSSKARTEN-ATELIER (800x1000 PNG-EXPORT)  -->
 <!-- ===================================================================== -->
-<div id="builder-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-4 bg-navyDeep/85 backdrop-blur-sm overflow-y-auto">
+<div id="builder-modal"
+     class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-4 bg-navyDeep/85 backdrop-blur-sm overflow-y-auto">
     <div class="bg-ivoryLight border-2 border-navy rounded-2xl max-w-5xl w-full p-4 sm:p-6 shadow-pulp-lg my-auto space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-navy pb-3">
             <div>
@@ -897,10 +1053,12 @@
                 </h3>
             </div>
             <div class="flex items-center gap-2">
-                <button type="button" onclick="randomizeRocket()" class="pulp-btn bg-bronze hover:bg-copper text-ivoryLight font-heading font-bold uppercase text-xs px-3.5 py-2 rounded-lg shadow-pulp-sm">
+                <button type="button" onclick="randomizeRocket()"
+                        class="pulp-btn bg-bronze hover:bg-copper text-ivoryLight font-heading font-bold uppercase text-xs px-3.5 py-2 rounded-lg shadow-pulp-sm">
                     🎲 Zufalls-Prototyp
                 </button>
-                <button type="button" onclick="closeBuilderModal()" class="pulp-btn bg-navy hover:bg-copper text-ivoryLight font-heading font-bold uppercase text-xs px-3.5 py-2 rounded-lg">
+                <button type="button" onclick="closeBuilderModal()"
+                        class="pulp-btn bg-navy hover:bg-copper text-ivoryLight font-heading font-bold uppercase text-xs px-3.5 py-2 rounded-lg">
                     Schließen ✕
                 </button>
             </div>
@@ -966,34 +1124,58 @@
 
                     <div class="grid sm:grid-cols-2 gap-3">
                         <div>
-                            <label for="slogan-preset" class="block font-heading uppercase text-[11px] text-ivoryDark mb-1">Zeitgemäßer Slogan</label>
-                            <select id="slogan-preset" onchange="applySloganPreset()" class="w-full px-3 py-2 rounded-lg bg-ivoryLight text-navy border-2 border-copper font-heading uppercase text-xs font-bold focus:outline-none">
-                                <option value="GRÜSSE AUS DEM JAHR 2000 – WIR SEHEN UNS AUF DEM MARS!">Grüße aus dem Jahr 2000 – Mars!</option>
-                                <option value="SCHWERELOSE GRÜSSE AUS DER ZUKUNFT!">Schwerelose Grüße aus der Zukunft!</option>
-                                <option value="AUF ZU NEUEN HORIZONTEN – ATOMKRAFT VORAUS!">Auf zu neuen Horizonten – Atomkraft voraus!</option>
-                                <option value="SONNIGE GRÜSSE VOM SATURN – BLEIBEN SIE IM ORBIT!">Sonnige Grüße vom Saturn!</option>
-                                <option value="MIT LICHTGESCHWINDIGKEIT INS ABENTEUER!">Mit Lichtgeschwindigkeit ins Abenteuer!</option>
+                            <label for="slogan-preset"
+                                   class="block font-heading uppercase text-[11px] text-ivoryDark mb-1">Zeitgemäßer
+                                Slogan</label>
+                            <select id="slogan-preset" onchange="applySloganPreset()"
+                                    class="w-full px-3 py-2 rounded-lg bg-ivoryLight text-navy border-2 border-copper font-heading uppercase text-xs font-bold focus:outline-none">
+                                <option value="GRÜSSE AUS DEM JAHR 2000 – WIR SEHEN UNS AUF DEM MARS!">Grüße aus dem
+                                    Jahr 2000 – Mars!
+                                </option>
+                                <option value="SCHWERELOSE GRÜSSE AUS DER ZUKUNFT!">Schwerelose Grüße aus der Zukunft!
+                                </option>
+                                <option value="AUF ZU NEUEN HORIZONTEN – ATOMKRAFT VORAUS!">Auf zu neuen Horizonten –
+                                    Atomkraft voraus!
+                                </option>
+                                <option value="SONNIGE GRÜSSE VOM SATURN – BLEIBEN SIE IM ORBIT!">Sonnige Grüße vom
+                                    Saturn!
+                                </option>
+                                <option value="MIT LICHTGESCHWINDIGKEIT INS ABENTEUER!">Mit Lichtgeschwindigkeit ins
+                                    Abenteuer!
+                                </option>
                             </select>
                         </div>
                         <div>
-                            <label for="card-sender" class="block font-heading uppercase text-[11px] text-ivoryDark mb-1">Widmung / Absender</label>
-                            <input id="card-sender" type="text" maxlength="44" value="Herzlichst, Deine Crew der Valkyrie IV" oninput="renderGreetingCard()" placeholder="Dein Name oder Gruß..." class="w-full px-3 py-2 rounded-lg bg-ivoryLight text-navy border-2 border-copper font-body text-xs focus:outline-none" />
+                            <label for="card-sender"
+                                   class="block font-heading uppercase text-[11px] text-ivoryDark mb-1">Widmung /
+                                Absender</label>
+                            <input id="card-sender" type="text" maxlength="44"
+                                   value="Herzlichst, Deine Crew der Valkyrie IV" oninput="renderGreetingCard()"
+                                   placeholder="Dein Name oder Gruß..."
+                                   class="w-full px-3 py-2 rounded-lg bg-ivoryLight text-navy border-2 border-copper font-body text-xs focus:outline-none"/>
                         </div>
                     </div>
 
                     <div>
-                        <label for="card-slogan-text" class="block font-heading uppercase text-[11px] text-ivoryDark mb-1">Slogan auf der Grußkarte</label>
-                        <input id="card-slogan-text" type="text" maxlength="64" value="GRÜSSE AUS DEM JAHR 2000 – WIR SEHEN UNS AUF DEM MARS!" oninput="renderGreetingCard()" class="w-full px-3 py-2 rounded-lg bg-ivoryLight text-navy border-2 border-copper font-heading uppercase text-xs font-bold focus:outline-none" />
+                        <label for="card-slogan-text"
+                               class="block font-heading uppercase text-[11px] text-ivoryDark mb-1">Slogan auf der
+                            Grußkarte</label>
+                        <input id="card-slogan-text" type="text" maxlength="64"
+                               value="GRÜSSE AUS DEM JAHR 2000 – WIR SEHEN UNS AUF DEM MARS!"
+                               oninput="renderGreetingCard()"
+                               class="w-full px-3 py-2 rounded-lg bg-ivoryLight text-navy border-2 border-copper font-heading uppercase text-xs font-bold focus:outline-none"/>
                     </div>
                 </div>
             </div>
 
             <div class="lg:col-span-5 flex flex-col items-center space-y-3">
                 <div class="w-full max-w-[360px] bg-ivory p-2.5 rounded-2xl border-2 border-navy shadow-pulp">
-                    <canvas id="postcard-canvas" width="800" height="1000" class="w-full h-auto rounded-xl border border-navy/40 block bg-navyDeep"></canvas>
+                    <canvas id="postcard-canvas" width="800" height="1000"
+                            class="w-full h-auto rounded-xl border border-navy/40 block bg-navyDeep"></canvas>
                 </div>
 
-                <button type="button" onclick="exportGreetingCardPNG()" class="w-full max-w-[360px] pulp-btn bg-copper hover:bg-copperDark text-ivoryLight font-heading font-bold uppercase tracking-wider text-base py-3.5 px-5 rounded-xl shadow-pulp flex items-center justify-center gap-2">
+                <button type="button" onclick="exportGreetingCardPNG()"
+                        class="w-full max-w-[360px] pulp-btn bg-copper hover:bg-copperDark text-ivoryLight font-heading font-bold uppercase tracking-wider text-base py-3.5 px-5 rounded-xl shadow-pulp flex items-center justify-center gap-2">
                     <span>📥</span>
                     <span>Grußkarte als PNG speichern</span>
                 </button>
@@ -1022,30 +1204,30 @@
 
         // 8-taktige Retro-Sci-Fi-Progression für normalen Flug
         const normalChords = [
-            { root: 110.0, arp: [220.0, 261.63, 329.63, 440.0], lead: 659.25 }, // Am
-            { root: 110.0, arp: [220.0, 329.63, 392.0, 523.25], lead: 587.33 }, // Am7
-            { root: 87.31, arp: [174.61, 220.0, 261.63, 349.23], lead: 523.25 }, // F
-            { root: 87.31, arp: [174.61, 261.63, 329.63, 440.0], lead: 493.88 }, // Fmaj7
-            { root: 130.81, arp: [261.63, 329.63, 392.0, 523.25], lead: 659.25 }, // C
-            { root: 98.0, arp: [196.0, 246.94, 293.66, 392.0], lead: 587.33 },  // G
-            { root: 146.83, arp: [293.66, 349.23, 440.0, 587.33], lead: 698.46 }, // Dm
-            { root: 164.81, arp: [246.94, 329.63, 415.3, 493.88], lead: 659.25 }  // E
+            {root: 110.0, arp: [220.0, 261.63, 329.63, 440.0], lead: 659.25}, // Am
+            {root: 110.0, arp: [220.0, 329.63, 392.0, 523.25], lead: 587.33}, // Am7
+            {root: 87.31, arp: [174.61, 220.0, 261.63, 349.23], lead: 523.25}, // F
+            {root: 87.31, arp: [174.61, 261.63, 329.63, 440.0], lead: 493.88}, // Fmaj7
+            {root: 130.81, arp: [261.63, 329.63, 392.0, 523.25], lead: 659.25}, // C
+            {root: 98.0, arp: [196.0, 246.94, 293.66, 392.0], lead: 587.33},  // G
+            {root: 146.83, arp: [293.66, 349.23, 440.0, 587.33], lead: 698.46}, // Dm
+            {root: 164.81, arp: [246.94, 329.63, 415.3, 493.88], lead: 659.25}  // E
         ];
 
         // Dramatische Bosskampf-Progression (tiefes Ostinato & spannende Harmonien)
         const bossChords = [
-            { root: 73.42, arp: [146.83, 174.61, 220.0, 277.18], lead: 440.0 }, // Dm(maj7)
-            { root: 73.42, arp: [146.83, 185.0, 220.0, 293.66], lead: 466.16 }, // Ddim/b6
-            { root: 65.41, arp: [130.81, 155.56, 196.0, 261.63], lead: 392.0 }, // Cm
-            { root: 82.41, arp: [164.81, 207.65, 246.94, 329.63], lead: 493.88 } // E7
+            {root: 73.42, arp: [146.83, 174.61, 220.0, 277.18], lead: 440.0}, // Dm(maj7)
+            {root: 73.42, arp: [146.83, 185.0, 220.0, 293.66], lead: 466.16}, // Ddim/b6
+            {root: 65.41, arp: [130.81, 155.56, 196.0, 261.63], lead: 392.0}, // Cm
+            {root: 82.41, arp: [164.81, 207.65, 246.94, 329.63], lead: 493.88} // E7
         ];
 
         // Euphorische Subraum- & Omega-Strahl-Progression
         const subspaceChords = [
-            { root: 130.81, arp: [523.25, 659.25, 783.99, 1046.5], lead: 1318.5 }, // Cmaj
-            { root: 146.83, arp: [587.33, 739.99, 880.0, 1174.66], lead: 1479.98 }, // D
-            { root: 164.81, arp: [659.25, 830.61, 987.77, 1318.5], lead: 1567.98 }, // E
-            { root: 196.0, arp: [783.99, 987.77, 1174.66, 1567.98], lead: 1760.0 }  // G
+            {root: 130.81, arp: [523.25, 659.25, 783.99, 1046.5], lead: 1318.5}, // Cmaj
+            {root: 146.83, arp: [587.33, 739.99, 880.0, 1174.66], lead: 1479.98}, // D
+            {root: 164.81, arp: [659.25, 830.61, 987.77, 1318.5], lead: 1567.98}, // E
+            {root: 196.0, arp: [783.99, 987.77, 1174.66, 1567.98], lead: 1760.0}  // G
         ];
 
         function getMusicMood() {
@@ -1070,6 +1252,7 @@
                 sfxGain.gain.value = 0.42;
 
                 musicGain.connect(masterGain);
+          window.astraMusicFx?.(ctx, musicGain, masterGain);
                 sfxGain.connect(masterGain);
                 masterGain.connect(ctx.destination);
             }
@@ -1174,7 +1357,8 @@
                 bOsc.stop(now + 0.64);
             }
 
-            stepIndex++;
+            window.astraMusicStep?.(ctx, musicGain, chord, beatInBar, mood, now);
+        stepIndex++;
         }
 
         function startLoop() {
@@ -1194,7 +1378,8 @@
             const audio = ensureContext();
             if (!audio) return;
             if (audio.state === 'suspended') {
-                audio.resume().catch(() => {});
+                audio.resume().catch(() => {
+                });
             }
             if (audio.state !== 'running') return;
 
@@ -1406,13 +1591,14 @@
             if (audio.state === 'suspended') {
                 audio.resume().then(() => {
                     if (kind) playSfx(kind);
-                }).catch(() => {});
+                }).catch(() => {
+                });
             } else if (kind) {
                 playSfx(kind);
             }
         }
 
-        return { toggle, playSfx, unlockAndPlay, updateUI };
+        return {toggle, playSfx, unlockAndPlay, updateUI};
     })();
 
     function toggleAudioMaster() {
@@ -1496,6 +1682,7 @@
     ];
 
     let toastTimer = null;
+
     function showToast(message) {
         const toast = document.getElementById('retro-toast');
         const text = document.getElementById('retro-toast-text');
@@ -1578,7 +1765,7 @@
             if (select) select.value = exp.destOption;
             document.getElementById('ticket-dest-out').textContent = exp.destOption;
             closeScheduleModal();
-            document.getElementById('bordkarte')?.scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('bordkarte')?.scrollIntoView({behavior: 'smooth'});
             showToast(`Ziel „${exp.title}“ in Bordkarte übernommen!`);
         };
 
@@ -1621,7 +1808,7 @@
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
             const count = Math.min(180, Math.floor((canvas.width * canvas.height) / 9000));
-            stars = Array.from({ length: count }, () => ({
+            stars = Array.from({length: count}, () => ({
                 x: Math.random() * canvas.width,
                 y: Math.random() * canvas.height,
                 r: 0.6 + Math.random() * 1.5,
@@ -1705,7 +1892,13 @@
         running: false,
         rafId: null,
         score: 0,
-        best: Number(localStorage.getItem('astra_nova_best') || 0),
+        best: (() => {
+            try {
+                return Number(localStorage.getItem('astra_nova_best')) || 0;
+            } catch {
+                return 0;
+            }
+        })(),
         lives: 3,
         maxLives: 5,
         hullArmor: 0,
@@ -1748,7 +1941,7 @@
         damageMultTimer: 0,
         damageMultMaxTimer: 600,
         frame: 0,
-        ship: { x: 95, y: 195, targetX: 95, targetY: 195, r: 17 },
+        ship: {x: 95, y: 195, targetX: 95, targetY: 195, r: 17},
         keys: {},
         asteroids: [],
         powerups: [],
@@ -1763,7 +1956,7 @@
     };
 
     function initGameBgStars() {
-        GameState.bgStars = Array.from({ length: 68 }, () => ({
+        GameState.bgStars = Array.from({length: 68}, () => ({
             x: Math.random() * 640,
             y: Math.random() * 390,
             r: 0.7 + Math.random() * 1.6,
@@ -1836,7 +2029,7 @@
         GameState.damageMultiplier = 1;
         GameState.damageMultTimer = 0;
         GameState.frame = 0;
-        GameState.ship = { x: 95, y: 195, targetX: 95, targetY: 195, r: 17 };
+        GameState.ship = {x: 95, y: 195, targetX: 95, targetY: 195, r: 17};
         GameState.asteroids = [];
         GameState.powerups = [];
         GameState.lasers = [];
@@ -1853,6 +2046,7 @@
         RetroAudio.playSfx('powerup');
         GameState.rafId = requestAnimationFrame(gameLoop);
     }
+
     function spawnParticles(x, y, color, count = 10) {
         // Performance-Deckel: Maximal 90 aktive Partikel gleichzeitig
         const allowed = Math.min(count, Math.max(0, 90 - GameState.particles.length));
@@ -1876,7 +2070,7 @@
         if (GameState.floatingTexts.length > 18) {
             GameState.floatingTexts.shift();
         }
-        GameState.floatingTexts.push({ x, y, text, color, life: 44 });
+        GameState.floatingTexts.push({x, y, text, color, life: 44});
     }
 
     function endGame() {
@@ -1887,7 +2081,11 @@
         }
         if (GameState.score > GameState.best) {
             GameState.best = GameState.score;
-            localStorage.setItem('astra_nova_best', String(GameState.best));
+            try {
+                try { localStorage.setItem('astra_nova_best', String(GameState.best)); } catch {}
+            } catch {
+
+            }
         }
         updateGameHud();
 
@@ -1916,8 +2114,8 @@
         }
 
         const vertexCount = 12;
-        const offsets = Array.from({ length: vertexCount }, () => 0.74 + Math.random() * 0.38);
-        const craters = Array.from({ length: 3 }, () => ({
+        const offsets = Array.from({length: vertexCount}, () => 0.74 + Math.random() * 0.38);
+        const craters = Array.from({length: 3}, () => ({
             ang: Math.random() * Math.PI * 2,
             dist: radius * (0.2 + Math.random() * 0.36),
             r: radius * (0.14 + Math.random() * 0.14)
@@ -1940,16 +2138,16 @@
         // Gewichtete Auswahl: Leben-Power-up (♥) deutlich präsenter (besonders wenn Leben < maxLives), Schatten-Klon selten
         const lifeWeight = GameState.lives < GameState.maxLives ? 36 : 26;
         const weightedPool = [
-            { type: 'life', icon: '♥', color: '#B83B2B', ring: '#FFD166', weight: lifeWeight },
-            { type: 'pulse', icon: '⚡', color: '#C86432', ring: '#F6F0E4', weight: 16 },
-            { type: 'shield', icon: '🛡️', color: '#287D8C', ring: '#9FE8FA', weight: 16 },
-            { type: 'laser', icon: '🔫', color: '#A34B20', ring: '#FF9E73', weight: 15 },
-            { type: 'dmgboost', icon: '⚔️', color: '#8C2F1B', ring: '#FFD166', weight: 14 },
-            { type: 'nuke', icon: '💥', color: '#A8381E', ring: '#FFF3B0', weight: 11 },
-            { type: 'slowmo', icon: '⏳', color: '#1F6F78', ring: '#6FE3EA', weight: 13 },
-            { type: 'megabeam', icon: '☢️', color: '#7D2842', ring: '#FF5E9C', weight: 10 },
-            { type: 'blackhole', icon: '🕳️', color: '#190E26', ring: '#C49BFF', weight: GameState.boss ? 13 : 7 },
-            { type: 'clone', icon: '👤', color: '#2E2647', ring: '#B69EFF', weight: 4 }
+            {type: 'life', icon: '♥', color: '#B83B2B', ring: '#FFD166', weight: lifeWeight},
+            {type: 'pulse', icon: '⚡', color: '#C86432', ring: '#F6F0E4', weight: 16},
+            {type: 'shield', icon: '🛡️', color: '#287D8C', ring: '#9FE8FA', weight: 16},
+            {type: 'laser', icon: '🔫', color: '#A34B20', ring: '#FF9E73', weight: 15},
+            {type: 'dmgboost', icon: '⚔️', color: '#8C2F1B', ring: '#FFD166', weight: 14},
+            {type: 'nuke', icon: '💥', color: '#A8381E', ring: '#FFF3B0', weight: 11},
+            {type: 'slowmo', icon: '⏳', color: '#1F6F78', ring: '#6FE3EA', weight: 13},
+            {type: 'megabeam', icon: '☢️', color: '#7D2842', ring: '#FF5E9C', weight: 10},
+            {type: 'blackhole', icon: '🕳️', color: '#190E26', ring: '#C49BFF', weight: GameState.boss ? 13 : 7},
+            {type: 'clone', icon: '👤', color: '#2E2647', ring: '#B69EFF', weight: 4}
         ];
 
         const totalWeight = weightedPool.reduce((sum, item) => sum + item.weight, 0);
@@ -2228,9 +2426,9 @@
             ctx.fillStyle = 'rgba(237, 228, 211, 0.25)';
             ctx.lineWidth = 1.6;
             [
-                { x: 470, y: 74, s: 1 },
-                { x: 535, y: 112, s: 0.75 },
-                { x: 565, y: 66, s: 0.6 }
+                {x: 470, y: 74, s: 1},
+                {x: 535, y: 112, s: 0.75},
+                {x: 565, y: 66, s: 0.6}
             ].forEach(sh => {
                 ctx.save();
                 ctx.translate(sh.x, sh.y);
@@ -2283,7 +2481,7 @@
     }
 
     function drawPlayerShip(ctx) {
-        const { x, y, r } = GameState.ship;
+        const {x, y, r} = GameState.ship;
         if (GameState.invulnTimer > 0 && Math.floor(GameState.invulnTimer / 4) % 2 === 0 && GameState.shieldTimer <= 0) {
             return;
         }
@@ -2719,16 +2917,64 @@
             const sy = sc.y;
             const lvl = sc.upgradeLevel;
             if (lvl <= 1) {
-                GameState.lasers.push({ x: sx, y: sy, vx: 11.5, vy: 0, kind: 'laser', color: '#B69EFF', overloaded: false });
+                GameState.lasers.push({
+                    x: sx,
+                    y: sy,
+                    vx: 11.5,
+                    vy: 0,
+                    kind: 'laser',
+                    color: '#B69EFF',
+                    overloaded: false
+                });
                 sc.cooldown = 18;
             } else if (lvl === 2) {
-                GameState.lasers.push({ x: sx, y: sy - 6, vx: 9.2, vy: -0.3, kind: 'plasma', color: '#B69EFF', overloaded: false });
-                GameState.lasers.push({ x: sx, y: sy + 6, vx: 9.2, vy: 0.3, kind: 'plasma', color: '#B69EFF', overloaded: false });
+                GameState.lasers.push({
+                    x: sx,
+                    y: sy - 6,
+                    vx: 9.2,
+                    vy: -0.3,
+                    kind: 'plasma',
+                    color: '#B69EFF',
+                    overloaded: false
+                });
+                GameState.lasers.push({
+                    x: sx,
+                    y: sy + 6,
+                    vx: 9.2,
+                    vy: 0.3,
+                    kind: 'plasma',
+                    color: '#B69EFF',
+                    overloaded: false
+                });
                 sc.cooldown = 21;
             } else {
-                GameState.lasers.push({ x: sx, y: sy, vx: 10.6, vy: 0, kind: 'electro', color: '#B69EFF', overloaded: false });
-                GameState.lasers.push({ x: sx, y: sy - 8, vx: 10.2, vy: -1.0, kind: 'electro', color: '#B69EFF', overloaded: false });
-                GameState.lasers.push({ x: sx, y: sy + 8, vx: 10.2, vy: 1.0, kind: 'electro', color: '#B69EFF', overloaded: false });
+                GameState.lasers.push({
+                    x: sx,
+                    y: sy,
+                    vx: 10.6,
+                    vy: 0,
+                    kind: 'electro',
+                    color: '#B69EFF',
+                    overloaded: false
+                });
+                GameState.lasers.push({
+                    x: sx,
+                    y: sy - 8,
+                    vx: 10.2,
+                    vy: -1.0,
+                    kind: 'electro',
+                    color: '#B69EFF',
+                    overloaded: false
+                });
+                GameState.lasers.push({
+                    x: sx,
+                    y: sy + 8,
+                    vx: 10.2,
+                    vy: 1.0,
+                    kind: 'electro',
+                    color: '#B69EFF',
+                    overloaded: false
+                });
                 sc.cooldown = 18;
             }
             // Kopierte Schatten-Drohnen feuern ebenfalls mit!
@@ -2736,7 +2982,15 @@
                 const ang = GameState.frame * 0.08 + (d * Math.PI * 2) / Math.max(1, sc.droneCount);
                 const dx = sc.x + Math.cos(ang) * 28;
                 const dy = sc.y + Math.sin(ang) * 32;
-                GameState.lasers.push({ x: dx + 8, y: dy, vx: 10.5, vy: 0, kind: 'drone_laser', color: '#B69EFF', overloaded: false });
+                GameState.lasers.push({
+                    x: dx + 8,
+                    y: dy,
+                    vx: 10.5,
+                    vy: 0,
+                    kind: 'drone_laser',
+                    color: '#B69EFF',
+                    overloaded: false
+                });
             }
         }
 
@@ -3038,28 +3292,116 @@
                 const effectiveLvl = isOverloaded ? Math.max(1, GameState.upgradeLevel) : GameState.upgradeLevel;
                 if (effectiveLvl === 1) {
                     // Typ 1: Rubin-Laserstrahl (bei Überladung als doppelter Hochleistungs-Strahl)
-                    GameState.lasers.push({ x: sx, y: sy, vx: isOverloaded ? 13.5 : 11.5, vy: 0, kind: 'laser', color: isOverloaded ? '#FFD166' : '#FF5E5B', overloaded: isOverloaded });
+                    GameState.lasers.push({
+                        x: sx,
+                        y: sy,
+                        vx: isOverloaded ? 13.5 : 11.5,
+                        vy: 0,
+                        kind: 'laser',
+                        color: isOverloaded ? '#FFD166' : '#FF5E5B',
+                        overloaded: isOverloaded
+                    });
                     if (isOverloaded) {
-                        GameState.lasers.push({ x: sx, y: sy - 7, vx: 13.2, vy: -0.5, kind: 'laser', color: '#FF7A45', overloaded: true });
-                        GameState.lasers.push({ x: sx, y: sy + 7, vx: 13.2, vy: 0.5, kind: 'laser', color: '#FF7A45', overloaded: true });
+                        GameState.lasers.push({
+                            x: sx,
+                            y: sy - 7,
+                            vx: 13.2,
+                            vy: -0.5,
+                            kind: 'laser',
+                            color: '#FF7A45',
+                            overloaded: true
+                        });
+                        GameState.lasers.push({
+                            x: sx,
+                            y: sy + 7,
+                            vx: 13.2,
+                            vy: 0.5,
+                            kind: 'laser',
+                            color: '#FF7A45',
+                            overloaded: true
+                        });
                     }
                     GameState.autoWeaponCooldown = isOverloaded ? 11 : 20;
                 } else if (effectiveLvl === 2) {
                     // Typ 2: Äther-Plasmakugeln (explosiver Flächenschaden, bei Überladung 3-fach)
-                    GameState.lasers.push({ x: sx, y: sy - 6, vx: isOverloaded ? 10.5 : 8.6, vy: -0.3, kind: 'plasma', color: isOverloaded ? '#FFD166' : '#6FE3EA', overloaded: isOverloaded });
-                    GameState.lasers.push({ x: sx, y: sy + 6, vx: isOverloaded ? 10.5 : 8.6, vy: 0.3, kind: 'plasma', color: isOverloaded ? '#FFD166' : '#6FE3EA', overloaded: isOverloaded });
+                    GameState.lasers.push({
+                        x: sx,
+                        y: sy - 6,
+                        vx: isOverloaded ? 10.5 : 8.6,
+                        vy: -0.3,
+                        kind: 'plasma',
+                        color: isOverloaded ? '#FFD166' : '#6FE3EA',
+                        overloaded: isOverloaded
+                    });
+                    GameState.lasers.push({
+                        x: sx,
+                        y: sy + 6,
+                        vx: isOverloaded ? 10.5 : 8.6,
+                        vy: 0.3,
+                        kind: 'plasma',
+                        color: isOverloaded ? '#FFD166' : '#6FE3EA',
+                        overloaded: isOverloaded
+                    });
                     if (isOverloaded) {
-                        GameState.lasers.push({ x: sx + 4, y: sy, vx: 11.0, vy: 0, kind: 'plasma', color: '#FF9E73', overloaded: true });
+                        GameState.lasers.push({
+                            x: sx + 4,
+                            y: sy,
+                            vx: 11.0,
+                            vy: 0,
+                            kind: 'plasma',
+                            color: '#FF9E73',
+                            overloaded: true
+                        });
                     }
                     GameState.autoWeaponCooldown = isOverloaded ? 13 : 24;
                 } else {
                     // Typ 3 (ab Mk.IV, inkl. Drohnen- & Subraum-Stufe): Elektro-Impuls-Kanonen (Kettenblitz!)
-                    GameState.lasers.push({ x: sx, y: sy, vx: isOverloaded ? 12.2 : 10.2, vy: 0, kind: 'electro', color: isOverloaded ? '#FFD166' : '#C49BFF', overloaded: isOverloaded });
-                    GameState.lasers.push({ x: sx, y: sy - 8, vx: isOverloaded ? 11.8 : 9.8, vy: -1.1, kind: 'electro', color: '#FFD166', overloaded: isOverloaded });
-                    GameState.lasers.push({ x: sx, y: sy + 8, vx: isOverloaded ? 11.8 : 9.8, vy: 1.1, kind: 'electro', color: '#FFD166', overloaded: isOverloaded });
+                    GameState.lasers.push({
+                        x: sx,
+                        y: sy,
+                        vx: isOverloaded ? 12.2 : 10.2,
+                        vy: 0,
+                        kind: 'electro',
+                        color: isOverloaded ? '#FFD166' : '#C49BFF',
+                        overloaded: isOverloaded
+                    });
+                    GameState.lasers.push({
+                        x: sx,
+                        y: sy - 8,
+                        vx: isOverloaded ? 11.8 : 9.8,
+                        vy: -1.1,
+                        kind: 'electro',
+                        color: '#FFD166',
+                        overloaded: isOverloaded
+                    });
+                    GameState.lasers.push({
+                        x: sx,
+                        y: sy + 8,
+                        vx: isOverloaded ? 11.8 : 9.8,
+                        vy: 1.1,
+                        kind: 'electro',
+                        color: '#FFD166',
+                        overloaded: isOverloaded
+                    });
                     if (isOverloaded) {
-                        GameState.lasers.push({ x: sx - 2, y: sy - 14, vx: 11.4, vy: -2.0, kind: 'electro', color: '#FF9E73', overloaded: true });
-                        GameState.lasers.push({ x: sx - 2, y: sy + 14, vx: 11.4, vy: 2.0, kind: 'electro', color: '#FF9E73', overloaded: true });
+                        GameState.lasers.push({
+                            x: sx - 2,
+                            y: sy - 14,
+                            vx: 11.4,
+                            vy: -2.0,
+                            kind: 'electro',
+                            color: '#FF9E73',
+                            overloaded: true
+                        });
+                        GameState.lasers.push({
+                            x: sx - 2,
+                            y: sy + 14,
+                            vx: 11.4,
+                            vy: 2.0,
+                            kind: 'electro',
+                            color: '#FF9E73',
+                            overloaded: true
+                        });
                     }
                     GameState.autoWeaponCooldown = isOverloaded ? 11 : 19;
                 }
@@ -3072,7 +3414,15 @@
             if (GameState.laserCooldown > 0) {
                 GameState.laserCooldown--;
             } else {
-                GameState.lasers.push({ x: GameState.ship.x + 22, y: GameState.ship.y, vx: isOverloaded ? 14.0 : 12.0, vy: 0, kind: 'laser', color: isOverloaded ? '#FFD166' : '#FF7A45', overloaded: isOverloaded });
+                GameState.lasers.push({
+                    x: GameState.ship.x + 22,
+                    y: GameState.ship.y,
+                    vx: isOverloaded ? 14.0 : 12.0,
+                    vy: 0,
+                    kind: 'laser',
+                    color: isOverloaded ? '#FFD166' : '#FF7A45',
+                    overloaded: isOverloaded
+                });
                 GameState.laserCooldown = isOverloaded ? 7 : 11;
                 RetroAudio.playSfx('laser');
             }
@@ -3300,6 +3650,7 @@
             ctx.textBaseline = 'middle';
             ctx.fillText(p.icon, p.x, drawY + 1);
             ctx.restore();
+        window.drawPowerupFx?.(ctx, p, drawY);
 
             const dist = Math.hypot(GameState.ship.x - p.x, GameState.ship.y - drawY);
             const dronePickup = GameState.drones.some(dr => Math.hypot(dr.x - p.x, dr.y - drawY) <= p.r + 14);
@@ -3532,7 +3883,7 @@
                         for (let n = GameState.asteroids.length - 1; n >= 0 && jumps < maxJumps; n--) {
                             const near = GameState.asteroids[n];
                             if (Math.hypot(near.x - hitX, near.y - hitY) <= (l.overloaded ? 175 : 130)) {
-                                GameState.lightningArcs.push({ x1: hitX, y1: hitY, x2: near.x, y2: near.y, life: 12 });
+                                GameState.lightningArcs.push({x1: hitX, y1: hitY, x2: near.x, y2: near.y, life: 12});
                                 spawnParticles(near.x, near.y, '#C49BFF', 10);
                                 GameState.score += Math.round(25 * scoreBonusFactor);
                                 GameState.asteroids.splice(n, 1);
@@ -3772,12 +4123,12 @@
             if (!GameState.running || !e.touches[0]) return;
             e.preventDefault();
             updatePointer(e.touches[0].clientX, e.touches[0].clientY);
-        }, { passive: false });
+        }, {passive: false});
 
         canvas.addEventListener('touchstart', e => {
             if (!GameState.running || !e.touches[0]) return;
             updatePointer(e.touches[0].clientX, e.touches[0].clientY);
-        }, { passive: true });
+        }, {passive: true});
 
         canvas.addEventListener('dblclick', () => {
             if (GameState.running) triggerPulseBoost();
@@ -3814,42 +4165,42 @@
     // =========================================================================
     const BUILDER_PARTS = {
         bg: [
-            { id: 'cosmos', name: 'Sternen-Kosmos', top: '#0F2228', bottom: '#1D414C', accent: '#C86432' },
-            { id: 'venus', name: 'Venus-Wolken', top: '#2E1A16', bottom: '#8F4929', accent: '#F2C879' },
-            { id: 'mars', name: 'Mars-Wüste', top: '#241410', bottom: '#A34B20', accent: '#EDE4D3' },
-            { id: 'saturn', name: 'Saturn-Ringe', top: '#131D2B', bottom: '#2B4B59', accent: '#E6A15C' },
-            { id: 'crystal', name: 'Kristall-Welt', top: '#152A2E', bottom: '#2B6E75', accent: '#9FE8FA' },
-            { id: 'cabin', name: 'Kabinen-Blick', top: '#17323A', bottom: '#3A2A1D', accent: '#C86432' }
+            {id: 'cosmos', name: 'Sternen-Kosmos', top: '#0F2228', bottom: '#1D414C', accent: '#C86432'},
+            {id: 'venus', name: 'Venus-Wolken', top: '#2E1A16', bottom: '#8F4929', accent: '#F2C879'},
+            {id: 'mars', name: 'Mars-Wüste', top: '#241410', bottom: '#A34B20', accent: '#EDE4D3'},
+            {id: 'saturn', name: 'Saturn-Ringe', top: '#131D2B', bottom: '#2B4B59', accent: '#E6A15C'},
+            {id: 'crystal', name: 'Kristall-Welt', top: '#152A2E', bottom: '#2B6E75', accent: '#9FE8FA'},
+            {id: 'cabin', name: 'Kabinen-Blick', top: '#17323A', bottom: '#3A2A1D', accent: '#C86432'}
         ],
         nose: [
-            { id: 'copper', name: 'Kupfer-Spitze', color: '#C86432', tip: '#F6F0E4' },
-            { id: 'chrome', name: 'Chrom-Nadel', color: '#D6CFC2', tip: '#C86432' },
-            { id: 'gold', name: 'Sonnen-Gold', color: '#D49B4B', tip: '#17323A' },
-            { id: 'radar', name: 'Atom-Kuppel', color: '#2B6E75', tip: '#FFD166' }
+            {id: 'copper', name: 'Kupfer-Spitze', color: '#C86432', tip: '#F6F0E4'},
+            {id: 'chrome', name: 'Chrom-Nadel', color: '#D6CFC2', tip: '#C86432'},
+            {id: 'gold', name: 'Sonnen-Gold', color: '#D49B4B', tip: '#17323A'},
+            {id: 'radar', name: 'Atom-Kuppel', color: '#2B6E75', tip: '#FFD166'}
         ],
         body: [
-            { id: 'ivory', name: 'Valkyrie-Creme', color: '#F6F0E4', stripe: '#C86432' },
-            { id: 'silver', name: 'Polier-Silber', color: '#D8D2C5', stripe: '#17323A' },
-            { id: 'teal', name: 'Äther-Petrol', color: '#24525E', stripe: '#F2C879' },
-            { id: 'crimson', name: 'Mars-Kupfer', color: '#B55327', stripe: '#F6F0E4' }
+            {id: 'ivory', name: 'Valkyrie-Creme', color: '#F6F0E4', stripe: '#C86432'},
+            {id: 'silver', name: 'Polier-Silber', color: '#D8D2C5', stripe: '#17323A'},
+            {id: 'teal', name: 'Äther-Petrol', color: '#24525E', stripe: '#F2C879'},
+            {id: 'crimson', name: 'Mars-Kupfer', color: '#B55327', stripe: '#F6F0E4'}
         ],
         fins: [
-            { id: 'swept', name: 'Pfeil-Flossen', color: '#C86432', style: 'swept' },
-            { id: 'delta', name: 'Delta-Flügel', color: '#9C7444', style: 'delta' },
-            { id: 'ring', name: 'Atom-Ring', color: '#17323A', style: 'ring' },
-            { id: 'classic', name: 'Art-Deco-Steg', color: '#D49B4B', style: 'classic' }
+            {id: 'swept', name: 'Pfeil-Flossen', color: '#C86432', style: 'swept'},
+            {id: 'delta', name: 'Delta-Flügel', color: '#9C7444', style: 'delta'},
+            {id: 'ring', name: 'Atom-Ring', color: '#17323A', style: 'ring'},
+            {id: 'classic', name: 'Art-Deco-Steg', color: '#D49B4B', style: 'classic'}
         ],
         engine: [
-            { id: 'ion', name: 'Ionen-Strahl', flame: '#F29C50', core: '#FFF8EB' },
-            { id: 'plasma', name: 'Äther-Plasma', flame: '#6FE3EA', core: '#FFFFFF' },
-            { id: 'atomic', name: 'Atom-Schub', flame: '#FF6B4A', core: '#FFE082' },
-            { id: 'solar', name: 'Sonnen-Düse', flame: '#E8B059', core: '#FFFDF7' }
+            {id: 'ion', name: 'Ionen-Strahl', flame: '#F29C50', core: '#FFF8EB'},
+            {id: 'plasma', name: 'Äther-Plasma', flame: '#6FE3EA', core: '#FFFFFF'},
+            {id: 'atomic', name: 'Atom-Schub', flame: '#FF6B4A', core: '#FFE082'},
+            {id: 'solar', name: 'Sonnen-Düse', flame: '#E8B059', core: '#FFFDF7'}
         ],
         decal: [
-            { id: 'atom', name: 'Atom-Orbit', symbol: '⚛' },
-            { id: 'star', name: 'Nordstern', symbol: '★' },
-            { id: 'bolt', name: 'Impuls-Blitz', symbol: '⚡' },
-            { id: 'crescent', name: 'Mond-Siegel', symbol: '☾' }
+            {id: 'atom', name: 'Atom-Orbit', symbol: '⚛'},
+            {id: 'star', name: 'Nordstern', symbol: '★'},
+            {id: 'bolt', name: 'Impuls-Blitz', symbol: '⚡'},
+            {id: 'crescent', name: 'Mond-Siegel', symbol: '☾'}
         ]
     };
 
@@ -4165,5 +4516,7 @@
         RetroAudio.updateUI();
     });
 </script>
+<script src="astra-enhance.js"></script>
+<script src="astra-enhance2.js"></script>
 </body>
 </html>
