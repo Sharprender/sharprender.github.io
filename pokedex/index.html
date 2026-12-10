@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="de" class="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pokédex Pro – Interaktive Pokémon-Datenbank</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        pokedex: {
+                            red: '#EF4444',
+                            dark: '#0B1120',
+                            card: '#131C31',
+                            border: '#1E293B',
+                        },
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        /* Benutzerdefinierte Scrollbar und sanfte Animationen */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.4);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(100, 116, 139, 0.5);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.8);
+        }
+        @keyframes spinPokeball {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .pokeball-spin {
+            animation: spinPokeball 1.1s cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite;
+        }
+        .pixelated {
+            image-rendering: pixelated;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-900 dark:bg-[#0B1120] dark:text-slate-100 font-sans min-h-screen flex flex-col transition-colors duration-200">
+
+<!-- Kopfbereich / Navigation -->
+<header class="sticky top-0 z-30 backdrop-blur-md bg-white/85 dark:bg-[#0B1120]/85 border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+        <!-- Logo & Titel -->
+        <div class="flex items-center gap-3">
+            <div class="relative w-10 h-10 rounded-full bg-gradient-to-b from-red-500 via-red-500 to-white border-2 border-slate-900 dark:border-slate-200 shadow-md flex items-center justify-center overflow-hidden">
+                <div class="absolute inset-x-0 top-1/2 h-1 bg-slate-900 -translate-y-1/2"></div>
+                <div class="relative z-10 w-3.5 h-3.5 rounded-full bg-white border-2 border-slate-900"></div>
+            </div>
+            <div>
+                <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight flex items-center gap-2">
+                    Pokédex <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-red-500/15 text-red-600 dark:text-red-400">DE / EN</span>
+                </h1>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Live-Datenbank mit Werten, Artworks &amp; Medien-Auftritten</p>
+            </div>
+        </div>
+
+        <!-- Status & Theme-Umschalter -->
+        <div class="flex items-center gap-3">
+            <div id="cacheStatus" class="hidden sm:flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full bg-slate-200/70 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span id="loadedCountText">Lade Index...</span>
+            </div>
+
+            <button
+                    id="themeToggle"
+                    type="button"
+                    aria-label="Farbschema wechseln"
+                    class="p-2.5 rounded-xl bg-slate-200/80 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition cursor-pointer"
+            >
+                <!-- Sonne (für Dark Mode) -->
+                <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+                <!-- Mond (für Light Mode) -->
+                <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                </svg>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Hauptbereich -->
+<main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Filter- und Suchleiste -->
+    <section class="bg-white dark:bg-[#131C31] border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+            <!-- Suchfeld -->
+            <div class="md:col-span-5 relative">
+                <label for="searchInput" class="sr-only">Pokémon suchen</label>
+                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+                    </svg>
+                </div>
+                <input
+                        id="searchInput"
+                        type="text"
+                        placeholder="Name (z. B. Glurak, Pikachu) oder Nr. (#025)..."
+                        class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-red-500 transition"
+                />
+                <button
+                        id="clearSearchBtn"
+                        type="button"
+                        title="Suche leeren"
+                        class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                >
+                    ✕
+                </button>
+            </div>
+
+            <!-- Generation / Region Filter -->
+            <div class="md:col-span-3">
+                <label for="genFilter" class="sr-only">Generation / Region</label>
+                <select
+                        id="genFilter"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-red-500 cursor-pointer"
+                >
+                    <option value="all">Alle Generationen (1–9)</option>
+                    <option value="1">Gen 1 – Kanto (#001–#151)</option>
+                    <option value="2">Gen 2 – Johto (#152–#251)</option>
+                    <option value="3">Gen 3 – Hoenn (#252–#386)</option>
+                    <option value="4">Gen 4 – Sinnoh (#387–#493)</option>
+                    <option value="5">Gen 5 – Einall (#494–#649)</option>
+                    <option value="6">Gen 6 – Kalos (#650–#721)</option>
+                    <option value="7">Gen 7 – Alola (#722–#809)</option>
+                    <option value="8">Gen 8 – Galar / Hisui (#810–#905)</option>
+                    <option value="9">Gen 9 – Paldea (#906–#1025)</option>
+                </select>
+            </div>
+
+            <!-- Sortierung -->
+            <div class="md:col-span-2">
+                <label for="sortSelect" class="sr-only">Sortierung</label>
+                <select
+                        id="sortSelect"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-red-500 cursor-pointer"
+                >
+                    <option value="id-asc">Nr. aufsteigend</option>
+                    <option value="id-desc">Nr. absteigend</option>
+                    <option value="name-asc">Name A–Z</option>
+                    <option value="name-desc">Name Z–A</option>
+                    <option value="bst-desc">Basiswerte (Hoch)</option>
+                    <option value="bst-asc">Basiswerte (Niedrig)</option>
+                </select>
+            </div>
+
+            <!-- Filter zurücksetzen -->
+            <div class="md:col-span-2">
+                <button
+                        id="resetFiltersBtn"
+                        type="button"
+                        class="w-full py-2.5 px-4 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-sm font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                    Zurücksetzen
+                </button>
+            </div>
+        </div>
+
+        <!-- Typ-Filter (Alle 18 Typen) -->
+        <div class="pt-1">
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Nach Typ filtern</span>
+                <span id="activeFilterSummary" class="text-xs text-slate-500 dark:text-slate-400"></span>
+            </div>
+            <div id="typeFilterContainer" class="flex flex-wrap gap-1.5">
+                <!-- Wird dynamisch per JS mit allen 18 Typen befüllt -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Lade-Anzeige -->
+    <div id="loadingState" class="hidden py-16 flex flex-col items-center justify-center text-center space-y-4">
+        <div class="relative w-14 h-14 rounded-full bg-gradient-to-b from-red-500 via-red-500 to-white border-4 border-slate-800 dark:border-slate-200 shadow-lg pokeball-spin flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-x-0 top-1/2 h-1.5 bg-slate-800 dark:bg-slate-200 -translate-y-1/2"></div>
+            <div class="relative z-10 w-4 h-4 rounded-full bg-white border-4 border-slate-800 dark:border-slate-200"></div>
+        </div>
+        <p id="loadingMessage" class="text-sm font-medium text-slate-600 dark:text-slate-300">Lade Pokémon-Daten aus der PokéAPI...</p>
+    </div>
+
+    <!-- Fehlermeldung / Keine Treffer -->
+    <div id="emptyState" class="hidden py-16 px-4 text-center bg-white dark:bg-[#131C31] border border-slate-200 dark:border-slate-800 rounded-2xl">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-red-500/10 text-red-500 mb-3">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+        </div>
+        <h2 class="text-lg font-bold mb-1">Keine Pokémon gefunden</h2>
+        <p id="emptyMessage" class="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto mb-4">
+            Für deine aktuelle Kombination aus Suchbegriff, Generation und Typ wurden keine Einträge gefunden.
+        </p>
+        <button
+                id="emptyResetBtn"
+                type="button"
+                class="px-4 py-2 rounded-xl bg-red-500 hover:bg-red-600 text-white text-sm font-semibold transition cursor-pointer"
+        >
+            Alle Filter zurücksetzen
+        </button>
+    </div>
+
+    <!-- Pokémon Grid -->
+    <section aria-label="Pokémon Übersicht">
+        <div id="pokemonGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            <!-- Karten werden dynamisch gerendert -->
+        </div>
+    </section>
+
+    <!-- Paginierung / Mehr laden -->
+    <div id="loadMoreContainer" class="hidden pt-2 pb-6 flex flex-col items-center gap-2">
+        <button
+                id="loadMoreBtn"
+                type="button"
+                class="px-6 py-3 rounded-xl bg-red-500 hover:bg-red-600 active:scale-[0.99] text-white font-semibold text-sm shadow-md shadow-red-500/20 transition cursor-pointer"
+        >
+            Weitere Pokémon laden
+        </button>
+        <span id="paginationInfo" class="text-xs text-slate-500 dark:text-slate-400"></span>
+    </div>
+</main>
+
+<!-- Detail-Modal -->
+<div
+        id="detailModal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalPokemonName"
+        class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-950/75 backdrop-blur-sm p-3 sm:p-6 flex items-start sm:items-center justify-center"
+>
+    <div
+            id="modalCard"
+            class="relative w-full max-w-4xl bg-white dark:bg-[#131C31] border border-slate-200 dark:border-slate-700 rounded-3xl shadow-2xl overflow-hidden my-auto"
+    >
+        <!-- Oberer Header mit Typ-Farbverlauf -->
+        <div id="modalHero" class="relative p-6 sm:p-8 text-white transition-colors duration-300">
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-1">
+                        <span id="modalDexNumber" class="text-sm font-extrabold tracking-wider bg-black/25 px-2.5 py-0.5 rounded-full">#001</span>
+                        <span id="modalGenBadge" class="text-xs font-semibold bg-white/20 px-2.5 py-0.5 rounded-full">Gen 1 · Kanto</span>
+                    </div>
+                    <h2 id="modalPokemonName" class="text-2xl sm:text-4xl font-extrabold tracking-tight">Bisasam</h2>
+                    <p id="modalGenus" class="text-sm text-white/90 font-medium mt-0.5">Samen-Pokémon</p>
+                    <div id="modalTypes" class="flex flex-wrap gap-2 mt-3"></div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <!-- Shiny Umschalter -->
+                    <button
+                            id="shinyToggleBtn"
+                            type="button"
+                            title="Schillernde (Shiny) Form umschalten"
+                            class="px-3 py-2 rounded-xl bg-black/25 hover:bg-black/40 text-white text-xs font-semibold flex items-center gap-1.5 backdrop-blur-sm transition cursor-pointer"
+                    >
+                        <span>✨</span>
+                        <span id="shinyToggleLabel">Normal</span>
+                    </button>
+
+                    <!-- Schließen -->
+                    <button
+                            id="closeModalBtn"
+                            type="button"
+                            aria-label="Detailansicht schließen"
+                            class="w-10 h-10 rounded-xl bg-black/25 hover:bg-black/40 text-white flex items-center justify-center text-lg font-bold transition cursor-pointer"
+                    >
+                        ✕
+                    </button>
+                </div>
+            </div>
+
+            <!-- Artwork & Pixel-Sprites -->
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-12 items-center gap-4">
+                <div class="sm:col-span-7 flex justify-center">
+                    <img
+                            id="modalArtwork"
+                            src=""
+                            alt="Pokémon Artwork"
+                            class="w-48 h-48 sm:w-56 sm:h-56 object-contain drop-shadow-[0_14px_20px_rgba(0,0,0,0.45)] transition-transform duration-300 hover:scale-105"
+                    />
+                </div>
+                <div class="sm:col-span-5 bg-black/20 backdrop-blur-md rounded-2xl p-3.5 border border-white/15">
+                    <p class="text-[11px] uppercase tracking-wider font-bold text-white/80 mb-2">Spiel-Sprites &amp; Icons</p>
+                    <div class="grid grid-cols-3 gap-2 text-center">
+                        <div class="bg-white/10 rounded-xl p-2 flex flex-col items-center justify-center">
+                            <img id="spriteFront" src="" alt="Vorne" class="w-14 h-14 object-contain pixelated" />
+                            <span class="text-[10px] text-white/80 mt-1">Standard</span>
+                        </div>
+                        <div class="bg-white/10 rounded-xl p-2 flex flex-col items-center justify-center">
+                            <img id="spriteShiny" src="" alt="Shiny" class="w-14 h-14 object-contain pixelated" />
+                            <span class="text-[10px] text-white/80 mt-1">Shiny</span>
+                        </div>
+                        <div class="bg-white/10 rounded-xl p-2 flex flex-col items-center justify-center">
+                            <img id="spriteIcon" src="" alt="Icon" class="w-14 h-14 object-contain pixelated" />
+                            <span class="text-[10px] text-white/80 mt-1">Icon / Mini</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detail-Inhalt -->
+        <div class="p-6 sm:p-8 space-y-6 max-h-[65vh] overflow-y-auto">
+            <!-- Pokédex-Eintrag (Flavor Text) -->
+            <div class="bg-slate-100 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Pokédex-Eintrag</h3>
+                <p id="modalFlavorText" class="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200">
+                    Lade Beschreibung...
+                </p>
+            </div>
+
+            <!-- Basisdaten Grid (Größe, Gewicht, Fangrate, Fähigkeiten) -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="bg-slate-100 dark:bg-slate-900/70 rounded-2xl p-3.5 border border-slate-200 dark:border-slate-800">
+                    <span class="text-xs text-slate-500 dark:text-slate-400 block">Größe</span>
+                    <span id="modalHeight" class="text-base font-bold mt-0.5 block">0,7 m</span>
+                </div>
+                <div class="bg-slate-100 dark:bg-slate-900/70 rounded-2xl p-3.5 border border-slate-200 dark:border-slate-800">
+                    <span class="text-xs text-slate-500 dark:text-slate-400 block">Gewicht</span>
+                    <span id="modalWeight" class="text-base font-bold mt-0.5 block">6,9 kg</span>
+                </div>
+                <div class="bg-slate-100 dark:bg-slate-900/70 rounded-2xl p-3.5 border border-slate-200 dark:border-slate-800">
+                    <span class="text-xs text-slate-500 dark:text-slate-400 block">Fangrate</span>
+                    <span id="modalCaptureRate" class="text-base font-bold mt-0.5 block">45</span>
+                </div>
+                <div class="bg-slate-100 dark:bg-slate-900/70 rounded-2xl p-3.5 border border-slate-200 dark:border-slate-800">
+                    <span class="text-xs text-slate-500 dark:text-slate-400 block">Basis-EP</span>
+                    <span id="modalBaseExp" class="text-base font-bold mt-0.5 block">64</span>
+                </div>
+            </div>
+
+            <!-- Fähigkeiten -->
+            <div>
+                <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Fähigkeiten</h3>
+                <div id="modalAbilities" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <!-- Basiswerte (Stats) -->
+            <div>
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Basiswerte (Stats)</h3>
+                    <span class="text-sm font-extrabold px-3 py-1 rounded-full bg-slate-200 dark:bg-slate-800">
+              Gesamt (BST): <span id="modalBstTotal" class="text-red-500">318</span>
+            </span>
+                </div>
+                <div id="modalStatsContainer" class="space-y-2.5"></div>
+            </div>
+
+            <!-- Auftritte: Spiele, Serien & Filme -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-2 border-t border-slate-200 dark:border-slate-800">
+                <!-- Videospiel-Editionen -->
+                <div class="bg-slate-100 dark:bg-slate-900/70 rounded-2xl p-4 border border-slate-200 dark:border-slate-800">
+                    <h3 class="text-sm font-bold flex items-center gap-2 mb-2.5">
+                        <span>🎮</span> Auftritte in Videospielen
+                    </h3>
+                    <div id="modalGamesList" class="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto pr-1"></div>
+                </div>
+
+                <!-- Serien & Filme -->
+                <div class="bg-slate-100 dark:bg-slate-900/70 rounded-2xl p-4 border border-slate-200 dark:border-slate-800">
+                    <h3 class="text-sm font-bold flex items-center gap-2 mb-2.5">
+                        <span>🎬</span> Serien &amp; Filme
+                    </h3>
+                    <div id="modalMediaList" class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    /**
+     * =========================================================================
+     * KONFIGURATION & DEUTSCHE MAPPINGS
+     * =========================================================================
+     */
+    const API_BASE = 'https://pokeapi.co/api/v2';
+    const STORAGE_KEY_NAMES = 'pokedex_de_names_v1';
+    const STORAGE_KEY_DETAILS = 'pokedex_de_details_v1';
+
+    // Alle 18 Pokémon-Typen mit deutschen Namen & Tailwind-Farbklassen
+    const TYPE_INFO = {
+        normal:   { de: 'Normal',   bg: 'bg-stone-500',    hero: 'from-stone-600 to-stone-800',    ring: 'ring-stone-400' },
+        fire:     { de: 'Feuer',    bg: 'bg-orange-500',   hero: 'from-orange-500 to-red-700',     ring: 'ring-orange-400' },
+        water:    { de: 'Wasser',   bg: 'bg-sky-500',      hero: 'from-sky-500 to-blue-800',       ring: 'ring-sky-400' },
+        electric: { de: 'Elektro',  bg: 'bg-amber-400 text-slate-950', hero: 'from-amber-400 to-yellow-700', ring: 'ring-amber-300' },
+        grass:    { de: 'Pflanze',  bg: 'bg-emerald-500',  hero: 'from-emerald-500 to-green-800',  ring: 'ring-emerald-400' },
+        ice:      { de: 'Eis',      bg: 'bg-cyan-400 text-slate-950',  hero: 'from-cyan-400 to-sky-700',     ring: 'ring-cyan-300' },
+        fighting: { de: 'Kampf',    bg: 'bg-red-700',      hero: 'from-red-600 to-rose-900',       ring: 'ring-red-400' },
+        poison:   { de: 'Gift',     bg: 'bg-purple-600',   hero: 'from-purple-600 to-fuchsia-900', ring: 'ring-purple-400' },
+        ground:   { de: 'Boden',    bg: 'bg-amber-600',    hero: 'from-amber-600 to-stone-800',    ring: 'ring-amber-500' },
+        flying:   { de: 'Flug',     bg: 'bg-indigo-400',   hero: 'from-indigo-400 to-blue-700',    ring: 'ring-indigo-300' },
+        psychic:  { de: 'Psycho',   bg: 'bg-pink-500',     hero: 'from-pink-500 to-purple-800',    ring: 'ring-pink-400' },
+        bug:      { de: 'Käfer',    bg: 'bg-lime-600',     hero: 'from-lime-500 to-emerald-800',   ring: 'ring-lime-400' },
+        rock:     { de: 'Gestein',  bg: 'bg-yellow-700',   hero: 'from-yellow-700 to-stone-900',   ring: 'ring-yellow-500' },
+        ghost:    { de: 'Geist',    bg: 'bg-violet-700',   hero: 'from-violet-700 to-indigo-950',  ring: 'ring-violet-400' },
+        dragon:   { de: 'Drache',   bg: 'bg-indigo-600',   hero: 'from-indigo-600 to-violet-950',  ring: 'ring-indigo-400' },
+        dark:     { de: 'Unlicht',  bg: 'bg-neutral-700',  hero: 'from-neutral-700 to-slate-950',  ring: 'ring-neutral-400' },
+        steel:    { de: 'Stahl',    bg: 'bg-slate-500',    hero: 'from-slate-500 to-slate-800',    ring: 'ring-slate-400' },
+        fairy:    { de: 'Fee',      bg: 'bg-rose-400',     hero: 'from-rose-400 to-pink-700',      ring: 'ring-rose-300' },
+    };
+
+    // Generationen-Bereiche (National-Dex) + zugehörige Anime-Ära
+    const GENERATIONS = [
+        { gen: 1, name: 'Gen 1 · Kanto', min: 1, max: 151, anime: 'Pokémon – Indigo-Liga & Orange-Archipel (Staffel 1–2)' },
+        { gen: 2, name: 'Gen 2 · Johto', min: 152, max: 251, anime: 'Pokémon – Die Johto-Reisen & Master Quest (Staffel 3–5)' },
+        { gen: 3, name: 'Gen 3 · Hoenn', min: 252, max: 386, anime: 'Pokémon – Advanced Generation & Kampfzone (Staffel 6–9)' },
+        { gen: 4, name: 'Gen 4 · Sinnoh', min: 387, max: 493, anime: 'Pokémon – Diamond & Pearl (Staffel 10–13)' },
+        { gen: 5, name: 'Gen 5 · Einall', min: 494, max: 649, anime: 'Pokémon – Schwarz & Weiß (Staffel 14–16)' },
+        { gen: 6, name: 'Gen 6 · Kalos', min: 650, max: 721, anime: 'Pokémon – XY & XYZ (Staffel 17–19)' },
+        { gen: 7, name: 'Gen 7 · Alola', min: 722, max: 809, anime: 'Pokémon – Sonne & Mond (Staffel 20–22)' },
+        { gen: 8, name: 'Gen 8 · Galar', min: 810, max: 905, anime: 'Pokémon Reisen: Die Serie (Staffel 23–25)' },
+        { gen: 9, name: 'Gen 9 · Paldea', min: 906, max: 1025, anime: 'Pokémon Horizonte: Die Serie (ab Staffel 26)' },
+    ];
+
+    // Deutsche Namen für Editionen aus game_indices
+    const GAME_VERSIONS_DE = {
+        red: 'Pokémon Rot',
+        blue: 'Pokémon Blau',
+        yellow: 'Pokémon Gelb',
+        gold: 'Pokémon Gold',
+        silver: 'Pokémon Silber',
+        crystal: 'Pokémon Kristall',
+        ruby: 'Pokémon Rubin',
+        sapphire: 'Pokémon Saphir',
+        emerald: 'Pokémon Smaragd',
+        firered: 'Pokémon Feuerrot',
+        leafgreen: 'Pokémon Blattgrün',
+        diamond: 'Pokémon Diamant',
+        pearl: 'Pokémon Perl',
+        platinum: 'Pokémon Platin',
+        heartgold: 'Pokémon HeartGold',
+        soulsilver: 'Pokémon SoulSilver',
+        black: 'Pokémon Schwarz',
+        white: 'Pokémon Weiß',
+        'black-2': 'Pokémon Schwarz 2',
+        'white-2': 'Pokémon Weiß 2',
+        x: 'Pokémon X',
+        y: 'Pokémon Y',
+        'omega-ruby': 'Pokémon Omega Rubin',
+        'alpha-sapphire': 'Pokémon Alpha Saphir',
+        sun: 'Pokémon Sonne',
+        moon: 'Pokémon Mond',
+        'ultra-sun': 'Pokémon Ultrasonne',
+        'ultra-moon': 'Pokémon Ultramond',
+        'lets-go-pikachu': "Let's Go, Pikachu!",
+        'lets-go-eevee': "Let's Go, Evoli!",
+        sword: 'Pokémon Schwert',
+        shield: 'Pokémon Schild',
+        'brilliant-diamond': 'Strahlender Diamant',
+        'shining-pearl': 'Leuchtende Perle',
+        'legends-arceus': 'Legenden: Arceus',
+        scarlet: 'Pokémon Karmesin',
+        violet: 'Pokémon Purpur',
+    };
+
+    // Kuratierte Serien- & Film-Highlights für ikonische Pokémon
+    const ICONIC_MEDIA_APPEARANCES = {
+        1:   ['Serie: Ashs Bisasam (Indigo-Liga, Hoenn-Kampfzone, Pokémon Reisen)', 'Film: Mewtu gegen Mew (1998)'],
+        4:   ['Serie: Ashs Glumanda (Folge 11 „Glumanda – ein Pokémon in Nöten“)', 'Special: Pokémon Origins (Rots Starter)'],
+        6:   ['Serie: Ashs Glurak (Kanto-Liga, Charicific Valley, Einall, Reisen)', 'Filme: Im Bann der Icognito, Meisterdetektiv Pikachu'],
+        7:   ['Serie: Ashs Schiggy & die Schiggy-Meute', 'Special: Pokémon Origins'],
+        25:  ['Serie: Hauptcharakter an Ash Ketchums Seite (Staffel 1–25) & Flug-Pikachu in Horizonte', 'Filme: Alle 23 Kinofilme + „Pokémon Meisterdetektiv Pikachu“ (2019)'],
+        39:  ['Serie: Singendes Pummeluff mit Mikrofon-Marker (Kanto bis Alola)', 'Film: Meisterdetektiv Pikachu'],
+        52:  ['Serie: Team Rockets sprechendes Mauzi (Staffel 1–25)', 'Filme: Nahezu alle Kinofilme an der Seite von Jessie & James'],
+        94:  ['Serie: Ashs Gengar (Pokémon Reisen – Weltmeister-Team)', 'Special: Pokémon Zwielichtschwingen'],
+        133: ['Serie: Maikes, Serenas, Lanas & Chloes Evoli', 'Spiele/Specials: Let’s Go, Evoli!'],
+        143: ['Serie: Ashs Relaxo (Orange-Archipel & Kampfzone)', 'Film: Lucario und das Geheimnis von Mew'],
+        149: ['Serie: Ashs Dragoran (Pokémon Reisen)', 'Film: Mewtu gegen Mew (Postbote)'],
+        150: ['Filme: Mewtu gegen Mew (1998), Mewtu kehrt zurück, Genesect und die wiedererwachte Legende, Meisterdetektiv Pikachu'],
+        151: ['Filme: Mewtu gegen Mew, Lucario und das Geheimnis von Mew', 'Serie: Projekt Mew (Pokémon Reisen)'],
+        175: ['Serie: Mistys Togepi (Kanto & Johto)', 'Film: Die Macht des Einzelnen'],
+        249: ['Film: Pokémon 2 – Die Macht des Einzelnen (1999)', 'Serie: Johto & Pokémon Reisen'],
+        250: ['Serie: Folge 1 „Pika – Pikachu“ (erster Auftritt überhaupt)', 'Film: Du bist dran! (2017)'],
+        257: ['Serie: Maikes Lohgock (Hoenn & Kampfzone)', 'Film: Destiny Deoxys'],
+        282: ['Serie: Dianthas Mega-Guardevoir (XY & Reisen)', 'Special: Pokémon Generationen'],
+        384: ['Film: Destiny Deoxys (2004)', 'Serie: Schwarzes Rayquaza in Pokémon Horizonte'],
+        445: ['Serie: Cynthias Knakrack (Sinnoh & Pokémon Reisen)', 'Special: Pokémon Generationen'],
+        448: ['Film: Lucario und das Geheimnis von Mew (2005)', 'Serie: Ashs Mega-Lucario (Pokémon Reisen)'],
+        493: ['Film: Arceus und das Juwel des Lebens (2009)', 'Serie: Pokémon-Legenden: Arceus Special'],
+        658: ['Serie: Ash-Quajutsu (Pokémon XYZ)', 'Film: Volcanion und das mechanische Wunderwerk'],
+        700: ['Serie: Serenas Feelinara (XY & Reisen)', 'Short: Pikachu und seine Evoli-Freunde'],
+        778: ['Serie: Jessies Mimigma (Pokémon Sonne & Mond)', 'Short: Mimigma-Song'],
+        815: ['Serie: Gohs Liberlo (Pokémon Reisen)', 'Special: Pokémon Zwielichtschwingen'],
+        906: ['Serie: Likos Felori / Feliospa (Pokémon Horizonte)', 'Web-Serie: Winde aus Paldea'],
+    };
+
+    // Deutsche Stat-Namen
+    const STAT_LABELS_DE = {
+        hp: 'KP',
+        attack: 'Angriff',
+        defense: 'Verteidigung',
+        'special-attack': 'Sp.-Angriff',
+        'special-defense': 'Sp.-Vert.',
+        speed: 'Initiative',
+    };
+
+    /**
+     * =========================================================================
+     * ANWENDUNGSZUSTAND & CACHE
+     * =========================================================================
+     */
+    const state = {
+        allIndex: [],           // Liste { id, enName, deName } für alle 1025 Pokémon
+        filteredIndex: [],      // Gefilterte Liste
+        detailsCache: {},       // Gecachte Pokémon-Daten nach ID
+        speciesCache: {},       // Gecachte Spezies-Daten nach ID
+        typePokemonSets: {},    // Cache für Typ-IDs (typeName -> Set of IDs)
+        selectedType: 'all',
+        selectedGen: 'all',
+        searchQuery: '',
+        sortBy: 'id-asc',
+        pageSize: 24,
+        displayedCount: 0,
+        isLoading: false,
+        activeModalPokemonId: null,
+        isShinyModal: false,
+    };
+
+    // DOM-Elemente
+    const dom = {
+        grid: document.getElementById('pokemonGrid'),
+        searchInput: document.getElementById('searchInput'),
+        clearSearchBtn: document.getElementById('clearSearchBtn'),
+        genFilter: document.getElementById('genFilter'),
+        sortSelect: document.getElementById('sortSelect'),
+        resetFiltersBtn: document.getElementById('resetFiltersBtn'),
+        emptyResetBtn: document.getElementById('emptyResetBtn'),
+        typeFilterContainer: document.getElementById('typeFilterContainer'),
+        activeFilterSummary: document.getElementById('activeFilterSummary'),
+        loadingState: document.getElementById('loadingState'),
+        loadingMessage: document.getElementById('loadingMessage'),
+        emptyState: document.getElementById('emptyState'),
+        loadMoreContainer: document.getElementById('loadMoreContainer'),
+        loadMoreBtn: document.getElementById('loadMoreBtn'),
+        paginationInfo: document.getElementById('paginationInfo'),
+        loadedCountText: document.getElementById('loadedCountText'),
+        themeToggle: document.getElementById('themeToggle'),
+        // Modal Elemente
+        detailModal: document.getElementById('detailModal'),
+        modalHero: document.getElementById('modalHero'),
+        modalDexNumber: document.getElementById('modalDexNumber'),
+        modalGenBadge: document.getElementById('modalGenBadge'),
+        modalPokemonName: document.getElementById('modalPokemonName'),
+        modalGenus: document.getElementById('modalGenus'),
+        modalTypes: document.getElementById('modalTypes'),
+        shinyToggleBtn: document.getElementById('shinyToggleBtn'),
+        shinyToggleLabel: document.getElementById('shinyToggleLabel'),
+        closeModalBtn: document.getElementById('closeModalBtn'),
+        modalArtwork: document.getElementById('modalArtwork'),
+        spriteFront: document.getElementById('spriteFront'),
+        spriteShiny: document.getElementById('spriteShiny'),
+        spriteIcon: document.getElementById('spriteIcon'),
+        modalFlavorText: document.getElementById('modalFlavorText'),
+        modalHeight: document.getElementById('modalHeight'),
+        modalWeight: document.getElementById('modalWeight'),
+        modalCaptureRate: document.getElementById('modalCaptureRate'),
+        modalBaseExp: document.getElementById('modalBaseExp'),
+        modalAbilities: document.getElementById('modalAbilities'),
+        modalBstTotal: document.getElementById('modalBstTotal'),
+        modalStatsContainer: document.getElementById('modalStatsContainer'),
+        modalGamesList: document.getElementById('modalGamesList'),
+        modalMediaList: document.getElementById('modalMediaList'),
+    };
+
+    /**
+     * =========================================================================
+     * HILFSFUNKTIONEN
+     * =========================================================================
+     */
+    function formatDexId(id) {
+        return `#${String(id).padStart(4, '0')}`;
+    }
+
+    function capitalize(str) {
+        if (!str) return '';
+        return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+
+    function getGenerationById(id) {
+        return GENERATIONS.find((g) => id >= g.min && id <= g.max) || GENERATIONS[0];
+    }
+
+    function getArtworkUrl(id, shiny = false) {
+        if (shiny) {
+            return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/${id}.png`;
+        }
+        return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
+    }
+
+    function getFallbackSpriteUrl(id) {
+        return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
+    }
+
+    function loadLocalCache() {
+        try {
+            const savedDetails = localStorage.getItem(STORAGE_KEY_DETAILS);
+            if (savedDetails) {
+                state.detailsCache = JSON.parse(savedDetails);
+            }
+        } catch (e) {
+            console.warn('LocalStorage konnte nicht gelesen werden:', e);
+        }
+    }
+
+    function saveDetailsToLocalCache() {
+        try {
+            // Begrenzen auf max. 250 Einträge im localStorage, um Speicherlimit zu schonen
+            const keys = Object.keys(state.detailsCache);
+            if (keys.length > 250) {
+                const trimmed = {};
+                keys.slice(-200).forEach((k) => {
+                    trimmed[k] = state.detailsCache[k];
+                });
+                localStorage.setItem(STORAGE_KEY_DETAILS, JSON.stringify(trimmed));
+            } else {
+                localStorage.setItem(STORAGE_KEY_DETAILS, JSON.stringify(state.detailsCache));
+            }
+        } catch (e) {
+            // Speicher voll ignorieren
+        }
+    }
+
+    /**
+     * =========================================================================
+     * INITIALISIERUNG & INDEX-AUFBAU (INKL. DEUTSCHER NAMEN)
+     * =========================================================================
+     */
+    async function initApp() {
+        setupEventListeners();
+        renderTypeFilterButtons();
+        loadLocalCache();
+
+        showLoading(true, 'Lade Pokédex-Verzeichnis & deutsche Namen...');
+
+        try {
+            // 1. Basis-Liste aller 1025 Pokémon-Spezies laden
+            const speciesRes = await fetch(`${API_BASE}/pokemon-species?limit=1025`);
+            if (!speciesRes.ok) throw new Error('Fehler beim Laden der Pokémon-Liste');
+            const speciesData = await speciesRes.json();
+
+            // 2. Deutsche Namen aus dem GraphQL-Endpunkt der PokéAPI in einem einzigen Request holen (sehr schnell & API-schonend)
+            let germanNamesMap = {};
+            try {
+                const cachedNames = localStorage.getItem(STORAGE_KEY_NAMES);
+                if (cachedNames) {
+                    germanNamesMap = JSON.parse(cachedNames);
+                } else {
+                    const gqlQuery = {
+                        query: `query {
+                pokemon_v2_pokemonspeciesname(where: {language_id: {_eq: 6}}) {
+                  pokemon_species_id
+                  name
+                }
+              }`
+                    };
+                    const gqlRes = await fetch('https://beta.pokeapi.co/graphql/v1beta', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(gqlQuery),
+                    });
+                    if (gqlRes.ok) {
+                        const gqlJson = await gqlRes.json();
+                        const rows = gqlJson?.data?.pokemon_v2_pokemonspeciesname || [];
+                        rows.forEach((row) => {
+                            germanNamesMap[row.pokemon_species_id] = row.name;
+                        });
+                        localStorage.setItem(STORAGE_KEY_NAMES, JSON.stringify(germanNamesMap));
+                    }
+                }
+            } catch (err) {
+                console.warn('GraphQL deutsche Namen Fallback aktiv:', err);
+            }
+
+            // Index zusammenbauen
+            state.allIndex = speciesData.results.map((item, idx) => {
+                const id = idx + 1;
+                const enName = capitalize(item.name);
+                const deName = germanNamesMap[id] || enName;
+                return { id, enName, deName };
+            });
+
+            dom.loadedCountText.textContent = `${state.allIndex.length} Pokémon bereit`;
+            await applyFiltersAndRender(true);
+        } catch (error) {
+            console.error(error);
+            showLoading(false);
+            dom.emptyState.classList.remove('hidden');
+            document.getElementById('emptyMessage').textContent =
+                'Verbindung zur PokéAPI fehlgeschlagen. Bitte überprüfe deine Internetverbindung und lade die Seite neu.';
+        }
+    }
+
+    /**
+     * =========================================================================
+     * DATENABRUF FÜR EINZELNE POKÉMON & TYPEN
+     * =========================================================================
+     */
+    async function fetchPokemonDetails(id) {
+        if (state.detailsCache[id]) {
+            return state.detailsCache[id];
+        }
+
+        const res = await fetch(`${API_BASE}/pokemon/${id}`);
+        if (!res.ok) throw new Error(`Pokémon #${id} konnte nicht geladen werden`);
+        const data = await res.json();
+
+        const stats = data.stats.map((s) => ({
+            key: s.stat.name,
+            label: STAT_LABELS_DE[s.stat.name] || s.stat.name,
+            value: s.base_stat,
+        }));
+        const bst = stats.reduce((sum, s) => sum + s.value, 0);
+
+        const compact = {
+            id: data.id,
+            name: data.name,
+            types: data.types.map((t) => t.type.name),
+            stats,
+            bst,
+            height: data.height, // in Dezimetern
+            weight: data.weight, // in Hektogramm
+            baseExperience: data.base_experience,
+            abilities: data.abilities.map((a) => ({
+                name: a.ability.name,
+                url: a.ability.url,
+                isHidden: a.is_hidden,
+            })),
+            gameIndices: data.game_indices.map((g) => g.version.name),
+            sprites: {
+                front: data.sprites?.front_default || getFallbackSpriteUrl(id),
+                shiny: data.sprites?.front_shiny || data.sprites?.front_default || getFallbackSpriteUrl(id),
+                icon:
+                    data.sprites?.versions?.['generation-viii']?.icons?.front_default ||
+                    data.sprites?.versions?.['generation-vii']?.icons?.front_default ||
+                    data.sprites?.front_default ||
+                    getFallbackSpriteUrl(id),
+            },
+        };
+
+        state.detailsCache[id] = compact;
+        return compact;
+    }
+
+    async function fetchSpeciesDetails(id) {
+        if (state.speciesCache[id]) {
+            return state.speciesCache[id];
+        }
+
+        const res = await fetch(`${API_BASE}/pokemon-species/${id}`);
+        if (!res.ok) throw new Error(`Spezies #${id} konnte nicht geladen werden`);
+        const data = await res.json();
+
+        // Deutschen Namen & Gattung extrahieren
+        const deNameObj = data.names.find((n) => n.language.name === 'de');
+        const deGenusObj = data.genera.find((g) => g.language.name === 'de') || data.genera.find((g) => g.language.name === 'en');
+
+        // Deutschen Pokédex-Text (Flavor Text) suchen, Fallback auf Englisch
+        const deEntries = data.flavor_text_entries.filter((f) => f.language.name === 'de');
+        const enEntries = data.flavor_text_entries.filter((f) => f.language.name === 'en');
+        const chosenEntry = deEntries[deEntries.length - 1] || enEntries[enEntries.length - 1];
+        const flavorText = chosenEntry
+            ? chosenEntry.flavor_text.replace(/[\n\f\r]+/g, ' ').replace(/\s+/g, ' ').trim()
+            : 'Für dieses Pokémon liegt aktuell kein Pokédex-Eintrag vor.';
+
+        // Alle Generationen-Spiele bestimmen, in denen das Pokémon existiert (falls game_indices für neuere Gens leer ist)
+        const genNumber = Number(data.generation?.url?.split('/').filter(Boolean).pop() || 1);
+
+        const speciesInfo = {
+            deName: deNameObj ? deNameObj.name : capitalize(data.name),
+            genus: deGenusObj ? deGenusObj.genus : 'Pokémon',
+            flavorText,
+            captureRate: data.capture_rate,
+            generationNum: genNumber,
+        };
+
+        // Auch im Hauptindex den deutschen Namen aktualisieren
+        const idxEntry = state.allIndex.find((p) => p.id === id);
+        if (idxEntry && deNameObj) {
+            idxEntry.deName = deNameObj.name;
+        }
+
+        state.speciesCache[id] = speciesInfo;
+        return speciesInfo;
+    }
+
+    async function getIdsForType(typeName) {
+        if (typeName === 'all') return null;
+        if (state.typePokemonSets[typeName]) {
+            return state.typePokemonSets[typeName];
+        }
+
+        const res = await fetch(`${API_BASE}/type/${typeName}`);
+        if (!res.ok) throw new Error('Typ-Daten konnten nicht geladen werden');
+        const data = await res.json();
+
+        const idSet = new Set();
+        data.pokemon.forEach((entry) => {
+            const parts = entry.pokemon.url.split('/').filter(Boolean);
+            const id = Number(parts[parts.length - 1]);
+            if (id >= 1 && id <= 1025) {
+                idSet.add(id);
+            }
+        });
+
+        state.typePokemonSets[typeName] = idSet;
+        return idSet;
+    }
+
+    /**
+     * =========================================================================
+     * FILTERUNG, SORTIERUNG & GRID-RENDERING
+     * =========================================================================
+     */
+    function renderTypeFilterButtons() {
+        const allBtn = document.createElement('button');
+        allBtn.type = 'button';
+        allBtn.dataset.type = 'all';
+        allBtn.textContent = 'Alle Typen';
+        allBtn.className =
+            'type-pill px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer bg-red-500 text-white shadow-sm';
+        dom.typeFilterContainer.appendChild(allBtn);
+
+        Object.entries(TYPE_INFO).forEach(([key, info]) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.dataset.type = key;
+            btn.textContent = info.de;
+            btn.className = `type-pill px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:opacity-90`;
+            dom.typeFilterContainer.appendChild(btn);
+        });
+    }
+
+    function updateTypeFilterButtonsUI() {
+        const buttons = dom.typeFilterContainer.querySelectorAll('.type-pill');
+        buttons.forEach((btn) => {
+            const t = btn.dataset.type;
+            const isActive = t === state.selectedType;
+            if (t === 'all') {
+                btn.className = isActive
+                    ? 'type-pill px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer bg-red-500 text-white shadow-sm'
+                    : 'type-pill px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:opacity-90';
+            } else {
+                const info = TYPE_INFO[t];
+                btn.className = isActive
+                    ? `type-pill px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer ${info.bg} text-white ring-2 ring-offset-2 ring-offset-white dark:ring-offset-[#131C31] ${info.ring} shadow-sm`
+                    : `type-pill px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:opacity-90`;
+            }
+        });
+    }
+
+    async function applyFiltersAndRender(resetPagination = true) {
+        if (state.isLoading) return;
+        state.isLoading = true;
+
+        if (resetPagination) {
+            dom.grid.innerHTML = '';
+            state.displayedCount = 0;
+            dom.emptyState.classList.add('hidden');
+            dom.loadMoreContainer.classList.add('hidden');
+            showLoading(true, 'Filtere Pokémon...');
+        }
+
+        try {
+            // 1. Typ-IDs abrufen (falls Typ gewählt)
+            const typeSet = await getIdsForType(state.selectedType);
+
+            // 2. Generation-Bereich bestimmen
+            const genObj = state.selectedGen !== 'all'
+                ? GENERATIONS.find((g) => g.gen === Number(state.selectedGen))
+                : null;
+
+            // 3. Suchbegriff normalisieren
+            const rawQuery = state.searchQuery.trim().toLowerCase().replace(/^#/, '');
+            const numericQuery = /^\d+$/.test(rawQuery) ? Number(rawQuery) : null;
+
+            // 4. Index filtern
+            let results = state.allIndex.filter((p) => {
+                if (genObj && (p.id < genObj.min || p.id > genObj.max)) return false;
+                if (typeSet && !typeSet.has(p.id)) return false;
+
+                if (rawQuery) {
+                    if (numericQuery !== null) {
+                        return p.id === numericQuery || String(p.id).includes(rawQuery);
+                    }
+                    return (
+                        p.deName.toLowerCase().includes(rawQuery) ||
+                        p.enName.toLowerCase().includes(rawQuery)
+                    );
+                }
+                return true;
+            });
+
+            // 5. Sortieren
+            if (state.sortBy === 'id-asc') {
+                results.sort((a, b) => a.id - b.id);
+            } else if (state.sortBy === 'id-desc') {
+                results.sort((a, b) => b.id - a.id);
+            } else if (state.sortBy === 'name-asc') {
+                results.sort((a, b) => a.deName.localeCompare(b.deName, 'de'));
+            } else if (state.sortBy === 'name-desc') {
+                results.sort((a, b) => b.deName.localeCompare(a.deName, 'de'));
+            } else if (state.sortBy === 'bst-desc' || state.sortBy === 'bst-asc') {
+                // Für Basiswert-Sortierung Details für die gefilterte Auswahl vorladen (auf max 160 begrenzt für Tempo)
+                const subset = results.slice(0, 160);
+                await Promise.all(subset.map((p) => fetchPokemonDetails(p.id)));
+                saveDetailsToLocalCache();
+                results = subset.sort((a, b) => {
+                    const bstA = state.detailsCache[a.id]?.bst || 0;
+                    const bstB = state.detailsCache[b.id]?.bst || 0;
+                    return state.sortBy === 'bst-desc' ? bstB - bstA : bstA - bstB;
+                });
+            }
+
+            state.filteredIndex = results;
+            dom.activeFilterSummary.textContent = `${results.length} Treffer`;
+
+            showLoading(false);
+
+            if (results.length === 0) {
+                dom.emptyState.classList.remove('hidden');
+                state.isLoading = false;
+                return;
+            }
+
+            await loadNextPage();
+        } catch (err) {
+            console.error(err);
+            showLoading(false);
+            dom.emptyState.classList.remove('hidden');
+        } finally {
+            state.isLoading = false;
+        }
+    }
+
+    async function loadNextPage() {
+        const nextSlice = state.filteredIndex.slice(
+            state.displayedCount,
+            state.displayedCount + state.pageSize
+        );
+        if (nextSlice.length === 0) return;
+
+        dom.loadMoreBtn.disabled = true;
+        dom.loadMoreBtn.textContent = 'Lade Karten...';
+
+        // Details parallel aus PokéAPI / Cache laden
+        const detailsList = await Promise.all(
+            nextSlice.map(async (item) => {
+                const details = await fetchPokemonDetails(item.id);
+                return { ...item, details };
+            })
+        );
+        saveDetailsToLocalCache();
+
+        // Karten in das Grid einfügen
+        const fragment = document.createDocumentFragment();
+        detailsList.forEach(({ id, deName, enName, details }) => {
+            const card = createPokemonCard(id, deName, enName, details);
+            fragment.appendChild(card);
+        });
+        dom.grid.appendChild(fragment);
+
+        state.displayedCount += nextSlice.length;
+
+        // Paginierungs-Button aktualisieren
+        if (state.displayedCount < state.filteredIndex.length) {
+            dom.loadMoreContainer.classList.remove('hidden');
+            dom.loadMoreBtn.disabled = false;
+            dom.loadMoreBtn.textContent = 'Weitere Pokémon laden';
+            dom.paginationInfo.textContent = `Zeige ${state.displayedCount} von ${state.filteredIndex.length} Pokémon`;
+        } else {
+            dom.loadMoreContainer.classList.add('hidden');
+        }
+    }
+
+    function createPokemonCard(id, deName, enName, details) {
+        const primaryType = details.types[0] || 'normal';
+        const typeStyle = TYPE_INFO[primaryType] || TYPE_INFO.normal;
+        const gen = getGenerationById(id);
+
+        const card = document.createElement('article');
+        card.tabIndex = 0;
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', `${deName} Details öffnen`);
+        card.className =
+            'group relative bg-white dark:bg-[#131C31] border border-slate-200 dark:border-slate-800 hover:border-red-400 dark:hover:border-red-500/70 rounded-2xl p-4 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200 cursor-pointer flex flex-col justify-between overflow-hidden';
+
+        const typesHtml = details.types
+            .map((t) => {
+                const info = TYPE_INFO[t] || { de: t, bg: 'bg-slate-600' };
+                return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold text-white ${info.bg} shadow-xs">${info.de}</span>`;
+            })
+            .join('');
+
+        const subtitleHtml =
+            deName.toLowerCase() !== enName.toLowerCase()
+                ? `<span class="text-xs text-slate-400 dark:text-slate-500 font-medium">${enName}</span>`
+                : '';
+
+        card.innerHTML = `
+        <!-- Dezenter Farb-Akzent im Hintergrund -->
+        <div class="absolute -right-8 -top-8 w-28 h-28 rounded-full opacity-10 group-hover:opacity-20 transition ${typeStyle.bg}"></div>
+
+        <div class="flex items-center justify-between text-xs font-bold text-slate-400 dark:text-slate-500 z-10">
+          <span>${formatDexId(id)}</span>
+          <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800/90 text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+            Gen ${gen.gen}
+          </span>
+        </div>
+
+        <div class="my-3 flex justify-center items-center h-32 z-10">
+          <img
+            src="${getArtworkUrl(id, false)}"
+            alt="${deName}"
+            loading="lazy"
+            onerror="this.onerror=null; this.src='${getFallbackSpriteUrl(id)}';"
+            class="w-28 h-28 object-contain drop-shadow-md group-hover:scale-110 transition-transform duration-300"
+          />
+        </div>
+
+        <div class="z-10 space-y-2">
+          <div>
+            <h3 class="text-base font-extrabold tracking-tight text-slate-900 dark:text-white group-hover:text-red-500 transition-colors">
+              ${deName}
+            </h3>
+            ${subtitleHtml}
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <div class="flex flex-wrap gap-1">
+              ${typesHtml}
+            </div>
+            <span title="Gesamt-Basiswerte (BST)" class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+              BST ${details.bst}
+            </span>
+          </div>
+        </div>
+      `;
+
+        const openHandler = () => openPokemonModal(id);
+        card.addEventListener('click', openHandler);
+        card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openHandler();
+            }
+        });
+
+        return card;
+    }
+
+    function showLoading(visible, message = 'Lade Daten...') {
+        dom.loadingMessage.textContent = message;
+        if (visible) {
+            dom.loadingState.classList.remove('hidden');
+        } else {
+            dom.loadingState.classList.add('hidden');
+        }
+    }
+
+    /**
+     * =========================================================================
+     * DETAIL-MODAL (WERTE, ARTWORK, SHINY, SPIELE, FILME & SERIEN)
+     * =========================================================================
+     */
+    async function openPokemonModal(id) {
+        state.activeModalPokemonId = id;
+        state.isShinyModal = false;
+        dom.shinyToggleLabel.textContent = 'Normal';
+
+        dom.detailModal.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+
+        // Sofort verfügbare Basisdaten einsetzen
+        const indexItem = state.allIndex.find((p) => p.id === id);
+        const details = await fetchPokemonDetails(id);
+        const genInfo = getGenerationById(id);
+
+        const primaryType = details.types[0] || 'normal';
+        const heroGradient = (TYPE_INFO[primaryType] || TYPE_INFO.normal).hero;
+        dom.modalHero.className = `relative p-6 sm:p-8 text-white bg-gradient-to-br ${heroGradient} transition-colors duration-300`;
+
+        dom.modalDexNumber.textContent = formatDexId(id);
+        dom.modalGenBadge.textContent = genInfo.name;
+        dom.modalPokemonName.textContent = indexItem ? indexItem.deName : capitalize(details.name);
+        dom.modalGenus.textContent = 'Lade Spezies-Daten...';
+        dom.modalFlavorText.textContent = 'Lade deutschen Pokédex-Eintrag...';
+
+        // Typ-Badges
+        dom.modalTypes.innerHTML = details.types
+            .map((t) => {
+                const info = TYPE_INFO[t] || { de: t };
+                return `<span class="px-3 py-1 rounded-full text-xs font-bold bg-white/25 backdrop-blur-xs text-white shadow-xs">${info.de}</span>`;
+            })
+            .join('');
+
+        // Artworks & Sprites setzen
+        updateModalImages(id, details);
+
+        // Basisdaten
+        dom.modalHeight.textContent = `${(details.height / 10).toFixed(1).replace('.', ',')} m`;
+        dom.modalWeight.textContent = `${(details.weight / 10).toFixed(1).replace('.', ',')} kg`;
+        dom.modalBaseExp.textContent = details.baseExperience ?? '–';
+        dom.modalCaptureRate.textContent = '...';
+
+        // Fähigkeiten (zunächst englisch/formatiert, danach deutsch nachladen)
+        dom.modalAbilities.innerHTML = details.abilities
+            .map(
+                (a) => `
+          <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center gap-1.5">
+            ${capitalize(a.name.replace(/-/g, ' '))}
+            ${a.isHidden ? '<span class="text-[10px] px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-600 dark:text-amber-400">Versteckt</span>' : ''}
+          </span>`
+            )
+            .join('');
+
+        // Basiswerte (Stats) rendern
+        dom.modalBstTotal.textContent = details.bst;
+        dom.modalStatsContainer.innerHTML = details.stats
+            .map((s) => {
+                const percentage = Math.min(100, Math.round((s.value / 255) * 100));
+                let barColor = 'bg-red-500';
+                if (s.value >= 120) barColor = 'bg-emerald-500';
+                else if (s.value >= 90) barColor = 'bg-sky-500';
+                else if (s.value >= 60) barColor = 'bg-amber-400';
+
+                return `
+            <div class="grid grid-cols-12 items-center gap-2 text-xs sm:text-sm">
+              <span class="col-span-4 sm:col-span-3 font-semibold text-slate-600 dark:text-slate-300">${s.label}</span>
+              <span class="col-span-2 sm:col-span-1 font-extrabold text-right tabular-nums">${s.value}</span>
+              <div class="col-span-6 sm:col-span-8 h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${percentage}%"></div>
+              </div>
+            </div>
+          `;
+            })
+            .join('');
+
+        // Spiele-Liste rendern
+        renderModalGames(details.gameIndices, genInfo.gen);
+
+        // Spezies-Details (deutscher Name, Gattung, Pokédex-Text, Fangrate) nachladen
+        try {
+            const species = await fetchSpeciesDetails(id);
+            if (state.activeModalPokemonId === id) {
+                dom.modalPokemonName.textContent = species.deName;
+                dom.modalGenus.textContent = species.genus;
+                dom.modalFlavorText.textContent = species.flavorText;
+                dom.modalCaptureRate.textContent = `${species.captureRate} / 255`;
+                renderModalMedia(id, species.deName, genInfo);
+            }
+        } catch (e) {
+            dom.modalGenus.textContent = 'Pokémon';
+            dom.modalFlavorText.textContent = 'Beschreibung konnte nicht geladen werden.';
+            renderModalMedia(id, indexItem?.deName || details.name, genInfo);
+        }
+
+        // Deutsche Fähigkeitsnamen nachladen
+        translateAbilitiesToGerman(id, details.abilities);
+    }
+
+    function updateModalImages(id, details) {
+        dom.modalArtwork.src = getArtworkUrl(id, state.isShinyModal);
+        dom.modalArtwork.onerror = () => {
+            dom.modalArtwork.onerror = null;
+            dom.modalArtwork.src = state.isShinyModal ? details.sprites.shiny : details.sprites.front;
+        };
+        dom.spriteFront.src = details.sprites.front;
+        dom.spriteShiny.src = details.sprites.shiny;
+        dom.spriteIcon.src = details.sprites.icon;
+    }
+
+    async function translateAbilitiesToGerman(pokemonId, abilities) {
+        try {
+            const translated = await Promise.all(
+                abilities.map(async (ab) => {
+                    const res = await fetch(ab.url);
+                    if (!res.ok) return { ...ab, deName: capitalize(ab.name.replace(/-/g, ' ')) };
+                    const data = await res.json();
+                    const deObj = data.names.find((n) => n.language.name === 'de');
+                    return {
+                        ...ab,
+                        deName: deObj ? deObj.name : capitalize(ab.name.replace(/-/g, ' ')),
+                    };
+                })
+            );
+
+            if (state.activeModalPokemonId === pokemonId) {
+                dom.modalAbilities.innerHTML = translated
+                    .map(
+                        (a) => `
+              <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center gap-1.5">
+                ${a.deName}
+                ${a.isHidden ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-600 dark:text-amber-400">Versteckt</span>' : ''}
+              </span>`
+                    )
+                    .join('');
+            }
+        } catch (e) {
+            // Fallback bleibt bestehen
+        }
+    }
+
+    function renderModalGames(gameIndices, genNumber) {
+        if (gameIndices && gameIndices.length > 0) {
+            dom.modalGamesList.innerHTML = gameIndices
+                .map((g) => {
+                    const deTitle = GAME_VERSIONS_DE[g] || capitalize(g.replace(/-/g, ' '));
+                    return `<span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">${deTitle}</span>`;
+                })
+                .join('');
+        } else {
+            // Neuere Generationen (Gen 8/9) haben in der PokéAPI oft leere game_indices -> relevante Editionen anzeigen
+            const modernGamesByGen = {
+                7: ['Pokémon Sonne', 'Pokémon Mond', 'Pokémon Ultrasonne', 'Pokémon Ultramond'],
+                8: ['Pokémon Schwert', 'Pokémon Schild', 'Pokémon-Legenden: Arceus'],
+                9: ['Pokémon Karmesin', 'Pokémon Purpur'],
+            };
+            const fallbackList = modernGamesByGen[genNumber] || ['Pokémon Karmesin', 'Pokémon Purpur'];
+            dom.modalGamesList.innerHTML = fallbackList
+                .map(
+                    (title) =>
+                        `<span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">${title}</span>`
+                )
+                .join('');
+        }
+    }
+
+    function renderModalMedia(id, deName, genInfo) {
+        const items = [];
+
+        // 1. Spezifische Serien- & Film-Highlights für bekannte Pokémon
+        if (ICONIC_MEDIA_APPEARANCES[id]) {
+            ICONIC_MEDIA_APPEARANCES[id].forEach((entry) => {
+                items.push(`
+            <div class="p-2.5 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700">
+              <span class="font-semibold text-red-500">★ Highlight:</span> ${entry}
+            </div>
+          `);
+            });
+        }
+
+        // 2. Zugehörige Anime-Hauptserie der Einführungs-Generation
+        items.push(`
+        <div class="p-2.5 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700">
+          <span class="font-semibold text-sky-500">TV-Serie:</span> Debüt in <strong>${genInfo.anime}</strong> sowie Gastauftritte in PokéToon / Pokémon Generationen.
+        </div>
+      `);
+
+        // 3. Kinofilme & Specials der Generation
+        const movieEraMap = {
+            1: 'Pokémon – Der Film: Mewtu gegen Mew & Die Macht des Einzelnen',
+            2: 'Im Bann der Icognito, Die zeitlose Begegnung & Pokémon Heroes',
+            3: 'Jirachi: Wishmaker, Destiny Deoxys & Lucario und das Geheimnis von Mew',
+            4: 'Der Aufstieg von Darkrai, Giratina und der Himmelsritter & Arceus',
+            5: 'Schwarz/Weiß – Victini, Kyurem gegen den Ritter der Redlichkeit & Genesect',
+            6: 'Diancie und der Kokon der Zerstörung, Hoopa & Volcanion',
+            7: 'Du bist dran!, Die Macht in uns & Geheimnisse des Dschungels',
+            8: 'Pokémon Reisen Specials & Zwielichtschwingen',
+            9: 'Pokémon Horizonte: Die Serie & Winde aus Paldea',
+        };
+
+        items.push(`
+        <div class="p-2.5 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700">
+          <span class="font-semibold text-amber-500">Filme &amp; Specials:</span> Ära von <em>${movieEraMap[genInfo.gen]}</em>.
+        </div>
+      `);
+
+        dom.modalMediaList.innerHTML = items.join('');
+    }
+
+    function closePokemonModal() {
+        dom.detailModal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+        state.activeModalPokemonId = null;
+    }
+
+    /**
+     * =========================================================================
+     * EVENT LISTENER
+     * =========================================================================
+     */
+    function setupEventListeners() {
+        // Theme umschalten
+        dom.themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+        });
+
+        // Debounced Suche
+        let searchTimeout = null;
+        dom.searchInput.addEventListener('input', (e) => {
+            state.searchQuery = e.target.value;
+            dom.clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => {
+                applyFiltersAndRender(true);
+            }, 250);
+        });
+
+        dom.clearSearchBtn.addEventListener('click', () => {
+            state.searchQuery = '';
+            dom.searchInput.value = '';
+            dom.clearSearchBtn.classList.add('hidden');
+            applyFiltersAndRender(true);
+        });
+
+        // Generation Filter
+        dom.genFilter.addEventListener('change', (e) => {
+            state.selectedGen = e.target.value;
+            applyFiltersAndRender(true);
+        });
+
+        // Sortierung
+        dom.sortSelect.addEventListener('change', (e) => {
+            state.sortBy = e.target.value;
+            applyFiltersAndRender(true);
+        });
+
+        // Typ Filter Klicks
+        dom.typeFilterContainer.addEventListener('click', (e) => {
+            const btn = e.target.closest('.type-pill');
+            if (!btn) return;
+            state.selectedType = btn.dataset.type;
+            updateTypeFilterButtonsUI();
+            applyFiltersAndRender(true);
+        });
+
+        // Reset Buttons
+        const resetAll = () => {
+            state.searchQuery = '';
+            state.selectedType = 'all';
+            state.selectedGen = 'all';
+            state.sortBy = 'id-asc';
+            dom.searchInput.value = '';
+            dom.clearSearchBtn.classList.add('hidden');
+            dom.genFilter.value = 'all';
+            dom.sortSelect.value = 'id-asc';
+            updateTypeFilterButtonsUI();
+            applyFiltersAndRender(true);
+        };
+
+        dom.resetFiltersBtn.addEventListener('click', resetAll);
+        dom.emptyResetBtn.addEventListener('click', resetAll);
+
+        // Mehr laden Button
+        dom.loadMoreBtn.addEventListener('click', () => {
+            loadNextPage();
+        });
+
+        // Modal Events
+        dom.closeModalBtn.addEventListener('click', closePokemonModal);
+        dom.detailModal.addEventListener('click', (e) => {
+            if (e.target === dom.detailModal) {
+                closePokemonModal();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !dom.detailModal.classList.contains('hidden')) {
+                closePokemonModal();
+            }
+        });
+
+        // Shiny Toggle im Modal
+        dom.shinyToggleBtn.addEventListener('click', async () => {
+            if (!state.activeModalPokemonId) return;
+            state.isShinyModal = !state.isShinyModal;
+            dom.shinyToggleLabel.textContent = state.isShinyModal ? 'Shiny ✨' : 'Normal';
+            const details = await fetchPokemonDetails(state.activeModalPokemonId);
+            updateModalImages(state.activeModalPokemonId, details);
+        });
+    }
+
+    // Anwendung starten
+    window.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>
