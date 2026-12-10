@@ -19,8 +19,9 @@ updateGameHud = () => { if (!GameState.running || GameState.frame % 6 === 0) hud
 /* Asteroiden: einmal detailliert vorrendern, danach nur noch kopieren */
 function sprite(a) {
   const s = Math.ceil(a.r * 2.5), c = document.createElement('canvas');
-  c.width = c.height = s * 2;
-  const x = c.getContext('2d'); x.scale(2, 2); x.translate(s / 2, s / 2);
+  const k = window.astraScale || 2;
+  c.width = c.height = Math.ceil(s * k);
+  const x = c.getContext('2d'); x.scale(k, k); x.translate(s / 2, s / 2);
   const dot = (px, py, r, f) => { x.fillStyle = f; x.beginPath(); x.arc(px, py, r, 0, TAU); x.fill(); };
   x.beginPath();
   a.offsets.forEach((o, i) => {
@@ -45,10 +46,11 @@ function sprite(a) {
   x.moveTo(-a.r, a.r * .1); x.lineTo(-a.r * .3, -a.r * .05); x.lineTo(0, a.r * .35); x.lineTo(a.r * .5, a.r * .3);
   x.stroke(); x.restore();
   x.strokeStyle = '#17323A'; x.lineWidth = 1.8; x.stroke();
-  return { c, s };
+  return { c, s, k };
 }
 drawAsteroid = (ctx, a) => {
-  const p = a.sprite || (a.sprite = sprite(a));
+  if (!a.sprite || a.sprite.k !== (window.astraScale || 2)) a.sprite = sprite(a);
+  const p = a.sprite;
   ctx.save(); ctx.translate(a.x, a.y); ctx.rotate(a.rot);
   ctx.drawImage(p.c, -p.s / 2, -p.s / 2, p.s, p.s);
   ctx.restore();
